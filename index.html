@@ -1524,6 +1524,12 @@
     .stage-bg-starlight { background: radial-gradient(circle at 50% 32%, #59338c 0%, #371c63 62%, #231042 100%) !important; color: #fff !important; }
     .stage-bg-sakura { background: linear-gradient(180deg, #ffe3f1 0%, #fff4f9 55%, #ffc0df 100%) !important; }
     .stage-bg-rainbow { background: linear-gradient(135deg, #ffd1e8 0%, #fff0b3 35%, #c5f7e6 68%, #c7e5ff 100%) !important; }
+    .stage-bg-ocean { background: radial-gradient(circle at 50% 25%, #e6fbff 0%, #9ee8ff 54%, #4cbef5 100%) !important; }
+    .stage-bg-forest { background: radial-gradient(circle at 50% 25%, #f0fff5 0%, #baf2d4 56%, #6dd4a4 100%) !important; }
+    .stage-bg-snow { background: radial-gradient(circle at 50% 28%, #ffffff 0%, #ddf6ff 58%, #a6dcff 100%) !important; }
+    .stage-bg-sunset { background: linear-gradient(180deg, #ffd4a3 0%, #ffb5c8 55%, #c89eff 100%) !important; }
+    .stage-bg-lavender { background: radial-gradient(circle at 50% 30%, #fff8ff 0%, #e7d4ff 55%, #c299ff 100%) !important; }
+    .stage-bg-candy { background: linear-gradient(135deg, #fff0b8 0%, #ffd1e6 50%, #c7f0ff 100%) !important; }
 
     .dressup-stage-tools {
       display: flex;
@@ -2696,18 +2702,34 @@
           <circle cx="110" cy="38" r="7" fill="${t.accent}" stroke="${ink}" stroke-width="2"/>`;
       }
 
-      // 2. Magical Aura / Effects (clean hand-drawn vector sparkles & petals)
+      // 2. Magical Aura / Effects (12 clean hand-drawn vector styles)
       let auraSVG = '';
       if (eq.aura === 'aura_sparkles') auraSVG = `<g fill="#ffd447" stroke="#e09a00" stroke-width="1"><path d="M24 34 L27 42 L35 45 L27 48 L24 56 L21 48 L13 45 L21 42 Z"/><path d="M192 46 L194 52 L200 54 L194 56 L192 62 L190 56 L184 54 L190 52 Z"/><path d="M190 154 L193 161 L200 164 L193 167 L190 174 L187 167 L180 164 L187 161 Z"/><circle cx="28" cy="158" r="4.5" fill="#fff4a8"/></g>`;
       else if (eq.aura === 'aura_rainbow') auraSVG = `<g fill="none" stroke-linecap="round" opacity="0.72"><path d="M22 150 A88 88 0 0 1 198 150" stroke="#ff96c8" stroke-width="8"/><path d="M30 150 A80 80 0 0 1 190 150" stroke="#ffe070" stroke-width="7.5"/><path d="M38 150 A72 72 0 0 1 182 150" stroke="#80e8cc" stroke-width="7.5"/><path d="M46 150 A64 64 0 0 1 174 150" stroke="#99d6ff" stroke-width="7"/></g>`;
-      else if (eq.aura === 'aura_cape') auraSVG = `<path d="M68 132 Q110 124 152 132 L176 200 Q110 214 44 200 Z" fill="#ff4d98" stroke="#ffd966" stroke-width="3.2" stroke-linejoin="round"/>`;
+      else if (eq.aura === 'aura_cape') auraSVG = `<path d="M68 132 Q110 124 152 132 L176 200 Q110 214 44 200 Z" fill="#e62c68" stroke="#ffd966" stroke-width="3.2" stroke-linejoin="round"/>`;
+      else if (eq.aura === 'aura_bluecape') auraSVG = `<path d="M68 132 Q110 124 152 132 L176 200 Q110 214 44 200 Z" fill="#246ee0" stroke="#a8e8ff" stroke-width="3.2" stroke-linejoin="round"/>`;
       else if (eq.aura === 'aura_sakura') auraSVG = `<g opacity="0.9"><ellipse cx="24" cy="46" rx="9" ry="5.5" transform="rotate(-30 24 46)" fill="#ffb5da" stroke="#ff7eb9" stroke-width="1.4"/><ellipse cx="192" cy="52" rx="8" ry="5" transform="rotate(28 192 52)" fill="#ffc9e6" stroke="#ff7eb9" stroke-width="1.4"/><ellipse cx="22" cy="134" rx="7.5" ry="4.5" transform="rotate(20 22 134)" fill="#ff9ed0" stroke="#f64293" stroke-width="1.2"/><ellipse cx="194" cy="142" rx="8.5" ry="5" transform="rotate(-24 194 142)" fill="#ffb5da" stroke="#ff7eb9" stroke-width="1.4"/></g>`;
       else if (eq.aura === 'aura_hearts') auraSVG = `<g><ellipse cx="110" cy="112" rx="90" ry="84" fill="none" stroke="#ff9ed0" stroke-width="3.5" stroke-dasharray="9 8" opacity="0.7"/><path d="M24 62 C20 56 12 62 24 72 C36 62 28 56 24 62 Z" fill="#ff69b4"/><path d="M194 66 C190 60 182 66 194 76 C206 66 198 60 194 66 Z" fill="#ff9ed0"/><path d="M190 176 C186 170 178 176 190 186 C202 176 194 170 190 176 Z" fill="#ff69b4"/></g>`;
+      else if (eq.aura === 'aura_snow') auraSVG = `<g fill="#c4f4ff" stroke="#5cc4eb" stroke-width="1.4"><circle cx="24" cy="48" r="6"/><circle cx="192" cy="54" r="5.5"/><circle cx="26" cy="150" r="5"/><circle cx="194" cy="146" r="6"/><circle cx="110" cy="18" r="4.5"/></g>`;
+      else if (eq.aura === 'aura_bubbles') auraSVG = `<g fill="rgba(133,220,255,0.42)" stroke="#ffffff" stroke-width="2"><circle cx="26" cy="52" r="10"/><circle cx="192" cy="60" r="8"/><circle cx="28" cy="148" r="7"/><circle cx="190" cy="158" r="11"/></g>`;
+      else if (eq.aura === 'aura_galaxy') auraSVG = `<g><ellipse cx="110" cy="122" rx="96" ry="34" transform="rotate(-14 110 122)" fill="none" stroke="#9b6bff" stroke-width="4.5" stroke-dasharray="10 7" opacity="0.8"/><circle cx="24" cy="100" r="4.5" fill="#ffe866"/><circle cx="194" cy="142" r="4.5" fill="#7ceeff"/></g>`;
+      else if (eq.aura === 'aura_clover') auraSVG = `<g fill="#38cc7c" stroke="#188c4f" stroke-width="1.2"><circle cx="22" cy="50" r="5.5"/><circle cx="30" cy="50" r="5.5"/><circle cx="26" cy="44" r="5.5"/><circle cx="188" cy="56" r="5"/><circle cx="196" cy="56" r="5"/><circle cx="192" cy="50" r="5"/><circle cx="190" cy="156" r="5.5"/><circle cx="197" cy="156" r="5.5"/></g>`;
+      else if (eq.aura === 'aura_goldhalo') auraSVG = `<g fill="none" stroke="#ffd84d" stroke-width="4.5" stroke-dasharray="12 8" opacity="0.85"><circle cx="110" cy="106" r="90"/><circle cx="110" cy="106" r="80" stroke="#fff3a8" stroke-width="2"/></g>`;
 
-      // 3. Wings (7 color-accurate storybook styles!)
+      // 3. Wings (13 color-accurate storybook styles!)
       let wingsSVG = `<g class="wing-l"><ellipse cx="64" cy="146" rx="28" ry="15" transform="rotate(-22 64 146)" fill="url(#w_${uid})" stroke="${ink}" stroke-width="2"/><ellipse cx="70" cy="164" rx="18" ry="10.5" transform="rotate(14 70 164)" fill="url(#w_${uid})" stroke="${ink}" stroke-width="1.8"/></g><g class="wing-r"><ellipse cx="156" cy="146" rx="28" ry="15" transform="rotate(22 156 146)" fill="url(#w_${uid})" stroke="${ink}" stroke-width="2"/><ellipse cx="150" cy="164" rx="18" ry="10.5" transform="rotate(-14 150 164)" fill="url(#w_${uid})" stroke="${ink}" stroke-width="1.8"/></g>`;
-      if (eq.wing === 'wing_butterfly') {
-        wingsSVG = `<g class="wing-l"><path d="M84 148 C40 100 10 124 28 156 C16 176 44 194 84 166 Z" fill="#35b6ff" stroke="#185ea8" stroke-width="2.5"/><path d="M74 150 C48 122 28 136 38 156 C32 168 50 178 74 162 Z" fill="#82ebff" opacity="0.72"/><circle cx="42" cy="142" r="7" fill="#ffe680" stroke="#185ea8" stroke-width="1.4"/><circle cx="46" cy="168" r="5" fill="#fff"/></g><g class="wing-r"><path d="M136 148 C180 100 210 124 192 156 C204 176 176 194 136 166 Z" fill="#35b6ff" stroke="#185ea8" stroke-width="2.5"/><path d="M146 150 C172 122 192 136 182 156 C188 168 170 178 146 162 Z" fill="#82ebff" opacity="0.72"/><circle cx="178" cy="142" r="7" fill="#ffe680" stroke="#185ea8" stroke-width="1.4"/><circle cx="174" cy="168" r="5" fill="#fff"/></g>`;
+      const svgWingMap = {
+        wing_butterfly: ['#35b6ff','#82ebff','#185ea8','#ffe680'],
+        wing_emerald:   ['#32cc80','#9ef7c6','#0f6137','#ffe66d'],
+        wing_sakura:    ['#ff96cc','#ffe0f0','#b5286e','#ffffff'],
+        wing_violet:    ['#9b63f5','#d9b8ff','#3f178a','#7ceeff'],
+        wing_coral:     ['#ff6b4a','#ffc470','#991b14','#ffe866'],
+        wing_mint:      ['#54e8cc','#c4fff2','#147866','#ffffff'],
+        wing_midnight:  ['#43328a','#7e63d9','#150d3b','#ffe866']
+      };
+      if (svgWingMap[eq.wing]) {
+        const [wm, wi, we, wg] = svgWingMap[eq.wing];
+        wingsSVG = `<g class="wing-l"><path d="M84 148 C40 100 10 124 28 156 C16 176 44 194 84 166 Z" fill="${wm}" stroke="${we}" stroke-width="2.5"/><path d="M74 150 C48 122 28 136 38 156 C32 168 50 178 74 162 Z" fill="${wi}" opacity="0.72"/><circle cx="42" cy="142" r="7" fill="${wg}" stroke="${we}" stroke-width="1.4"/><circle cx="46" cy="168" r="5" fill="#fff"/></g><g class="wing-r"><path d="M136 148 C180 100 210 124 192 156 C204 176 176 194 136 166 Z" fill="${wm}" stroke="${we}" stroke-width="2.5"/><path d="M146 150 C172 122 192 136 182 156 C188 168 170 178 146 162 Z" fill="${wi}" opacity="0.72"/><circle cx="178" cy="142" r="7" fill="${wg}" stroke="${we}" stroke-width="1.4"/><circle cx="174" cy="168" r="5" fill="#fff"/></g>`;
       } else if (eq.wing === 'wing_angel') {
         wingsSVG = `<g class="wing-l"><path d="M82 146 C50 108 16 116 24 142 C14 156 32 168 48 164 C38 178 60 184 82 168 Z" fill="#ffffff" stroke="#8cb8e8" stroke-width="2.4"/></g><g class="wing-r"><path d="M138 146 C170 108 204 116 196 142 C206 156 188 168 172 164 C182 178 160 184 138 168 Z" fill="#ffffff" stroke="#8cb8e8" stroke-width="2.4"/></g>`;
       } else if (eq.wing === 'wing_crystal') {
@@ -2720,21 +2742,31 @@
         wingsSVG = `<g class="wing-l"><path d="M84 146 C44 98 10 116 24 150 C14 170 42 194 84 170 Z" fill="url(#gold_${uid})" stroke="#b87600" stroke-width="2.4"/><path d="M44 150 C40 144 32 150 44 160 C56 150 48 144 44 150 Z" fill="#e62b5c"/></g><g class="wing-r"><path d="M136 146 C176 98 210 116 196 150 C206 170 178 194 136 170 Z" fill="url(#gold_${uid})" stroke="#b87600" stroke-width="2.4"/><path d="M176 150 C172 144 164 150 176 160 C188 150 180 144 176 150 Z" fill="#e62b5c"/></g>`;
       }
 
-      // 4. Dresses (8 color-accurate storybook styles!)
+      // 4. Dresses (14 color-accurate storybook styles!)
       let dressSVG = `
         <ellipse cx="94" cy="197" rx="11" ry="7.5" fill="${t.dress2}" stroke="${ink}" stroke-width="2.2"/>
         <ellipse cx="126" cy="197" rx="11" ry="7.5" fill="${t.dress2}" stroke="${ink}" stroke-width="2.2"/>
         <path d="M84 144 L136 144 L152 189 Q138 197 124 189 Q110 198 96 189 Q82 197 68 189 Z" fill="url(#d_${uid})" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>
         <path d="M86 145 Q110 160 134 145 Q122 138 110 144 Q98 138 86 145 Z" fill="#fff" stroke="${ink}" stroke-width="1.6"/>
         <path d="M110 158 C105 151 96 158 110 169 C124 158 115 151 110 158 Z" fill="${t.accent}" stroke="${ink}" stroke-width="1.6"/>`;
-      if (eq.dress === 'dress_ballgown') {
+      const svgDressPal = {
+        dress_ballgown:  ['#1e78d6','#47b8ff','#a8e4ff','#185ea8','#ffd859'],
+        dress_mermaid:   ['#1ca892','#3ce0c4','#b8fff0','#13695e','#fff4b8'],
+        dress_emerald:   ['#1b8c54','#2ec97d','#8bf2b8','#0e5932','#ffe159'],
+        dress_sunflower: ['#c78212','#ffd43b','#fff5b8','#8a4f00','#7a4114'],
+        dress_ruby:      ['#9e1439','#e62e5c','#ff94ad','#690822','#ffe699'],
+        dress_snow:      ['#4ab4e8','#9ce8ff','#eefbff','#1f72a8','#ffffff'],
+        dress_lavender:  ['#7947d6','#b88aff','#e6d4ff','#4f2599','#ffe680']
+      };
+      if (svgDressPal[eq.dress]) {
+        const [sh, dm, dt, ds, dg] = svgDressPal[eq.dress];
         dressSVG = `
-          <ellipse cx="94" cy="199" rx="11" ry="7" fill="#1e78d6" stroke="${ink}" stroke-width="2"/>
-          <ellipse cx="126" cy="199" rx="11" ry="7" fill="#1e78d6" stroke="${ink}" stroke-width="2"/>
-          <path d="M82 144 L138 144 L166 193 Q138 206 110 195 Q82 206 54 193 Z" fill="#47b8ff" stroke="#185ea8" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M88 160 Q110 172 132 160 L148 191 Q110 199 72 191 Z" fill="#a8e4ff" opacity="0.88"/>
+          <ellipse cx="94" cy="199" rx="11" ry="7" fill="${sh}" stroke="${ds}" stroke-width="2"/>
+          <ellipse cx="126" cy="199" rx="11" ry="7" fill="${sh}" stroke="${ds}" stroke-width="2"/>
+          <path d="M82 144 L138 144 L164 193 Q138 206 110 195 Q82 206 56 193 Z" fill="${dm}" stroke="${ds}" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M88 160 Q110 172 132 160 L146 191 Q110 199 74 191 Z" fill="${dt}" opacity="0.88"/>
           <path d="M84 144 Q110 158 136 144" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M110 155 C104 148 95 155 110 167 C125 155 116 148 110 155 Z" fill="#ffd859" stroke="#185ea8" stroke-width="1.6"/>`;
+          <circle cx="110" cy="159" r="6.5" fill="${dg}" stroke="${ds}" stroke-width="1.6"/>`;
       } else if (eq.dress === 'dress_tutu') {
         dressSVG = `
           <ellipse cx="94" cy="197" rx="10" ry="7" fill="#ff9ed0" stroke="${ink}" stroke-width="2"/>
@@ -2826,43 +2858,68 @@
       if (mood === 'excited') mouthSVG = `<path d="M98 121 Q110 138 122 121 Z" fill="#ff5e9e" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="110" cy="130" rx="6" ry="3.2" fill="#ff9bc4"/>`;
       else if (mood === 'thinking') mouthSVG = `<circle cx="112" cy="125" r="4" fill="#ff8ec2" stroke="${ink}" stroke-width="2"/>`;
 
-      // 6. Hats & Headpieces (9 styles with warm ink!)
+      // 6. Hats & Headpieces (14 color-accurate styles!)
       let hatSVG = '';
       if (eq.hat === 'hat_ribbon') hatSVG = `<g transform="translate(110,48)"><path d="M0 4 C-16 -14 -34 -6 -28 10 C-22 22 -8 12 0 6 Z" fill="#ff479b" stroke="${ink}" stroke-width="2.3"/><path d="M0 4 C16 -14 34 -6 28 10 C22 22 8 12 0 6 Z" fill="#ff479b" stroke="${ink}" stroke-width="2.3"/><circle cx="0" cy="5" r="7" fill="#ffd866" stroke="${ink}" stroke-width="2"/></g>`;
       else if (eq.hat === 'hat_tiara') hatSVG = `<g transform="translate(110,42)"><path d="M-26 14 L-20 -6 L-8 6 L0 -14 L8 6 L20 -6 L26 14 Z" fill="url(#gold_${uid})" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 -3 C-4 -8 -9 -2 0 5 C9 -2 4 -8 0 -3 Z" fill="#ff3b93"/></g>`;
       else if (eq.hat === 'hat_flower') hatSVG = `<g transform="translate(110,50)"><circle cx="-22" cy="4" r="9" fill="#ff9ed0" stroke="${ink}" stroke-width="2"/><circle cx="-22" cy="4" r="3.5" fill="#ffe169"/><circle cx="0" cy="-2" r="11" fill="#ff69b4" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="-2" r="4.5" fill="#ffe169"/><circle cx="22" cy="4" r="9" fill="#ffc4e3" stroke="${ink}" stroke-width="2"/><circle cx="22" cy="4" r="3.5" fill="#ffe169"/></g>`;
       else if (eq.hat === 'hat_bunny') hatSVG = `<g><ellipse cx="88" cy="30" rx="11" ry="26" transform="rotate(-14 88 30)" fill="#fff" stroke="${ink}" stroke-width="2.4"/><ellipse cx="88" cy="32" rx="5.5" ry="17" transform="rotate(-14 88 32)" fill="#ffb5da"/><ellipse cx="132" cy="30" rx="11" ry="26" transform="rotate(14 132 30)" fill="#fff" stroke="${ink}" stroke-width="2.4"/><ellipse cx="132" cy="32" rx="5.5" ry="17" transform="rotate(14 132 32)" fill="#ffb5da"/></g>`;
-      else if (eq.hat === 'hat_cat') hatSVG = `<g><polygon points="72,56 80,22 102,48" fill="#ff85bf" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/><polygon points="79,50 83,31 94,47" fill="#ffe0ef"/><polygon points="148,56 140,22 118,48" fill="#ff85bf" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/><polygon points="141,50 137,31 126,47" fill="#ffe0ef"/></g>`;
-      else if (eq.hat === 'hat_beret') hatSVG = `<g transform="translate(110,42)"><ellipse cx="0" cy="4" rx="38" ry="17" fill="#ff528f" stroke="${ink}" stroke-width="2.4"/><path d="M-2 -13 L6 -21" stroke="#3aa865" stroke-width="4" stroke-linecap="round"/><circle cx="-14" cy="4" r="2.5" fill="#ffe47a"/><circle cx="10" cy="0" r="2.5" fill="#ffe47a"/><circle cx="20" cy="7" r="2.5" fill="#ffe47a"/></g>`;
-      else if (eq.hat === 'hat_unicorn') hatSVG = `<g transform="translate(110,44)"><polygon points="0,-32 -10,8 10,8" fill="url(#gold_${uid})" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/><line x1="-6" y1="-4" x2="6" y2="-10" stroke="#fff" stroke-width="2"/><line x1="-4" y1="-15" x2="4" y2="-19" stroke="#fff" stroke-width="2"/><circle cx="-14" cy="6" r="8" fill="#ff9ed0" stroke="${ink}" stroke-width="1.8"/><circle cx="14" cy="6" r="8" fill="#99e8ff" stroke="${ink}" stroke-width="1.8"/></g>`;
+      else if (eq.hat === 'hat_cat') hatSVG = `<g><polygon points="72,56 80,22 102,48" fill="#ffb85c" stroke="#8c4c0a" stroke-width="2.4" stroke-linejoin="round"/><polygon points="79,50 83,31 94,47" fill="#ffe8c2"/><polygon points="148,56 140,22 118,48" fill="#ffb85c" stroke="#8c4c0a" stroke-width="2.4" stroke-linejoin="round"/><polygon points="141,50 137,31 126,47" fill="#ffe8c2"/></g>`;
+      else if (eq.hat === 'hat_beret') hatSVG = `<g transform="translate(110,42)"><ellipse cx="0" cy="4" rx="38" ry="17" fill="#ff3b6b" stroke="${ink}" stroke-width="2.4"/><path d="M-2 -13 L6 -21" stroke="#3aa865" stroke-width="4" stroke-linecap="round"/><circle cx="-14" cy="4" r="2.5" fill="#ffe47a"/><circle cx="10" cy="0" r="2.5" fill="#ffe47a"/><circle cx="20" cy="7" r="2.5" fill="#ffe47a"/></g>`;
+      else if (eq.hat === 'hat_unicorn') hatSVG = `<g transform="translate(110,44)"><polygon points="0,-32 -10,8 10,8" fill="url(#gold_${uid})" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/><line x1="-6" y1="-4" x2="6" y2="-10" stroke="#fff" stroke-width="2"/><line x1="-4" y1="-15" x2="4" y2="-19" stroke="#fff" stroke-width="2"/><circle cx="-14" cy="6" r="8" fill="#c78cff" stroke="${ink}" stroke-width="1.8"/><circle cx="14" cy="6" r="8" fill="#7ceeff" stroke="${ink}" stroke-width="1.8"/></g>`;
       else if (eq.hat === 'hat_halo') hatSVG = `<ellipse cx="110" cy="24" rx="32" ry="9" fill="none" stroke="#ffd859" stroke-width="6"/><ellipse cx="110" cy="24" rx="32" ry="9" fill="none" stroke="#fff7b8" stroke-width="2.4"/>`;
+      else if (eq.hat === 'hat_witch') hatSVG = `<g transform="translate(110,46)"><ellipse cx="0" cy="8" rx="44" ry="11" fill="#6c3be0" stroke="#280d6b" stroke-width="2.4"/><polygon points="-24,6 0,-36 24,6" fill="#7c4dff" stroke="#280d6b" stroke-width="2.4" stroke-linejoin="round"/><rect x="-18" y="-2" width="36" height="8" rx="3" fill="#ffd859"/></g>`;
+      else if (eq.hat === 'hat_crown_blue') hatSVG = `<g transform="translate(110,42)"><path d="M-28 14 L-20 -8 L-8 6 L0 -16 L8 6 L20 -8 L28 14 Z" fill="#9ce8ff" stroke="#125494" stroke-width="2.2" stroke-linejoin="round"/><circle cx="0" cy="3" r="6" fill="#1b8cff" stroke="#fff" stroke-width="1.6"/></g>`;
+      else if (eq.hat === 'hat_bear') hatSVG = `<g><circle cx="78" cy="44" r="16" fill="#c98850" stroke="#5c3412" stroke-width="2.4"/><circle cx="78" cy="44" r="8" fill="#f5d0a9"/><circle cx="142" cy="44" r="16" fill="#c98850" stroke="#5c3412" stroke-width="2.4"/><circle cx="142" cy="44" r="8" fill="#f5d0a9"/></g>`;
+      else if (eq.hat === 'hat_chef') hatSVG = `<g transform="translate(110,44)"><rect x="-26" y="-4" width="52" height="16" rx="6" fill="#fff" stroke="#78889c" stroke-width="2.2"/><circle cx="-18" cy="-12" r="14" fill="#fff" stroke="#78889c" stroke-width="2"/><circle cx="0" cy="-18" r="16" fill="#fff" stroke="#78889c" stroke-width="2"/><circle cx="18" cy="-12" r="14" fill="#fff" stroke="#78889c" stroke-width="2"/><circle cx="0" cy="4" r="4" fill="#ff3b6b"/></g>`;
+      else if (eq.hat === 'hat_starclip') hatSVG = `<g fill="#ffe159" stroke="#8a5500" stroke-width="1.6"><polygon points="74,56 77,64 85,64 79,69 81,77 74,72 67,77 69,69 63,64 71,64"/><polygon points="146,56 149,64 157,64 151,69 153,77 146,72 139,77 141,69 135,64 143,64"/></g>`;
 
-      // 7. Face Accessories (7 styles!)
+      // 7. Face Accessories (13 color-accurate styles!)
       let faceSVG = '';
       if (eq.face === 'face_glasses') faceSVG = `<g fill="rgba(255,255,255,0.22)" stroke="#e59a12" stroke-width="3"><circle cx="87" cy="107" r="16.5"/><circle cx="133" cy="107" r="16.5"/><line x1="103.5" y1="107" x2="116.5" y2="107"/></g>`;
-      else if (eq.face === 'face_hearts') faceSVG = `<g fill="#ff3b93"><path d="M72 117 C70 113 65 117 72 123 C79 117 74 113 72 117 Z"/><path d="M148 117 C146 113 141 117 148 123 C155 117 150 113 148 117 Z"/></g>`;
-      else if (eq.face === 'face_shades') faceSVG = `<g><rect x="69" y="96" width="35" height="21" rx="10.5" fill="#ff3b93" opacity="0.84" stroke="#fff" stroke-width="2.4"/><rect x="116" y="96" width="35" height="21" rx="10.5" fill="#ff3b93" opacity="0.84" stroke="#fff" stroke-width="2.4"/><line x1="104" y1="105" x2="116" y2="105" stroke="#fff" stroke-width="3"/></g>`;
+      else if (eq.face === 'face_blueglasses') faceSVG = `<g fill="rgba(92,208,255,0.34)" stroke="#1f8ce6" stroke-width="3"><circle cx="87" cy="107" r="16.5"/><circle cx="133" cy="107" r="16.5"/><line x1="103.5" y1="107" x2="116.5" y2="107"/></g>`;
+      else if (eq.face === 'face_mintglasses') faceSVG = `<g fill="rgba(110,245,200,0.32)" stroke="#1fa87a" stroke-width="3"><circle cx="87" cy="107" r="16.5"/><circle cx="133" cy="107" r="16.5"/><line x1="103.5" y1="107" x2="116.5" y2="107"/></g>`;
+      else if (eq.face === 'face_hearts' || eq.face === 'face_rubyhearts') {
+        const hc = eq.face === 'face_rubyhearts' ? '#d91642' : '#ff3b93';
+        faceSVG = `<g fill="${hc}"><path d="M72 117 C70 113 65 117 72 123 C79 117 74 113 72 117 Z"/><path d="M148 117 C146 113 141 117 148 123 C155 117 150 113 148 117 Z"/></g>`;
+      }
+      else if (eq.face === 'face_shades') faceSVG = `<g><rect x="69" y="96" width="35" height="21" rx="10.5" fill="#2b1e36" opacity="0.86" stroke="#fff" stroke-width="2.4"/><rect x="116" y="96" width="35" height="21" rx="10.5" fill="#2b1e36" opacity="0.86" stroke="#fff" stroke-width="2.4"/><line x1="104" y1="105" x2="116" y2="105" stroke="#fff" stroke-width="3"/></g>`;
       else if (eq.face === 'face_stars') faceSVG = `<g fill="#ffc93c" stroke="#c97a00" stroke-width="1"><polygon points="71,115 73,119 77,119 74,122 75,126 71,123 67,126 68,122 65,119 69,119"/><polygon points="149,115 151,119 155,119 152,122 153,126 149,123 145,126 146,122 143,119 147,119"/></g>`;
-      else if (eq.face === 'face_mask') faceSVG = `<g><path d="M64 105 C64 89 94 89 110 101 C126 89 156 89 156 105 C156 121 124 123 110 111 C96 123 64 121 64 105 Z" fill="rgba(255,92,168,0.45)" stroke="#ffd859" stroke-width="2.4"/></g>`;
-      else if (eq.face === 'face_pearls') faceSVG = `<g fill="#fff" stroke="#ff99cc" stroke-width="1.3"><circle cx="71" cy="120" r="3"/><circle cx="77" cy="124" r="2.6"/><circle cx="149" cy="120" r="3"/><circle cx="143" cy="124" r="2.6"/></g>`;
+      else if (eq.face === 'face_mask') faceSVG = `<g><path d="M64 105 C64 89 94 89 110 101 C126 89 156 89 156 105 C156 121 124 123 110 111 C96 123 64 121 64 105 Z" fill="rgba(163,102,245,0.52)" stroke="#ffd859" stroke-width="2.4"/></g>`;
+      else if (eq.face === 'face_butterflymask') faceSVG = `<g><path d="M60 105 C60 86 94 88 110 101 C126 88 160 86 160 105 C160 123 124 124 110 111 C96 124 60 123 60 105 Z" fill="rgba(37,168,255,0.6)" stroke="#8cf0ff" stroke-width="2.4"/></g>`;
+      else if (eq.face === 'face_pearls') faceSVG = `<g fill="#fff" stroke="#a6c8e8" stroke-width="1.3"><circle cx="71" cy="120" r="3"/><circle cx="77" cy="124" r="2.6"/><circle cx="149" cy="120" r="3"/><circle cx="143" cy="124" r="2.6"/></g>`;
+      else if (eq.face === 'face_catwhiskers') faceSVG = `<g stroke="#7a3e10" stroke-width="2" stroke-linecap="round"><circle cx="110" cy="117" r="3.2" fill="#ff944d" stroke="none"/><line x1="60" y1="115" x2="78" y2="117"/><line x1="58" y1="121" x2="78" y2="121"/><line x1="60" y1="127" x2="78" y2="125"/><line x1="160" y1="115" x2="142" y2="117"/><line x1="162" y1="121" x2="142" y2="121"/><line x1="160" y1="127" x2="142" y2="125"/></g>`;
+      else if (eq.face === 'face_flowercheek') faceSVG = `<g><circle cx="72" cy="119" r="6" fill="#fff" stroke="#e0c050" stroke-width="1.4"/><circle cx="72" cy="119" r="2.6" fill="#ffd43b"/><circle cx="148" cy="119" r="6" fill="#fff" stroke="#e0c050" stroke-width="1.4"/><circle cx="148" cy="119" r="2.6" fill="#ffd43b"/></g>`;
 
-      // 8. Hand-crafted Vector Wands & Props (no raw emoji!)
+      // 8. Hand-crafted Vector Wands & Props (14 color-accurate styles!)
       let wandSVG = '';
       if (eq.wand === 'wand_heart') wandSVG = `<g transform="translate(169,144) rotate(18)"><rect x="-3" y="0" width="6" height="44" rx="3" fill="url(#gold_${uid})" stroke="${ink}" stroke-width="1.6"/><path d="M0 -4 C-9 -17 -22 -4 0 12 C22 -4 9 -17 0 -4 Z" fill="#ff479b" stroke="${ink}" stroke-width="2"/><circle cx="-5" cy="-4" r="2.4" fill="#fff" opacity="0.7"/></g>`;
       else if (eq.wand === 'wand_berry') wandSVG = `<g transform="translate(169,144) rotate(18)"><rect x="-3" y="4" width="6" height="40" rx="3" fill="#ff94c8" stroke="${ink}" stroke-width="1.6"/><path d="M0 11 C-12 6 -13 -9 0 -10 C13 -9 12 6 0 11 Z" fill="#ff4575" stroke="${ink}" stroke-width="2"/><path d="M-7 -9 Q0 -15 7 -9 L0 -5 Z" fill="#46c97b" stroke="${ink}" stroke-width="1.4"/><circle cx="-4" cy="-1" r="1.4" fill="#ffe680"/><circle cx="4" cy="1" r="1.4" fill="#ffe680"/><circle cx="0" cy="5" r="1.4" fill="#ffe680"/></g>`;
       else if (eq.wand === 'wand_rainbow') wandSVG = `<g transform="translate(169,144) rotate(16)"><rect x="-3" y="4" width="6" height="42" rx="3" fill="#82d4ff" stroke="${ink}" stroke-width="1.6"/><polygon points="0,-16 4,-5 15,-5 6,2 9,13 0,6 -9,13 -6,2 -15,-5 -4,-5" fill="url(#gold_${uid})" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/></g>`;
       else if (eq.wand === 'wand_harp') wandSVG = `<g transform="translate(162,136) rotate(10)"><path d="M0 32 C-4 8 8 -4 20 2 C26 6 24 22 14 32 Z" fill="none" stroke="#f2ae1c" stroke-width="4.5"/><line x1="6" y1="6" x2="6" y2="30" stroke="#fff" stroke-width="1.6"/><line x1="12" y1="4" x2="12" y2="29" stroke="#fff" stroke-width="1.6"/></g>`;
-      else if (eq.wand === 'wand_parasol') wandSVG = `<g transform="translate(170,136) rotate(16)"><line x1="0" y1="0" x2="0" y2="48" stroke="${ink}" stroke-width="3"/><path d="M-28 6 Q0 -26 28 6 Q14 -2 0 6 Q-14 -2 -28 6 Z" fill="#ff85bf" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/></g>`;
+      else if (eq.wand === 'wand_parasol') wandSVG = `<g transform="translate(170,136) rotate(16)"><line x1="0" y1="0" x2="0" y2="48" stroke="#6c3be0" stroke-width="3"/><path d="M-28 6 Q0 -26 28 6 Q14 -2 0 6 Q-14 -2 -28 6 Z" fill="#a36df5" stroke="#4e2099" stroke-width="2.2" stroke-linejoin="round"/></g>`;
       else if (eq.wand === 'wand_candy') wandSVG = `<g transform="translate(169,144) rotate(16)"><rect x="-2.5" y="4" width="5" height="40" rx="2.5" fill="#fff" stroke="${ink}" stroke-width="1.5"/><circle cx="0" cy="-4" r="14" fill="#ffb5e8" stroke="${ink}" stroke-width="2"/><circle cx="-7" cy="-8" r="8" fill="#a8e6ff" opacity="0.85"/><circle cx="7" cy="-6" r="8" fill="#ffe680" opacity="0.85"/></g>`;
-      else if (eq.wand === 'wand_mic') wandSVG = `<g transform="translate(169,146) rotate(22)"><rect x="-4" y="4" width="8" height="34" rx="4" fill="#ff479b" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="-2" r="11" fill="url(#gold_${uid})" stroke="${ink}" stroke-width="2"/><path d="M0 -4 C-3 -8 -7 -4 0 2 C7 -4 3 -8 0 -4 Z" fill="#ff3b93"/></g>`;
+      else if (eq.wand === 'wand_mic') wandSVG = `<g transform="translate(169,146) rotate(22)"><rect x="-4" y="4" width="8" height="34" rx="4" fill="#4a3f6b" stroke="#281e42" stroke-width="2"/><circle cx="0" cy="-2" r="11" fill="#d8d4e8" stroke="#382f54" stroke-width="2"/></g>`;
+      else if (eq.wand === 'wand_ice') wandSVG = `<g transform="translate(169,144) rotate(16)"><rect x="-3" y="4" width="6" height="42" rx="3" fill="#a8f0ff" stroke="#165f94" stroke-width="1.6"/><circle cx="0" cy="-6" r="12" fill="#7ceeff" stroke="#165f94" stroke-width="2"/><path d="M-9 -6 L9 -6 M0 -15 L0 3" stroke="#fff" stroke-width="2.5"/></g>`;
+      else if (eq.wand === 'wand_moon') wandSVG = `<g transform="translate(169,144) rotate(16)"><rect x="-3" y="4" width="6" height="42" rx="3" fill="#8a5ef0" stroke="#4820a6" stroke-width="1.6"/><path d="M6 -16 A13 13 0 1 0 6 6 A9 9 0 1 1 6 -16 Z" fill="#ffe159" stroke="#8a5500" stroke-width="1.8"/></g>`;
+      else if (eq.wand === 'wand_flower') wandSVG = `<g transform="translate(168,148) rotate(14)"><rect x="-3" y="0" width="6" height="32" rx="3" fill="#38b86a" stroke="#186e3b" stroke-width="1.6"/><circle cx="-7" cy="-4" r="8" fill="#ff4f93" stroke="${ink}" stroke-width="1.6"/><circle cx="7" cy="-4" r="8" fill="#ffd84d" stroke="${ink}" stroke-width="1.6"/><circle cx="0" cy="-12" r="8" fill="#b88aff" stroke="#4f2599" stroke-width="1.6"/></g>`;
+      else if (eq.wand === 'wand_balloon') wandSVG = `<g transform="translate(174,116)"><path d="M0 32 Q-6 50 -2 68" fill="none" stroke="#fff" stroke-width="2.4"/><ellipse cx="0" cy="8" rx="16" ry="20" fill="#42b8ff" stroke="#124e94" stroke-width="2.2"/><ellipse cx="-5" cy="2" rx="4" ry="6" fill="#fff" opacity="0.5"/></g>`;
+      else if (eq.wand === 'wand_ribbon') wandSVG = `<g transform="translate(168,144) rotate(14)"><rect x="-2" y="2" width="4" height="36" rx="2" fill="#fff" stroke="${ink}" stroke-width="1.4"/><path d="M0 2 C14 -10 2 -22 18 -34 C28 -40 16 -50 28 -58" fill="none" stroke="#ff5ca8" stroke-width="5" stroke-linecap="round"/></g>`;
+      else if (eq.wand === 'wand_violin') wandSVG = `<g transform="translate(168,144) rotate(18)"><rect x="-2.5" y="-22" width="5" height="30" fill="#592c0a"/><ellipse cx="0" cy="14" rx="12" ry="14" fill="#d47f3b" stroke="#4a2206" stroke-width="2"/><ellipse cx="0" cy="1" rx="9" ry="9" fill="#d47f3b" stroke="#4a2206" stroke-width="2"/><line x1="-14" y1="8" x2="14" y2="2" stroke="#ffe6b8" stroke-width="2.4"/></g>`;
 
-      // 9. Adorable Chubby Storybook Pets (6 styles!)
+      // 9. Adorable Chubby Storybook Pets (12 color-accurate styles!)
       let petSVG = '';
-      if (eq.pet === 'pet_bunny') petSVG = `<g transform="translate(30,174)"><ellipse cx="-7" cy="-16" rx="5" ry="12" fill="#fff" stroke="${ink}" stroke-width="2"/><ellipse cx="7" cy="-16" rx="5" ry="12" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="0" r="15" fill="#fff" stroke="${ink}" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="${ink}"/><circle cx="5" cy="-1" r="2.2" fill="${ink}"/><circle cx="-8.5" cy="2.5" r="2.4" fill="#ff9ed0" opacity="0.65"/><circle cx="8.5" cy="2.5" r="2.4" fill="#ff9ed0" opacity="0.65"/><circle cx="0" cy="3" r="2" fill="#ff5ca8"/></g>`;
+      if (eq.pet === 'pet_bunny') petSVG = `<g transform="translate(30,174)"><ellipse cx="-7" cy="-16" rx="5" ry="12" fill="#fff" stroke="${ink}" stroke-width="2"/><ellipse cx="7" cy="-16" rx="5" ry="12" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="0" r="15" fill="#fff" stroke="${ink}" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="${ink}"/><circle cx="5" cy="-1" r="2.2" fill="${ink}"/><circle cx="0" cy="3" r="2" fill="#ff5ca8"/></g>`;
       else if (eq.pet === 'pet_puppy') petSVG = `<g transform="translate(30,174)"><ellipse cx="-14" cy="1" rx="6" ry="10" fill="#ffd499" stroke="${ink}" stroke-width="2"/><ellipse cx="14" cy="1" rx="6" ry="10" fill="#ffd499" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="0" r="15" fill="#fff7ee" stroke="${ink}" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="${ink}"/><circle cx="5" cy="-1" r="2.2" fill="${ink}"/><circle cx="0" cy="3" r="2.4" fill="#6b3416"/></g>`;
-      else if (eq.pet === 'pet_cat') petSVG = `<g transform="translate(30,174)"><polygon points="-13,-8 -9,-22 -1,-12" fill="#ffe0f2" stroke="${ink}" stroke-width="2"/><polygon points="13,-8 9,-22 1,-12" fill="#ffe0f2" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="0" r="14.5" fill="#fff5fa" stroke="${ink}" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="${ink}"/><circle cx="5" cy="-1" r="2.2" fill="${ink}"/><path d="M-3 4 Q0 7 3 4" fill="none" stroke="${ink}" stroke-width="1.8"/></g>`;
-      else if (eq.pet === 'pet_unicorn') petSVG = `<g transform="translate(30,174)"><polygon points="0,-28 -5,-12 5,-12" fill="#ffd859" stroke="${ink}" stroke-width="1.8"/><circle cx="0" cy="0" r="15" fill="#f5eaff" stroke="${ink}" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="${ink}"/><circle cx="5" cy="-1" r="2.2" fill="${ink}"/><circle cx="-8.5" cy="2.5" r="2.3" fill="#ff9ed0" opacity="0.65"/><circle cx="8.5" cy="2.5" r="2.3" fill="#ff9ed0" opacity="0.65"/><circle cx="0" cy="4" r="2" fill="#ff7eb9"/></g>`;
+      else if (eq.pet === 'pet_cat') petSVG = `<g transform="translate(30,174)"><polygon points="-13,-8 -9,-22 -1,-12" fill="#ffb85c" stroke="#8c4c0a" stroke-width="2"/><polygon points="13,-8 9,-22 1,-12" fill="#ffb85c" stroke="#8c4c0a" stroke-width="2"/><circle cx="0" cy="0" r="14.5" fill="#ffd18a" stroke="#8c4c0a" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="#5c2d08"/><circle cx="5" cy="-1" r="2.2" fill="#5c2d08"/><path d="M-3 4 Q0 7 3 4" fill="none" stroke="#5c2d08" stroke-width="1.8"/></g>`;
+      else if (eq.pet === 'pet_unicorn') petSVG = `<g transform="translate(30,174)"><polygon points="0,-28 -5,-12 5,-12" fill="#ffd859" stroke="${ink}" stroke-width="1.8"/><circle cx="0" cy="0" r="15" fill="#e8d4ff" stroke="${ink}" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="${ink}"/><circle cx="5" cy="-1" r="2.2" fill="${ink}"/><circle cx="0" cy="4" r="2" fill="#ff7eb9"/></g>`;
       else if (eq.pet === 'pet_fairy') petSVG = `<g transform="translate(30,172)"><ellipse cx="-14" cy="0" rx="8" ry="5" fill="#fff" opacity="0.9" stroke="${ink}" stroke-width="1.6"/><ellipse cx="14" cy="0" rx="8" ry="5" fill="#fff" opacity="0.9" stroke="${ink}" stroke-width="1.6"/><path d="M0 -8 C-10 -20 -22 -4 0 12 C22 -4 10 -20 0 -8 Z" fill="#ff4f9e" stroke="${ink}" stroke-width="2"/><circle cx="-4" cy="-1" r="1.8" fill="#fff"/><circle cx="4" cy="-1" r="1.8" fill="#fff"/></g>`;
+      else if (eq.pet === 'pet_bear') petSVG = `<g transform="translate(30,174)"><circle cx="-11" cy="-11" r="6" fill="#d18f54" stroke="#5c3412" stroke-width="2"/><circle cx="11" cy="-11" r="6" fill="#d18f54" stroke="#5c3412" stroke-width="2"/><circle cx="0" cy="0" r="14.5" fill="#d18f54" stroke="#5c3412" stroke-width="2.2"/><circle cx="0" cy="3" r="6" fill="#fae3c6"/><circle cx="-5" cy="-2" r="2.2" fill="#3a1c08"/><circle cx="5" cy="-2" r="2.2" fill="#3a1c08"/><circle cx="0" cy="2" r="2.2" fill="#5c3412"/></g>`;
+      else if (eq.pet === 'pet_chick') petSVG = `<g transform="translate(30,174)"><circle cx="0" cy="0" r="14.5" fill="#ffe159" stroke="#a66f00" stroke-width="2.2"/><circle cx="-5" cy="-2" r="2.2" fill="#4a2800"/><circle cx="5" cy="-2" r="2.2" fill="#4a2800"/><polygon points="-3,3 3,3 0,8" fill="#ff8c2b"/></g>`;
+      else if (eq.pet === 'pet_fox') petSVG = `<g transform="translate(30,174)"><polygon points="-14,-6 -13,-24 -2,-11" fill="#ff944d" stroke="#8c3b0a" stroke-width="2"/><polygon points="14,-6 13,-24 2,-11" fill="#ff944d" stroke="#8c3b0a" stroke-width="2"/><circle cx="0" cy="0" r="14.5" fill="#ff944d" stroke="#8c3b0a" stroke-width="2.2"/><ellipse cx="0" cy="5" rx="9" ry="6" fill="#fff2e6"/><circle cx="-5" cy="-2" r="2.2" fill="#4a1d06"/><circle cx="5" cy="-2" r="2.2" fill="#4a1d06"/><circle cx="0" cy="3" r="2.2" fill="#4a1d06"/></g>`;
+      else if (eq.pet === 'pet_penguin') petSVG = `<g transform="translate(30,174)"><circle cx="0" cy="0" r="14.5" fill="#47a6ff" stroke="#185ba8" stroke-width="2.2"/><ellipse cx="0" cy="3" rx="10" ry="10" fill="#fff"/><circle cx="-5" cy="-2" r="2.2" fill="#183254"/><circle cx="5" cy="-2" r="2.2" fill="#183254"/><polygon points="-3,2 3,2 0,6" fill="#ffaa24"/></g>`;
+      else if (eq.pet === 'pet_dragon') petSVG = `<g transform="translate(30,174)"><polygon points="-8,-12 -11,-22 -3,-13" fill="#ffe169" stroke="#8a5500" stroke-width="1.6"/><polygon points="8,-12 11,-22 3,-13" fill="#ffe169" stroke="#8a5500" stroke-width="1.6"/><circle cx="0" cy="0" r="14.5" fill="#46d6a6" stroke="#146e50" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="#0d3d2c"/><circle cx="5" cy="-1" r="2.2" fill="#0d3d2c"/></g>`;
+      else if (eq.pet === 'pet_hamster') petSVG = `<g transform="translate(30,174)"><circle cx="-10" cy="-11" r="5" fill="#ffc78c" stroke="#8c541c" stroke-width="2"/><circle cx="10" cy="-11" r="5" fill="#ffc78c" stroke="#8c541c" stroke-width="2"/><ellipse cx="0" cy="1" rx="16" ry="13.5" fill="#ffd6a6" stroke="#8c541c" stroke-width="2.2"/><circle cx="-9" cy="4" r="4" fill="#ff9ec4" opacity="0.65"/><circle cx="9" cy="4" r="4" fill="#ff9ec4" opacity="0.65"/><circle cx="-5" cy="-2" r="2.2" fill="#4a280a"/><circle cx="5" cy="-2" r="2.2" fill="#4a280a"/></g>`;
 
       return `
         <svg viewBox="0 0 220 220" class="mascot-svg ${extraClass}" aria-label="${t.name}">
@@ -2972,7 +3029,7 @@
     ];
 
     const DRESSUP_ITEMS = [
-      // 머리 (9)
+      // 머리 (14)
       { id:'hat_none', cat:'hat', name:'기본 머리', icon:'✨', swatch:'#ffc0df', cost:0 },
       { id:'hat_ribbon', cat:'hat', name:'핑크 리본', icon:'🎀', swatch:'#ff479b', cost:0 },
       { id:'hat_tiara', cat:'hat', name:'황금 티아라', icon:'👑', swatch:'#ffd859', cost:10 },
@@ -2982,8 +3039,13 @@
       { id:'hat_beret', cat:'hat', name:'빨간 딸기베레', icon:'🍓', swatch:'#ff456e', cost:15 },
       { id:'hat_unicorn', cat:'hat', name:'유니콘 뿔', icon:'🦄', swatch:'#c78cff', cost:18 },
       { id:'hat_halo', cat:'hat', name:'황금 천사링', icon:'😇', swatch:'#ffe169', cost:20 },
+      { id:'hat_witch', cat:'hat', name:'보라 마녀모자', icon:'🧙‍♀️', swatch:'#7c4dff', cost:16 },
+      { id:'hat_crown_blue', cat:'hat', name:'사파이어 왕관', icon:'💎', swatch:'#2db3ff', cost:20 },
+      { id:'hat_bear', cat:'hat', name:'테디 곰돌이귀', icon:'🧸', swatch:'#c98850', cost:14 },
+      { id:'hat_chef', cat:'hat', name:'파티시에 모자', icon:'👩‍🍳', swatch:'#ffffff', cost:15 },
+      { id:'hat_starclip', cat:'hat', name:'쌍별 머리핀', icon:'🌟', swatch:'#ffe159', cost:12 },
 
-      // 드레스 (8) — 아이콘·이름·실제 3D 색감 100% 일치!
+      // 드레스 (14) — 아이콘·이름·실제 3D 색감 100% 일치!
       { id:'dress_none', cat:'dress', name:'기본 원피스', icon:'👚', swatch:'#ff94c8', cost:0 },
       { id:'dress_ballgown', cat:'dress', name:'스카이 볼가운', icon:'👗', swatch:'#42b8ff', cost:12 },
       { id:'dress_tutu', cat:'dress', name:'핑크 발레튜튜', icon:'🩰', swatch:'#ff85bf', cost:14 },
@@ -2992,8 +3054,14 @@
       { id:'dress_rainbow', cat:'dress', name:'무지개 드레스', icon:'🌈', swatch:'linear-gradient(135deg,#ff7eb9,#ffe159,#4de0c0,#5bc2ff)', cost:18 },
       { id:'dress_sailor', cat:'dress', name:'마린 세일러', icon:'⛵', swatch:'#2f78e6', cost:15 },
       { id:'dress_hanbok', cat:'dress', name:'노랑·분홍 한복', icon:'🎎', swatch:'#ffe885', cost:20 },
+      { id:'dress_mermaid', cat:'dress', name:'민트 인어드레스', icon:'🧜‍♀️', swatch:'#3ce0c4', cost:18 },
+      { id:'dress_emerald', cat:'dress', name:'에메랄드 숲옷', icon:'💚', swatch:'#2ec97d', cost:16 },
+      { id:'dress_sunflower', cat:'dress', name:'해바라기 원피스', icon:'🌻', swatch:'#ffd43b', cost:14 },
+      { id:'dress_ruby', cat:'dress', name:'루비 레드벨벳', icon:'🌹', swatch:'#e62e5c', cost:18 },
+      { id:'dress_snow', cat:'dress', name:'눈꽃 아이스옷', icon:'❄️', swatch:'#9ce8ff', cost:18 },
+      { id:'dress_lavender', cat:'dress', name:'라벤더 요정옷', icon:'🪻', swatch:'#b88aff', cost:16 },
 
-      // 날개 (7) — 파란 나비, 하얀 천사, 아쿠아 수정, 무지개, 별빛, 황금!
+      // 날개 (13)
       { id:'wing_none', cat:'wing', name:'기본 요정날개', icon:'🫧', swatch:'#ffd8ec', cost:0 },
       { id:'wing_butterfly', cat:'wing', name:'블루 나비날개', icon:'🦋', swatch:'#2db3ff', cost:12 },
       { id:'wing_angel', cat:'wing', name:'순백 천사날개', icon:'🕊️', swatch:'#ffffff', cost:14 },
@@ -3001,8 +3069,14 @@
       { id:'wing_rainbow', cat:'wing', name:'무지개 날개', icon:'🌈', swatch:'linear-gradient(135deg,#ff7eb9,#ffe159,#4de0c0,#5bc2ff)', cost:18 },
       { id:'wing_star', cat:'wing', name:'골드 별빛날개', icon:'⭐', swatch:'#ffe45e', cost:18 },
       { id:'wing_royal', cat:'wing', name:'황금 로열날개', icon:'👑', swatch:'#f5b82e', cost:24 },
+      { id:'wing_emerald', cat:'wing', name:'에메랄드 숲날개', icon:'🌿', swatch:'#32cc80', cost:14 },
+      { id:'wing_sakura', cat:'wing', name:'벚꽃 핑크날개', icon:'🌸', swatch:'#ff8fc6', cost:14 },
+      { id:'wing_violet', cat:'wing', name:'오로라 보라날개', icon:'🔮', swatch:'#9b63f5', cost:16 },
+      { id:'wing_coral', cat:'wing', name:'피닉스 코랄날개', icon:'🔥', swatch:'#ff6b4a', cost:18 },
+      { id:'wing_mint', cat:'wing', name:'민트 젤리날개', icon:'🍀', swatch:'#54e8cc', cost:15 },
+      { id:'wing_midnight', cat:'wing', name:'밤하늘 은하날개', icon:'🌙', swatch:'#43328a', cost:20 },
 
-      // 얼굴 (7)
+      // 얼굴 (13)
       { id:'face_none', cat:'face', name:'깨끗한 얼굴', icon:'😊', swatch:'#fff0e8', cost:0 },
       { id:'face_hearts', cat:'face', name:'하트 볼터치', icon:'💕', swatch:'#ff479b', cost:8 },
       { id:'face_glasses', cat:'face', name:'골드 둥근안경', icon:'👓', swatch:'#f0ae22', cost:10 },
@@ -3010,8 +3084,14 @@
       { id:'face_stars', cat:'face', name:'반짝 별스티커', icon:'⭐', swatch:'#ffd84d', cost:10 },
       { id:'face_mask', cat:'face', name:'라벤더 무도면', icon:'🎭', swatch:'#a86df2', cost:16 },
       { id:'face_pearls', cat:'face', name:'진주 티어드롭', icon:'🫧', swatch:'#ffffff', cost:14 },
+      { id:'face_blueglasses', cat:'face', name:'하늘 하트안경', icon:'🔵', swatch:'#3bb8ff', cost:12 },
+      { id:'face_catwhiskers', cat:'face', name:'고양이 수염', icon:'🐱', swatch:'#ffb85c', cost:10 },
+      { id:'face_flowercheek', cat:'face', name:'데이지 꽃볼', icon:'🌼', swatch:'#ffe159', cost:10 },
+      { id:'face_butterflymask', cat:'face', name:'블루 나비가면', icon:'🦋', swatch:'#25a8ff', cost:16 },
+      { id:'face_mintglasses', cat:'face', name:'민트 별안경', icon:'💚', swatch:'#34cf9b', cost:12 },
+      { id:'face_rubyhearts', cat:'face', name:'루비 볼하트', icon:'❤️', swatch:'#e62952', cost:10 },
 
-      // 요술봉·소품 (8)
+      // 요술봉·소품 (14)
       { id:'wand_none', cat:'wand', name:'빈 손', icon:'👋', swatch:'#ffe7db', cost:0 },
       { id:'wand_heart', cat:'wand', name:'하트 요술봉', icon:'💖', swatch:'#ff479b', cost:0 },
       { id:'wand_berry', cat:'wand', name:'딸기 지팡이', icon:'🍓', swatch:'#ff3b6b', cost:10 },
@@ -3020,30 +3100,54 @@
       { id:'wand_parasol', cat:'wand', name:'보라 레이스양산', icon:'☂️', swatch:'#a36df5', cost:16 },
       { id:'wand_candy', cat:'wand', name:'솜사탕 스틱', icon:'🍭', swatch:'#82e0ff', cost:14 },
       { id:'wand_mic', cat:'wand', name:'스타 마이크', icon:'🎤', swatch:'#4a3f6b', cost:18 },
+      { id:'wand_ice', cat:'wand', name:'눈꽃 얼음지팡이', icon:'❄️', swatch:'#7ceeff', cost:15 },
+      { id:'wand_moon', cat:'wand', name:'초승달 마법봉', icon:'🌙', swatch:'#ffe169', cost:15 },
+      { id:'wand_flower', cat:'wand', name:'튤립 꽃다발', icon:'🌷', swatch:'#ff699c', cost:14 },
+      { id:'wand_balloon', cat:'wand', name:'스카이 하트풍선', icon:'🎈', swatch:'#42b8ff', cost:14 },
+      { id:'wand_ribbon', cat:'wand', name:'리듬체조 리본봉', icon:'🎀', swatch:'#ff5ca8', cost:16 },
+      { id:'wand_violin', cat:'wand', name:'미니 바이올린', icon:'🎻', swatch:'#d47f3b', cost:18 },
 
-      // 마법 오라 (6)
+      // 마법 오라 (12)
       { id:'aura_none', cat:'aura', name:'오라 없음', icon:'☁️', swatch:'#ffeef7', cost:0 },
       { id:'aura_sparkles', cat:'aura', name:'반짝 별가루', icon:'✨', swatch:'#ffe159', cost:12 },
       { id:'aura_rainbow', cat:'aura', name:'무지개 후광', icon:'🌈', swatch:'linear-gradient(135deg,#ff7eb9,#ffe159,#4de0c0,#5bc2ff)', cost:15 },
       { id:'aura_cape', cat:'aura', name:'로열 루비망토', icon:'🦸‍♀️', swatch:'#e63268', cost:18 },
       { id:'aura_sakura', cat:'aura', name:'흩날리는 벚꽃', icon:'🌸', swatch:'#ffb5da', cost:16 },
       { id:'aura_hearts', cat:'aura', name:'하트 오로라링', icon:'💞', swatch:'#ff69b4', cost:20 },
+      { id:'aura_snow', cat:'aura', name:'흩날리는 눈꽃', icon:'❄️', swatch:'#a6f0ff', cost:15 },
+      { id:'aura_bubbles', cat:'aura', name:'영롱 비눗방울', icon:'🫧', swatch:'#85d6ff', cost:14 },
+      { id:'aura_bluecape', cat:'aura', name:'사파이어 망토', icon:'🧥', swatch:'#2979e6', cost:18 },
+      { id:'aura_galaxy', cat:'aura', name:'보라 은하수링', icon:'🌌', swatch:'#8e5cf5', cost:18 },
+      { id:'aura_clover', cat:'aura', name:'행운 네잎클로버', icon:'🍀', swatch:'#38cc7c', cost:15 },
+      { id:'aura_goldhalo', cat:'aura', name:'황금빛 햇살링', icon:'☀️', swatch:'#ffd43b', cost:18 },
 
-      // 미니 펫친구 (6)
+      // 미니 펫친구 (12)
       { id:'pet_none', cat:'pet', name:'혼자 놀기', icon:'🌷', swatch:'#ffeef7', cost:0 },
       { id:'pet_bunny', cat:'pet', name:'하얀 아기토끼', icon:'🐰', swatch:'#ffffff', cost:14 },
       { id:'pet_puppy', cat:'pet', name:'크림 강아지', icon:'🐶', swatch:'#ffd699', cost:14 },
       { id:'pet_cat', cat:'pet', name:'치즈 고양이', icon:'🐱', swatch:'#ffc273', cost:16 },
       { id:'pet_unicorn', cat:'pet', name:'라벤더 유니콘', icon:'🦄', swatch:'#dcc2ff', cost:20 },
       { id:'pet_fairy', cat:'pet', name:'미니 하트요정', icon:'💖', swatch:'#ff5ca8', cost:22 },
+      { id:'pet_bear', cat:'pet', name:'미니 테디베어', icon:'🧸', swatch:'#d18f54', cost:15 },
+      { id:'pet_chick', cat:'pet', name:'삐약 아기병아리', icon:'🐤', swatch:'#ffe159', cost:14 },
+      { id:'pet_fox', cat:'pet', name:'사막 아기여우', icon:'🦊', swatch:'#ff944d', cost:16 },
+      { id:'pet_penguin', cat:'pet', name:'펭귄 아기친구', icon:'🐧', swatch:'#47a6ff', cost:16 },
+      { id:'pet_dragon', cat:'pet', name:'민트 아기용', icon:'🐉', swatch:'#46d6a6', cost:20 },
+      { id:'pet_hamster', cat:'pet', name:'볼빵빵 햄스터', icon:'🐹', swatch:'#ffd6a6', cost:14 },
 
-      // 무대·지도 배경 (6)
+      // 무대·지도 배경 (12)
       { id:'bg_pinkcloud', cat:'bg', name:'핑크 구름하늘', icon:'☁️', swatch:'#ffd8ec', cost:0 },
       { id:'bg_castle', cat:'bg', name:'로열 하트성', icon:'🏰', swatch:'#e3b8ff', cost:14 },
       { id:'bg_cafe', cat:'bg', name:'딸기 케이크방', icon:'🍰', swatch:'#ffb8c8', cost:14 },
       { id:'bg_starlight', cat:'bg', name:'별빛 은하수', icon:'🌌', swatch:'#4a2682', cost:18 },
       { id:'bg_sakura', cat:'bg', name:'벚꽃잎 정원', icon:'🌸', swatch:'#ffcce6', cost:16 },
-      { id:'bg_rainbow', cat:'bg', name:'무지개 하늘성', icon:'🌈', swatch:'linear-gradient(135deg,#ffd1e8,#fff0b3,#c5f7e6,#c7e5ff)', cost:20 }
+      { id:'bg_rainbow', cat:'bg', name:'무지개 하늘성', icon:'🌈', swatch:'linear-gradient(135deg,#ffd1e8,#fff0b3,#c5f7e6,#c7e5ff)', cost:20 },
+      { id:'bg_ocean', cat:'bg', name:'산호초 바다궁전', icon:'🌊', swatch:'#6ee0ff', cost:16 },
+      { id:'bg_forest', cat:'bg', name:'요정 초록숲', icon:'🌿', swatch:'#8ae8b8', cost:15 },
+      { id:'bg_snow', cat:'bg', name:'겨울 눈꽃왕국', icon:'❄️', swatch:'#c7f2ff', cost:16 },
+      { id:'bg_sunset', cat:'bg', name:'복숭아 노을하늘', icon:'🌅', swatch:'#ffad99', cost:16 },
+      { id:'bg_lavender', cat:'bg', name:'보라 라벤더들판', icon:'🪻', swatch:'#d8b8ff', cost:16 },
+      { id:'bg_candy', cat:'bg', name:'알록달록 캔디성', icon:'🍭', swatch:'#ffe699', cost:18 }
     ];
 
     /* =====================================================================
@@ -3396,16 +3500,18 @@
         };
 
         // --- A. 3D SHOES & LEGS ---
-        const shoeCol = eq.dress === 'dress_ballgown' ? '#2482e0'
-          : eq.dress === 'dress_sailor' ? '#2563c9'
-          : eq.dress === 'dress_starlight' ? '#522ea8'
-          : teenie.dress2;
+        const shoeMap = {
+          dress_ballgown: '#2482e0', dress_sailor: '#2563c9', dress_starlight: '#522ea8',
+          dress_mermaid: '#1ca892', dress_emerald: '#1b8c54', dress_sunflower: '#c78212',
+          dress_ruby: '#9e1439', dress_snow: '#4ab4e8', dress_lavender: '#7947d6'
+        };
+        const shoeCol = shoeMap[eq.dress] || teenie.dress2;
         addEllipsoid(-13, 72, 4, 10, 7, 0, hexShade(shoeCol, 45), shoeCol, hexShade(shoeCol, -35));
         addEllipsoid(13, 72, 4, 10, 7, 0, hexShade(shoeCol, 45), shoeCol, hexShade(shoeCol, -35));
         addSphere(-12, 62, 1, 6.5, '#fff6f0', '#ffe7db', '#f2ccb8', null);
         addSphere(12, 62, 1, 6.5, '#fff6f0', '#ffe7db', '#f2ccb8', null);
 
-        // --- B. 3D VOLUMETRIC LAYERED DRESS (8 color-accurate 3D dresses!) ---
+        // --- B. 3D VOLUMETRIC LAYERED DRESS (14 color-accurate 3D dresses!) ---
         let dTop = teenie.dress1, dMid = teenie.dress2, dHem = hexShade(teenie.dress2, -18), dStroke = '#7a2b52';
         let skirtW = 36, frillCount = 12, frillCol = '#ffffff';
         if (eq.dress === 'dress_ballgown') { dTop = '#8be0ff'; dMid = '#3ab0ff'; dHem = '#1b76db'; dStroke = '#155499'; skirtW = 48; frillCol = '#e6f8ff'; }
@@ -3415,6 +3521,12 @@
         else if (eq.dress === 'dress_rainbow') { dTop = '#ff85bf'; dMid = '#ffe159'; dHem = '#5be0b5'; skirtW = 45; frillCol = '#85d6ff'; }
         else if (eq.dress === 'dress_sailor') { dTop = '#ffffff'; dMid = '#2f78e6'; dHem = '#1f5bbf'; dStroke = '#16418a'; skirtW = 38; frillCol = '#ffffff'; }
         else if (eq.dress === 'dress_hanbok') { dTop = '#fff5b8'; dMid = '#ff7eb9'; dHem = '#e84c96'; skirtW = 48; frillCol = '#ffc7e3'; }
+        else if (eq.dress === 'dress_mermaid') { dTop = '#b8fff0'; dMid = '#3ce0c4'; dHem = '#1da694'; dStroke = '#13695e'; skirtW = 44; frillCount = 14; frillCol = '#8ff7e6'; }
+        else if (eq.dress === 'dress_emerald') { dTop = '#8bf2b8'; dMid = '#2ec97d'; dHem = '#188c52'; dStroke = '#0e5932'; skirtW = 46; frillCount = 14; frillCol = '#e6ffcf'; }
+        else if (eq.dress === 'dress_sunflower') { dTop = '#fff3a8'; dMid = '#ffd43b'; dHem = '#f09d18'; dStroke = '#8a4f00'; skirtW = 45; frillCount = 14; frillCol = '#fffbe6'; }
+        else if (eq.dress === 'dress_ruby') { dTop = '#ff6b8b'; dMid = '#e62e5c'; dHem = '#a8133a'; dStroke = '#690822'; skirtW = 48; frillCount = 14; frillCol = '#ffe699'; }
+        else if (eq.dress === 'dress_snow') { dTop = '#eefbff'; dMid = '#9ce8ff'; dHem = '#5bc8f5'; dStroke = '#1f72a8'; skirtW = 47; frillCount = 16; frillCol = '#ffffff'; }
+        else if (eq.dress === 'dress_lavender') { dTop = '#e3ccff'; dMid = '#b88aff'; dHem = '#8c56e8'; dStroke = '#4f2599'; skirtW = 46; frillCount = 14; frillCol = '#f5ebff'; }
 
         // Torso bodice 3D
         addSphere(0, 14, 0, 19, hexShade(dTop, 28), dTop, hexShade(dTop, -22), dStroke);
@@ -3428,7 +3540,7 @@
             : (idx === 0 ? dTop : idx === 1 ? dMid : dHem);
           addEllipsoid(0, ry, 0, rad, 13, 0, hexShade(col, 36), col, hexShade(col, -25), dStroke);
           // 3D scalloped frills / details around all 360 degrees!
-          if (idx === 2 || (eq.dress === 'dress_tutu' && idx === 1)) {
+          if (idx === 2 || ((eq.dress === 'dress_tutu' || eq.dress === 'dress_snow') && idx === 1)) {
             for (let k = 0; k < frillCount; k++) {
               const a = (k / frillCount) * Math.PI * 2;
               const fx = Math.cos(a) * (rad - 3), fz = Math.sin(a) * (rad - 3);
@@ -3452,14 +3564,35 @@
               addSphere(Math.cos(a) * (rad + 2), ry + 3, Math.sin(a) * (rad + 2), 4.2, '#ffffff', '#ffe45e', '#d48c00', null, 3);
             }
           }
+          // Mermaid Dress: shimmering pearl shells around waist!
+          if (eq.dress === 'dress_mermaid' && idx === 0) {
+            for (let k = 0; k < 10; k++) {
+              const a = (k / 10) * Math.PI * 2;
+              addSphere(Math.cos(a) * (rad + 1), ry + 2, Math.sin(a) * (rad + 1), 4.2, '#ffffff', '#e8fff9', '#8ce8dc', '#13695e', 3);
+            }
+          }
+          // Emerald / Ruby / Snow / Lavender skirt ornaments!
+          if ((eq.dress === 'dress_emerald' || eq.dress === 'dress_ruby' || eq.dress === 'dress_snow' || eq.dress === 'dress_lavender') && idx === 1) {
+            const gemC = eq.dress === 'dress_emerald' ? '#ffe66d' : eq.dress === 'dress_ruby' ? '#ff3b6b' : eq.dress === 'dress_snow' ? '#e0faff' : '#e6ccff';
+            for (let k = 0; k < 8; k++) {
+              const a = (k / 8) * Math.PI * 2;
+              addSphere(Math.cos(a) * (rad + 2), ry + 3, Math.sin(a) * (rad + 2), 4.4, '#ffffff', gemC, hexShade(gemC, -30), dStroke, 3);
+            }
+          }
         });
 
         // Front brooch & Back satin bow on waist (visible when rotated!)
-        addSphere(0, 18, 19, 6.2, '#fff5b0', eq.dress === 'dress_sailor' ? '#ff3b5c' : teenie.accent, '#c97a00', dStroke, 2);
+        const broochCol = eq.dress === 'dress_sailor' ? '#ff3b5c'
+          : eq.dress === 'dress_sunflower' ? '#7a4114'
+          : eq.dress === 'dress_mermaid' ? '#fff4b8'
+          : eq.dress === 'dress_emerald' ? '#ffe159'
+          : eq.dress === 'dress_snow' ? '#54c8ff'
+          : teenie.accent;
+        addSphere(0, 18, 19, 6.2, '#fff5b0', broochCol, hexShade(broochCol, -35), dStroke, 2);
         // Back dress bow (cute detail when spinning 180°!)
         addEllipsoid(-9, 25, -20, 9, 6, -0.25, '#ffffff', dTop, dMid, dStroke, 2);
         addEllipsoid(9, 25, -20, 9, 6, 0.25, '#ffffff', dTop, dMid, dStroke, 2);
-        addSphere(0, 25, -21, 5.5, '#fff5b0', teenie.accent, '#c97a00', dStroke, 3);
+        addSphere(0, 25, -21, 5.5, '#fff5b0', broochCol, hexShade(broochCol, -35), dStroke, 3);
         // Sailor square back flap!
         if (eq.dress === 'dress_sailor') {
           addPoly3D([[-15, 6, -15],[15, 6, -15],[16, 24, -20],[-16, 24, -20]], '#2f78e6', '#ffffff', 2.2, 1, 2);
@@ -3469,7 +3602,7 @@
         addEllipsoid(-24, 20, 6, 9, 6.5, -0.45, '#fff7f2', '#ffe7db', '#efc2ab');
         addEllipsoid(24, 20, 6, 9, 6.5, 0.45, '#fff7f2', '#ffe7db', '#efc2ab');
 
-        // --- D. 3D DOUBLE-SIDED FLAPPING WINGS (TRUE COLORS + FULL BACK VIEW!) ---
+        // --- D. 3D DOUBLE-SIDED FLAPPING WINGS (13 TRUE COLORS + FULL BACK VIEW!) ---
         const pushWingPair = (cfg) => {
           [-1, 1].forEach(side => {
             const fl = flap;
@@ -3510,28 +3643,32 @@
           });
         };
 
-        if (eq.wing === 'wing_butterfly') {
-          // TRUE VIVID SAPPHIRE-SKY BLUE BUTTERFLY WINGS!
-          pushWingPair({ main: '#25a8ff', inner: '#8ff0ff', sub: '#1888e8', edge: '#0f4c94', gem1: '#ffe66d', gem2: '#ffffff', alpha: 0.95 });
-        } else if (eq.wing === 'wing_angel') {
-          pushWingPair({ main: '#ffffff', inner: '#e8f4ff', sub: '#f5faff', edge: '#8ab8e6', gem1: '#d9ecff', alpha: 0.98 });
-        } else if (eq.wing === 'wing_crystal') {
-          pushWingPair({ main: '#82eeff', inner: '#e0fbff', sub: '#52c8f5', edge: '#1d82c4', gem1: '#ffffff', gem2: '#c9f7ff', alpha: 0.88 });
-        } else if (eq.wing === 'wing_rainbow') {
-          pushWingPair({ main: '#ff7eb9', inner: '#ffe159', sub: '#4de0c0', edge: '#782b52', gem1: '#5bc2ff', gem2: '#c58cff', alpha: 0.95 });
-        } else if (eq.wing === 'wing_star') {
-          pushWingPair({ main: '#ffe45e', inner: '#fff8c2', sub: '#ffb82e', edge: '#b86b00', gem1: '#ffffff', gem2: '#ff7eb9', alpha: 0.96 });
-        } else if (eq.wing === 'wing_royal') {
-          pushWingPair({ main: '#ffd452', inner: '#fff3b8', sub: '#e6a21c', edge: '#995c00', gem1: '#ff2e63', gem2: '#ffffff', alpha: 0.97 });
-        } else {
-          // Default fairy translucent wings matching character palette
-          pushWingPair({ main: '#ffffff', inner: teenie.hair1, sub: '#fff5fa', edge: teenie.hair2, alpha: 0.85 });
-        }
+        const wingCfgs = {
+          wing_butterfly: { main: '#25a8ff', inner: '#8ff0ff', sub: '#1888e8', edge: '#0f4c94', gem1: '#ffe66d', gem2: '#ffffff', alpha: 0.95 },
+          wing_angel:     { main: '#ffffff', inner: '#e8f4ff', sub: '#f5faff', edge: '#8ab8e6', gem1: '#d9ecff', alpha: 0.98 },
+          wing_crystal:   { main: '#82eeff', inner: '#e0fbff', sub: '#52c8f5', edge: '#1d82c4', gem1: '#ffffff', gem2: '#c9f7ff', alpha: 0.88 },
+          wing_rainbow:   { main: '#ff7eb9', inner: '#ffe159', sub: '#4de0c0', edge: '#782b52', gem1: '#5bc2ff', gem2: '#c58cff', alpha: 0.95 },
+          wing_star:      { main: '#ffe45e', inner: '#fff8c2', sub: '#ffb82e', edge: '#b86b00', gem1: '#ffffff', gem2: '#ff7eb9', alpha: 0.96 },
+          wing_royal:     { main: '#ffd452', inner: '#fff3b8', sub: '#e6a21c', edge: '#995c00', gem1: '#ff2e63', gem2: '#ffffff', alpha: 0.97 },
+          wing_emerald:   { main: '#32cc80', inner: '#9ef7c6', sub: '#1da662', edge: '#0f6137', gem1: '#ffe66d', gem2: '#ffffff', alpha: 0.94 },
+          wing_sakura:    { main: '#ff96cc', inner: '#ffe0f0', sub: '#ff69b4', edge: '#b5286e', gem1: '#ffffff', gem2: '#ffe169', alpha: 0.94 },
+          wing_violet:    { main: '#9b63f5', inner: '#d9b8ff', sub: '#6d36cf', edge: '#3f178a', gem1: '#7ceeff', gem2: '#ffe47a', alpha: 0.94 },
+          wing_coral:     { main: '#ff6b4a', inner: '#ffc470', sub: '#e63b2e', edge: '#991b14', gem1: '#ffe866', gem2: '#ffffff', alpha: 0.96 },
+          wing_mint:      { main: '#54e8cc', inner: '#c4fff2', sub: '#2bc4a8', edge: '#147866', gem1: '#ffffff', gem2: '#ffe680', alpha: 0.91 },
+          wing_midnight:  { main: '#43328a', inner: '#7e63d9', sub: '#281c61', edge: '#150d3b', gem1: '#ffe866', gem2: '#85e3ff', alpha: 0.97 }
+        };
+        pushWingPair(wingCfgs[eq.wing] || { main: '#ffffff', inner: teenie.hair1, sub: '#fff5fa', edge: teenie.hair2, alpha: 0.85 });
 
-        // --- E. 3D ROYAL CAPE (flows cleanly behind back when equipped!) ---
-        if (eq.aura === 'aura_cape') {
+        // --- E. 3D ROYAL CAPES (flows cleanly behind back when equipped!) ---
+        if (eq.aura === 'aura_cape' || eq.aura === 'aura_bluecape') {
           const capeSway = Math.sin(tSec * 3.2) * 3;
-          addPoly3D([[-18, 8, -14],[18, 8, -14],[34 + capeSway, 72, -30],[-34 + capeSway, 72, -30]], '#e62c68', '#ffd859', 2.8, 0.96, -2);
+          const isBlueCape = eq.aura === 'aura_bluecape';
+          addPoly3D(
+            [[-18, 8, -14],[18, 8, -14],[34 + capeSway, 72, -30],[-34 + capeSway, 72, -30]],
+            isBlueCape ? '#246ee0' : '#e62c68',
+            isBlueCape ? '#a8e8ff' : '#ffd859',
+            2.8, 0.96, -2
+          );
         }
 
         // --- F. 3D HEAD & GLOSSY HAIR SPHERE + 10 3D HAIRSTYLES ---
@@ -3698,35 +3835,67 @@
               }
               ctx.restore();
 
-              // 3D Face Accessories projected onto face!
-              if (eq.face === 'face_glasses' || eq.face === 'face_shades') {
-                const isShades = eq.face === 'face_shades';
+              // 3D Face Accessories projected onto face (13 styles!)
+              if (eq.face === 'face_glasses' || eq.face === 'face_shades' || eq.face === 'face_blueglasses' || eq.face === 'face_mintglasses') {
                 const lp = proj(-16.5, -31, 41), rp = proj(16.5, -31, 41);
-                ctx.strokeStyle = isShades ? '#2b1e36' : '#e59a12';
-                ctx.lineWidth = Math.max(2, 2.8 * lp.s);
+                const rim = eq.face === 'face_shades' ? '#2b1e36'
+                  : eq.face === 'face_blueglasses' ? '#1f8ce6'
+                  : eq.face === 'face_mintglasses' ? '#1fa87a' : '#e59a12';
+                const lens = eq.face === 'face_shades' ? 'rgba(42, 26, 58, 0.84)'
+                  : eq.face === 'face_blueglasses' ? 'rgba(92, 208, 255, 0.36)'
+                  : eq.face === 'face_mintglasses' ? 'rgba(110, 245, 200, 0.34)' : 'rgba(255, 255, 255, 0.24)';
+                ctx.strokeStyle = rim;
+                ctx.lineWidth = Math.max(2, 2.9 * lp.s);
                 [lp, rp].forEach(gp => {
                   ctx.beginPath();
                   ctx.ellipse(gp.x, gp.y, 12 * gp.s * squashX, 11 * gp.s, 0, 0, Math.PI * 2);
-                  ctx.fillStyle = isShades ? 'rgba(42, 26, 58, 0.84)' : 'rgba(255, 255, 255, 0.24)';
+                  ctx.fillStyle = lens;
                   ctx.fill();
                   ctx.stroke();
                 });
                 ctx.beginPath(); ctx.moveTo(lp.x + 11 * lp.s * squashX, lp.y); ctx.lineTo(rp.x - 11 * rp.s * squashX, rp.y); ctx.stroke();
-              } else if (eq.face === 'face_mask') {
+              } else if (eq.face === 'face_mask' || eq.face === 'face_butterflymask') {
+                const isBlueMask = eq.face === 'face_butterflymask';
                 const lp = proj(-16, -31, 41), rp = proj(16, -31, 41), cp = proj(0, -32, 43);
                 ctx.beginPath();
-                ctx.ellipse(lp.x, lp.y, 14 * lp.s * squashX, 11 * lp.s, -0.15, 0, Math.PI * 2);
-                ctx.ellipse(rp.x, rp.y, 14 * rp.s * squashX, 11 * rp.s, 0.15, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(163, 102, 245, 0.56)';
+                ctx.ellipse(lp.x, lp.y, (isBlueMask ? 15.5 : 14) * lp.s * squashX, (isBlueMask ? 12.5 : 11) * lp.s, -0.22, 0, Math.PI * 2);
+                ctx.ellipse(rp.x, rp.y, (isBlueMask ? 15.5 : 14) * rp.s * squashX, (isBlueMask ? 12.5 : 11) * rp.s, 0.22, 0, Math.PI * 2);
+                ctx.fillStyle = isBlueMask ? 'rgba(37, 168, 255, 0.62)' : 'rgba(163, 102, 245, 0.56)';
                 ctx.fill();
-                ctx.strokeStyle = '#ffd859';
+                ctx.strokeStyle = isBlueMask ? '#8cf0ff' : '#ffd859';
                 ctx.lineWidth = Math.max(1.8, 2.4 * cp.s);
                 ctx.stroke();
-              } else if (eq.face === 'face_hearts' || eq.face === 'face_stars' || eq.face === 'face_pearls') {
+              } else if (eq.face === 'face_catwhiskers') {
+                const np = proj(0, -23, 41);
+                ctx.beginPath(); ctx.arc(np.x, np.y, Math.max(2, 3.2 * np.s), 0, Math.PI * 2);
+                ctx.fillStyle = '#ff944d'; ctx.fill();
+                ctx.strokeStyle = '#7a3e10'; ctx.lineWidth = Math.max(1.5, 2.1 * np.s); ctx.lineCap = 'round';
+                [-1, 1].forEach(side => {
+                  [-4, 0, 4].forEach(dy => {
+                    const p1 = proj(side * 16, -21 + dy * 0.6, 37);
+                    const p2 = proj(side * 33, -22 + dy * 1.4, 29);
+                    ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+                  });
+                });
+              } else if (eq.face === 'face_flowercheek') {
                 [-1, 1].forEach(side => {
                   const ap = proj(side * 25, -20, 36);
-                  ctx.fillStyle = eq.face === 'face_hearts' ? '#ff3385' : eq.face === 'face_stars' ? '#ffd43b' : '#ffffff';
-                  ctx.beginPath(); ctx.arc(ap.x, ap.y, Math.max(2, 3.6 * ap.s), 0, Math.PI * 2); ctx.fill();
+                  const rr = Math.max(1.6, 2.6 * ap.s);
+                  ctx.fillStyle = '#ffffff';
+                  for (let k = 0; k < 5; k++) {
+                    const a = (k / 5) * Math.PI * 2;
+                    ctx.beginPath(); ctx.arc(ap.x + Math.cos(a) * rr * 1.3 * squashX, ap.y + Math.sin(a) * rr * 1.3, rr, 0, Math.PI * 2); ctx.fill();
+                  }
+                  ctx.fillStyle = '#ffd43b';
+                  ctx.beginPath(); ctx.arc(ap.x, ap.y, rr * 0.9, 0, Math.PI * 2); ctx.fill();
+                });
+              } else if (eq.face === 'face_hearts' || eq.face === 'face_stars' || eq.face === 'face_pearls' || eq.face === 'face_rubyhearts') {
+                [-1, 1].forEach(side => {
+                  const ap = proj(side * 25, -20, 36);
+                  ctx.fillStyle = eq.face === 'face_hearts' ? '#ff3385'
+                    : eq.face === 'face_rubyhearts' ? '#d91642'
+                    : eq.face === 'face_stars' ? '#ffd43b' : '#ffffff';
+                  ctx.beginPath(); ctx.arc(ap.x, ap.y, Math.max(2, 4.1 * ap.s), 0, Math.PI * 2); ctx.fill();
                 });
               }
               ctx.restore();
@@ -3734,7 +3903,7 @@
           });
         }
 
-        // --- H. 3D HATS & HEADPIECES (9 detailed 3D styles!) ---
+        // --- H. 3D HATS & HEADPIECES (14 detailed 3D styles!) ---
         if (eq.hat === 'hat_ribbon') {
           addEllipsoid(-14, -76, 16, 13, 9, -0.35, '#ff94c8', '#ff3b93', '#bd1c66', '#782b52', 6);
           addEllipsoid(14, -76, 16, 13, 9, 0.35, '#ff94c8', '#ff3b93', '#bd1c66', '#782b52', 6);
@@ -3754,7 +3923,6 @@
             addEllipsoid(s * 18, -93, 9, 4.5, 14, s * 0.22, '#ffd6eb', '#ff94c8', '#e05a9d', null, 7);
           });
         } else if (eq.hat === 'hat_cat') {
-          // True cheese-amber cat ears matching 🐱!
           [-1, 1].forEach(s => {
             addPoly3D([[s * 10, -74, 8],[s * 24, -100, 4],[s * 32, -72, 2]], '#ffb85c', '#8c4c0a', 2.2, 1, 6);
             addPoly3D([[s * 15, -75, 10],[s * 23, -92, 6],[s * 27, -74, 5]], '#ffe8c2', null, 0, 1, 7);
@@ -3771,9 +3939,34 @@
             const a = (k / 14) * Math.PI * 2;
             addSphere(Math.cos(a) * 26, -98, Math.sin(a) * 18, 4.2, '#ffffff', '#ffe45e', '#d48c00', null, 6);
           }
+        } else if (eq.hat === 'hat_witch') {
+          addEllipsoid(0, -74, 0, 42, 11, -0.06, '#a682ff', '#6c3be0', '#3d1996', '#280d6b', 6);
+          addPoly3D([[-22,-76,6],[0,-118,-4],[22,-76,6]], '#7c4dff', '#280d6b', 2.2, 1, 7);
+          addSphere(0, -79, 20, 6.2, '#ffffff', '#ffd859', '#c97f00', '#6e4200', 8);
+        } else if (eq.hat === 'hat_crown_blue') {
+          addPoly3D([[-24,-74,16],[-16,-94,16],[-6,-82,18],[0,-100,19],[6,-82,18],[16,-94,16],[24,-74,16]], '#9ce8ff', '#125494', 2.2, 1, 8);
+          addSphere(0, -83, 21, 5.5, '#b8f4ff', '#1b8cff', '#0b4ca6', '#0a336e', 9);
+          addSphere(-14, -82, 18, 3.6, '#ffffff', '#e6f8ff', '#7ac8ff', null, 9);
+          addSphere(14, -82, 18, 3.6, '#ffffff', '#e6f8ff', '#7ac8ff', null, 9);
+        } else if (eq.hat === 'hat_bear') {
+          [-1, 1].forEach(s => {
+            addSphere(s * 24, -80, 2, 13.5, '#e8b07a', '#c98850', '#8c5424', '#5c3412', 6);
+            addSphere(s * 24, -80, 10, 7.5, '#fff0dc', '#f5d0a9', '#c9986b', null, 7);
+          });
+        } else if (eq.hat === 'hat_chef') {
+          addEllipsoid(0, -76, 2, 26, 10, 0, '#ffffff', '#f8fafc', '#d5e0eb', '#78889c', 6);
+          addSphere(-16, -90, 2, 14, '#ffffff', '#ffffff', '#dce6f0', '#78889c', 7);
+          addSphere(0, -96, 2, 16, '#ffffff', '#ffffff', '#dce6f0', '#78889c', 7);
+          addSphere(16, -90, 2, 14, '#ffffff', '#ffffff', '#dce6f0', '#78889c', 7);
+          addSphere(0, -76, 20, 4.2, '#ff9ed0', '#ff3b6b', '#b8143d', null, 8);
+        } else if (eq.hat === 'hat_starclip') {
+          [-1, 1].forEach(s => {
+            addSphere(s * 25, -67, 24, 7.5, '#ffffff', '#ffe159', '#d48c00', '#8a5500', 7);
+            addSphere(s * 25, -67, 29, 3.5, '#ffffff', s < 0 ? '#ff479b' : '#42b8ff', '#6e284c', null, 8);
+          });
         }
 
-        // --- I. 3D WANDS & HANDHELD PROPS (attached to 3D right hand!) ---
+        // --- I. 3D WANDS & HANDHELD PROPS (14 styles attached to 3D right hand!) ---
         if (eq.wand && eq.wand !== 'wand_none') {
           const hx = 34, hy = 18, hz = 16;
           if (eq.wand === 'wand_heart') {
@@ -3800,10 +3993,43 @@
           } else if (eq.wand === 'wand_mic') {
             addLine3D([hx, hy + 18, hz], [hx + 5, hy - 8, hz + 5], '#4a3f6b', 6.5, 4);
             addSphere(hx + 6, hy - 15, hz + 6, 9, '#ffffff', '#d8d4e8', '#7a7299', '#382f54', 5);
+          } else if (eq.wand === 'wand_ice') {
+            addLine3D([hx, hy + 24, hz], [hx + 6, hy - 14, hz + 4], '#a8f0ff', 4.5, 4);
+            addSphere(hx + 7, hy - 21, hz + 5, 10.5, '#ffffff', '#7ceeff', '#2694d6', '#165f94', 5);
+            for (let k = 0; k < 6; k++) {
+              const a = (k / 6) * Math.PI * 2;
+              addSphere(hx + 7 + Math.cos(a) * 11, hy - 21 + Math.sin(a) * 11, hz + 6, 3.2, '#ffffff', '#c7f7ff', '#5ec8f0', null, 6);
+            }
+          } else if (eq.wand === 'wand_moon') {
+            addLine3D([hx, hy + 24, hz], [hx + 6, hy - 12, hz + 4], '#8a5ef0', 4.5, 4);
+            addSphere(hx + 7, hy - 21, hz + 5, 11, '#fffbe0', '#ffe159', '#d48c00', '#8a5500', 5);
+            addSphere(hx + 12, hy - 23, hz + 8, 7.5, '#8a5ef0', '#6c3be0', '#4820a6', null, 6);
+          } else if (eq.wand === 'wand_flower') {
+            addLine3D([hx, hy + 20, hz], [hx + 5, hy - 8, hz + 4], '#38b86a', 5, 4);
+            addSphere(hx + 1, hy - 14, hz + 5, 7.5, '#ffb5d8', '#ff4f93', '#b81c59', '#782b52', 5);
+            addSphere(hx + 11, hy - 15, hz + 6, 7.5, '#fff5b0', '#ffd84d', '#d48c00', '#782b52', 5);
+            addSphere(hx + 6, hy - 22, hz + 6, 7.5, '#e6ccff', '#b88aff', '#7342cc', '#4f2599', 6);
+          } else if (eq.wand === 'wand_balloon') {
+            const floatY = Math.sin(tSec * 3.5) * 4;
+            addLine3D([hx, hy + 8, hz], [hx + 10, hy - 34 + floatY, hz + 2], '#ffffff', 2.6, 3);
+            addEllipsoid(hx + 12, hy - 50 + floatY, hz + 2, 16, 19, 0.1, '#bdf0ff', '#42b8ff', '#1b76db', '#124e94', 5);
+          } else if (eq.wand === 'wand_ribbon') {
+            addLine3D([hx, hy + 20, hz], [hx + 5, hy - 10, hz + 4], '#ffffff', 3.8, 4);
+            for (let k = 0; k < 7; k++) {
+              const rx = hx + 7 + k * 4.2;
+              const ry = hy - 12 - k * 3.8 + Math.sin(tSec * 5 + k * 0.9) * 7;
+              const rz = hz + 5 + Math.cos(tSec * 4 + k * 0.7) * 6;
+              addSphere(rx, ry, rz, 4.4 - k * 0.25, '#ffffff', k % 2 ? '#ff5ca8' : '#ffe169', '#c4276e', null, 5);
+            }
+          } else if (eq.wand === 'wand_violin') {
+            addLine3D([hx + 2, hy + 14, hz + 2], [hx + 10, hy - 22, hz + 6], '#592c0a', 4.5, 4);
+            addEllipsoid(hx + 4, hy + 6, hz + 5, 11, 13, 0.2, '#f5a962', '#d47f3b', '#8c4714', '#4a2206', 5);
+            addEllipsoid(hx + 6, hy - 6, hz + 6, 8.5, 9, 0.2, '#f5a962', '#d47f3b', '#8c4714', '#4a2206', 5);
+            addLine3D([hx - 6, hy + 2, hz + 10], [hx + 20, hy - 4, hz + 10], '#ffe6b8', 2.4, 6);
           }
         }
 
-        // --- J. 3D ORBITING MINI PETS (6 adorable 3D companions!) ---
+        // --- J. 3D ORBITING MINI PETS (12 adorable 3D companions!) ---
         if (eq.pet && eq.pet !== 'pet_none') {
           const orbitA = tSec * 1.15;
           const px = -56 + Math.cos(orbitA) * 10;
@@ -3828,21 +4054,75 @@
             addEllipsoid(px - 13, py, pz - 4, 7.5, 4.5, -0.2, '#fff', '#ffe0f2', '#ff94c8');
             addEllipsoid(px + 13, py, pz - 4, 7.5, 4.5, 0.2, '#fff', '#ffe0f2', '#ff94c8');
             addSphere(px, py, pz, 11.5, '#ff9ed0', '#ff479b', '#b8145d');
+          } else if (eq.pet === 'pet_bear') {
+            addSphere(px - 10, py - 11, pz, 6, '#e8b07a', '#d18f54', '#8c5424');
+            addSphere(px + 10, py - 11, pz, 6, '#e8b07a', '#d18f54', '#8c5424');
+            addSphere(px, py, pz, 13.5, '#ebba88', '#d18f54', '#965c29');
+            addSphere(px, py + 3, pz + 11, 5.5, '#ffffff', '#fae3c6', '#d6b289', null, 2);
+          } else if (eq.pet === 'pet_chick') {
+            addEllipsoid(px - 13, py + 2, pz, 5, 4, -0.3, '#fff7b8', '#ffe159', '#d49a14');
+            addEllipsoid(px + 13, py + 2, pz, 5, 4, 0.3, '#fff7b8', '#ffe159', '#d49a14');
+            addSphere(px, py, pz, 13, '#fffbe0', '#ffe159', '#e0a214');
+            addSphere(px, py + 2, pz + 12, 3.6, '#ffcf80', '#ff8c2b', '#c45200', null, 3);
+          } else if (eq.pet === 'pet_fox') {
+            addPoly3D([[px-14,py-4,pz],[px-12,py-23,pz],[px-2,py-10,pz]], '#ff944d', '#8c3b0a', 1.8);
+            addPoly3D([[px+14,py-4,pz],[px+12,py-23,pz],[px+2,py-10,pz]], '#ff944d', '#8c3b0a', 1.8);
+            addSphere(px, py, pz, 13.5, '#ffc294', '#ff944d', '#cc5c1b');
+            addSphere(px, py + 4, pz + 10, 6.5, '#ffffff', '#fff2e6', '#e6c8b0', null, 2);
+          } else if (eq.pet === 'pet_penguin') {
+            addEllipsoid(px - 13, py + 3, pz, 4.5, 7, 0.25, '#85ccff', '#3b96eb', '#185ba8');
+            addEllipsoid(px + 13, py + 3, pz, 4.5, 7, -0.25, '#85ccff', '#3b96eb', '#185ba8');
+            addSphere(px, py, pz, 13.5, '#85ccff', '#47a6ff', '#1c6ac2');
+            addSphere(px, py + 2, pz + 8, 9.5, '#ffffff', '#ffffff', '#dcebf7', null, 1);
+            addSphere(px, py + 2, pz + 13, 3.5, '#ffe680', '#ffaa24', '#bd6b00', null, 3);
+          } else if (eq.pet === 'pet_dragon') {
+            addPoly3D([[px-8,py-10,pz],[px-11,py-22,pz],[px-3,py-12,pz]], '#ffe169', '#b87600', 1.6);
+            addPoly3D([[px+8,py-10,pz],[px+11,py-22,pz],[px+3,py-12,pz]], '#ffe169', '#b87600', 1.6);
+            addEllipsoid(px - 14, py, pz - 4, 7, 4.5, -0.35, '#9ef7d8', '#46d6a6', '#1c8c68');
+            addEllipsoid(px + 14, py, pz - 4, 7, 4.5, 0.35, '#9ef7d8', '#46d6a6', '#1c8c68');
+            addSphere(px, py, pz, 13.5, '#9ef7d8', '#46d6a6', '#1c8c68');
+          } else if (eq.pet === 'pet_hamster') {
+            addSphere(px - 10, py - 10, pz, 5, '#ffe8cc', '#ffc78c', '#c98842');
+            addSphere(px + 10, py - 10, pz, 5, '#ffe8cc', '#ffc78c', '#c98842');
+            addEllipsoid(px, py + 1, pz, 15.5, 13, 0, '#fff4e6', '#ffd6a6', '#d99e5b');
+            addSphere(px - 9, py + 3, pz + 9, 4.5, '#ffffff', '#ff9ec4', '#e06b9b', null, 2);
+            addSphere(px + 9, py + 3, pz + 9, 4.5, '#ffffff', '#ff9ec4', '#e06b9b', null, 2);
           }
           // Cute pet eyes on front side
           addSphere(px - 4.5, py - 1, pz + 12, 2.2, '#fff', '#4a1030', '#2b081d', null, 3);
           addSphere(px + 4.5, py - 1, pz + 12, 2.2, '#fff', '#4a1030', '#2b081d', null, 3);
         }
 
-        // --- K. 3D ORBITING AURA PARTICLES ---
-        if (eq.aura === 'aura_sparkles' || eq.aura === 'aura_sakura' || eq.aura === 'aura_hearts') {
-          const pCol = eq.aura === 'aura_sparkles' ? '#ffe45e' : eq.aura === 'aura_sakura' ? '#ffb5da' : '#ff479b';
-          for (let k = 0; k < 7; k++) {
-            const ang = tSec * 1.4 + (k / 7) * Math.PI * 2;
+        // --- K. 3D ORBITING AURA PARTICLES (12 aura styles!) ---
+        if (eq.aura === 'aura_sparkles' || eq.aura === 'aura_sakura' || eq.aura === 'aura_hearts' || eq.aura === 'aura_snow' || eq.aura === 'aura_bubbles' || eq.aura === 'aura_clover') {
+          const pCol = eq.aura === 'aura_sparkles' ? '#ffe45e'
+            : eq.aura === 'aura_sakura' ? '#ffb5da'
+            : eq.aura === 'aura_snow' ? '#b8f4ff'
+            : eq.aura === 'aura_bubbles' ? '#85dcff'
+            : eq.aura === 'aura_clover' ? '#38cc7c' : '#ff479b';
+          const pCount = (eq.aura === 'aura_snow' || eq.aura === 'aura_bubbles') ? 9 : 7;
+          for (let k = 0; k < pCount; k++) {
+            const ang = tSec * (eq.aura === 'aura_snow' ? 0.95 : 1.4) + (k / pCount) * Math.PI * 2;
             const ax = Math.cos(ang) * 68;
-            const ay = -25 + Math.sin(ang * 2 + k) * 34;
+            const ay = -25 + Math.sin(ang * 2 + k) * 36;
             const az = Math.sin(ang) * 56;
-            addSphere(ax, ay, az, k % 2 ? 4.5 : 3.2, '#ffffff', pCol, hexShade(pCol, -28), null, 0);
+            const rad = eq.aura === 'aura_bubbles' ? (k % 2 ? 6.2 : 4.4) : (k % 2 ? 4.8 : 3.4);
+            const c = eq.aura === 'aura_bubbles' ? ['#85dcff','#ffb8e6','#c4b5ff'][k % 3] : pCol;
+            addSphere(ax, ay, az, rad, '#ffffff', c, hexShade(c, -26), eq.aura === 'aura_bubbles' ? '#ffffff' : null, 0);
+          }
+        } else if (eq.aura === 'aura_galaxy') {
+          for (let k = 0; k < 14; k++) {
+            const ang = tSec * 1.1 + (k / 14) * Math.PI * 2;
+            const ax = Math.cos(ang) * 76;
+            const ay = -6 + Math.sin(ang) * 24;
+            const az = Math.sin(ang) * 62;
+            const c = k % 3 === 0 ? '#ffe866' : k % 3 === 1 ? '#a678ff' : '#7ceeff';
+            addSphere(ax, ay, az, k % 2 ? 4.5 : 3.2, '#ffffff', c, hexShade(c, -30), null, 0);
+          }
+        } else if (eq.aura === 'aura_goldhalo') {
+          for (let k = 0; k < 12; k++) {
+            const ang = tSec * 0.65 + (k / 12) * Math.PI * 2;
+            addSphere(Math.cos(ang) * 74, -14 + Math.sin(ang) * 74, -36, k % 2 ? 5.5 : 3.8, '#ffffff', '#ffd84d', '#e09600', null, -4);
           }
         } else if (eq.aura === 'aura_rainbow') {
           const cols = ['#ff7eb9','#ffe159','#4de0c0','#5bc2ff'];
@@ -6663,7 +6943,7 @@
     /* =====================================================================
        12. PWA APP INSTALL & ZERO-REINSTALL OTA AUTO-UPDATE ENGINE
        ===================================================================== */
-    const APP_VERSION = '4.2.0';
+    const APP_VERSION = '4.3.0';
     let deferredInstallPrompt = null;
     let installBannerDismissed = false;
     let pwaStatusText = '';
@@ -6796,23 +7076,24 @@
     }
 
     /* =====================================================================
-       13. ANDROID / GALAXY TAB S8 BACK-BUTTON CONFIRMATION GUARD
+       13. ANDROID / GALAXY TAB S8 BACK-BUTTON CONFIRMATION GUARD (ZERO-POISON)
        ===================================================================== */
     let allowAppExit = false;
-    let backGuardArmedByGesture = false;
-    let guardPushes = 0;
+    let isAtGuardEntry = false;
+    let guardSeq = 0;
 
-    function pushGuard() {
-      if (allowAppExit) return;
+    // Chromium History Manipulation Intervention marks the *previous* history entry as skippable
+    // whenever pushState() is called WITHOUT a real user gesture (e.g. on page load or inside popstate).
+    // Therefore we ONLY ever call pushState() inside a real user gesture (pointerdown/click/touchend),
+    // keeping Entry 0 ('base') permanently unpoisoned so Back ALWAYS fires popstate on 1st, 2nd, Nth press!
+    function armBackGuardFromGesture(force = false) {
+      if (allowAppExit || isAtGuardEntry) return;
+      if (!force && isBackConfirmOpen()) return;
       try {
-        history.pushState({ hpGuard: 'active', t: Date.now() }, '');
-        guardPushes += 1;
+        guardSeq += 1;
+        history.pushState({ hpGuard: 'armed', seq: guardSeq }, '', '#hp' + guardSeq);
+        isAtGuardEntry = true;
       } catch (e) {}
-    }
-
-    function ensureBackGuard() {
-      if (allowAppExit) return;
-      if (!history.state || history.state.hpGuard !== 'active') pushGuard();
     }
 
     function isMainModalOpen() {
@@ -6831,7 +7112,8 @@
         root.classList.add('hidden');
         root.innerHTML = '';
       }
-      ensureBackGuard();
+      // Real user click -> immediately re-arm without poisoning base entry!
+      armBackGuardFromGesture(true);
     }
 
     function openBackConfirmModal() {
@@ -6840,9 +7122,9 @@
       SFX.pop();
 
       const modalOpen = isMainModalOpen();
-      let title = '🔙 뒤로 가시겠습니까?';
+      let title = '🔙 이전으로 돌아가시겠습니까?';
       let desc = '';
-      let yesLabel = '예 (뒤로 가기)';
+      let yesLabel = '예 (돌아가기)';
       let targetAction = 'map';
 
       if (modalOpen) {
@@ -6855,9 +7137,9 @@
         desc = '모험 지도 화면으로 돌아갈까요?';
         targetAction = 'map';
       } else {
-        title = '💖 뒤로 가시겠습니까?';
+        title = '💖 어플을 끄시겠습니까?';
         desc = '하츄핑 마법학교 어플에서 나가시겠습니까?';
-        yesLabel = '예 (나가기)';
+        yesLabel = '예 (어플 끄기)';
         targetAction = 'exitApp';
       }
 
@@ -6883,17 +7165,17 @@
 
       if (action === 'closeModal') {
         closeModal();
-        ensureBackGuard();
+        armBackGuardFromGesture(true);
       } else if (action === 'stopGame') {
         stopEndlessQuiz();
-        ensureBackGuard();
+        armBackGuardFromGesture(true);
       } else if (action === 'map') {
         goTab('map');
-        ensureBackGuard();
+        armBackGuardFromGesture(true);
       } else if (action === 'exitApp') {
         allowAppExit = true;
         try {
-          history.go(-(guardPushes + 1));
+          history.back();
           setTimeout(() => { try { window.close(); } catch (e) {} }, 250);
         } catch (e) {}
       }
@@ -6901,26 +7183,26 @@
 
     function initBackButtonGuard() {
       try {
-        history.replaceState({ hpGuard: 'base' }, '');
+        // Keep base entry clean & unpoisoned (never call pushState before a real user gesture!)
+        const cleanUrl = location.pathname + location.search;
+        history.replaceState({ hpGuard: 'base', seq: 0 }, '', cleanUrl);
       } catch (e) {}
-      pushGuard();
+      isAtGuardEntry = false;
 
-      // Chrome Android requires a user gesture before honoring pushState on Back!
-      const armOnGesture = () => {
+      // Arm on the first real user gesture (and whenever re-arming is needed)
+      const onRealGesture = () => armBackGuardFromGesture(false);
+      window.addEventListener('pointerdown', onRealGesture, { capture: true, passive: true });
+      window.addEventListener('click', onRealGesture, { capture: true, passive: true });
+      window.addEventListener('touchend', onRealGesture, { capture: true, passive: true });
+
+      window.addEventListener('popstate', (ev) => {
         if (allowAppExit) return;
-        if (!backGuardArmedByGesture) {
-          backGuardArmedByGesture = true;
-          pushGuard();
+        if (ev.state && ev.state.hpGuard === 'armed') {
+          isAtGuardEntry = true;
+          return;
         }
-      };
-      window.addEventListener('pointerdown', armOnGesture, { capture: true, passive: true });
-      window.addEventListener('click', armOnGesture, { capture: true, passive: true });
-
-      window.addEventListener('popstate', () => {
-        if (allowAppExit) return;
-        guardPushes = Math.max(0, guardPushes - 1);
-        // Immediately restore guard so pressing Back never abruptly closes the PWA
-        pushGuard();
+        // We cleanly landed on the unpoisoned base entry! Do NOT pushState inside popstate!
+        isAtGuardEntry = false;
         if (!isBackConfirmOpen()) {
           openBackConfirmModal();
         }
