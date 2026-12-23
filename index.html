@@ -1061,53 +1061,209 @@
     .mini-action-btn.selected { background: #24c796; color: #fff; box-shadow: 0 3px 0 #138a66; }
     .mini-action-btn.catch { background: linear-gradient(180deg, #ffe066, #ffb72b); color: #6b3600; box-shadow: 0 3px 0 #c97f00; }
 
-    /* Dress-Up Room */
-    .dressup-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 680px) { .dressup-layout { grid-template-columns: 0.9fr 1.1fr; align-items: start; } }
+    /* Dress-Up Room (Pinned 3D Character + Independently Scrollable Wardrobe!) */
+    .dressup-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      height: calc(100dvh - 190px);
+      min-height: 455px;
+    }
     .dressup-stage {
+      flex: 0 0 auto;
       background: radial-gradient(circle at 50% 42%, #fff 0%, #ffd8ec 70%, #ffb7dc 100%);
-      border: 4px solid #fff;
-      border-radius: 30px;
-      padding: 20px 14px;
+      border: 3.5px solid #fff;
+      border-radius: 26px;
+      padding: 8px 10px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      box-shadow: 0 10px 24px rgba(246, 66, 147, 0.2);
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(246, 66, 147, 0.16);
     }
-    .dressup-cats { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; padding-bottom: 2px; }
+    .dressup-wardrobe {
+      flex: 1 1 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 2.5px solid #f7cde2;
+      border-radius: 24px;
+      padding: 8px 8px 4px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(180, 60, 120, 0.08);
+    }
+    .dressup-cats {
+      flex: 0 0 auto;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      justify-content: flex-start;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 2px 5px;
+    }
+    .dressup-cats::-webkit-scrollbar { display: none; }
+    .dressup-items-scroll {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 2px 3px 14px;
+    }
     .cat-pill {
       flex-shrink: 0;
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 2.5px solid #ffb8dc;
       background: #fff;
       color: var(--berry-soft);
       font-weight: 900;
-      font-size: 13.5px;
+      font-size: 13px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .cat-pill.active {
       background: linear-gradient(180deg, #ff85bf, #f64293);
       color: #fff;
       border-color: #fff;
-      box-shadow: 0 4px 0 #be1c66;
+      box-shadow: 0 3px 0 #be1c66;
     }
-    .item-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .item-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 350px) { .item-grid { grid-template-columns: repeat(2, 1fr); } }
     .dress-item {
       background: #fff;
-      border: 3px solid #ffc7e3;
-      border-radius: 22px;
-      padding: 12px 10px;
+      border: 2.5px solid #ffc7e3;
+      border-radius: 18px;
+      padding: 9px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       cursor: pointer;
-      box-shadow: 0 5px 0 #f2a2cb;
+      box-shadow: 0 4px 0 #f2a2cb;
+      text-align: center;
     }
-    .dress-item:active { transform: translateY(3px); box-shadow: 0 2px 0 #f2a2cb; }
-    .dress-item.equipped { background: #fff0f8; border-color: var(--pink-500); box-shadow: 0 5px 0 var(--pink-500); }
+    .dress-item:active { transform: translateY(3px); box-shadow: 0 1px 0 #f2a2cb; }
+    .dress-item.equipped { background: #fff0f8; border-color: var(--pink-500); box-shadow: 0 4px 0 var(--pink-500); }
+    .dress-item .item-swatch-badge { width: 42px; height: 42px; font-size: 22px; }
+
+    @media (min-width: 720px) {
+      .dressup-layout {
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 14px;
+        align-items: stretch;
+        height: calc(100dvh - 200px);
+        min-height: 470px;
+        max-height: 760px;
+      }
+      .dressup-stage { height: 100%; justify-content: center; padding: 14px 12px; gap: 8px; border-radius: 30px; }
+      .dressup-wardrobe { height: 100%; padding: 12px 12px 6px; gap: 10px; border-radius: 28px; }
+      .dressup-cats { flex-wrap: wrap; justify-content: center; overflow-x: visible; padding-bottom: 2px; }
+      .item-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .dress-item { padding: 11px 8px; border-radius: 20px; gap: 5px; }
+      .dress-item .item-swatch-badge { width: 48px; height: 48px; font-size: 25px; }
+    }
+
+    /* Bold Quiz Result Feedback Popup & Dress-Up Purchase Confirmation Popup */
+    @keyframes fbPopIn {
+      0% { transform: scale(0.84) translateY(14px); opacity: 0; }
+      70% { transform: scale(1.03) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .quiz-fb-card {
+      animation: fbPopIn 0.28s cubic-bezier(.34,1.56,.64,1);
+      max-width: 430px !important;
+      padding: 20px 18px 18px !important;
+      border-width: 4.5px !important;
+    }
+    .quiz-fb-card.is-correct {
+      background: linear-gradient(180deg, #f3fff9 0%, #ffffff 42%, #fff5fa 100%) !important;
+      border-color: #32cc96 !important;
+      box-shadow: 0 18px 42px rgba(24, 158, 112, 0.28), 0 0 0 6px rgba(114, 237, 193, 0.35) !important;
+    }
+    .quiz-fb-card.is-wrong {
+      background: linear-gradient(180deg, #fff6f2 0%, #ffffff 42%, #fff5fa 100%) !important;
+      border-color: #ff7a6b !important;
+      box-shadow: 0 18px 42px rgba(217, 62, 86, 0.24), 0 0 0 6px rgba(255, 168, 158, 0.34) !important;
+    }
+    .quiz-fb-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      color: #fff;
+      margin-bottom: 6px;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.14);
+    }
+    .quiz-fb-stamp.correct { background: linear-gradient(180deg, #2ee09e, #12a874); box-shadow: 0 5px 0 #0b734f; }
+    .quiz-fb-stamp.wrong   { background: linear-gradient(180deg, #ff7a6b, #e63956); box-shadow: 0 5px 0 #a81c36; }
+    .quiz-fb-box {
+      background: #fff;
+      border-radius: 20px;
+      border: 2.5px solid #f4d6e6;
+      padding: 12px 14px;
+      margin: 8px 0 14px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(140, 40, 90, 0.06);
+    }
+    .quiz-fb-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .quiz-fb-chip {
+      border-radius: 16px;
+      padding: 9px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .quiz-fb-chip.picked { background: #fff1f3; border: 2px solid #ffb5c2; }
+    .quiz-fb-chip.answer { background: #e8fcf4; border: 2.5px solid #3cd49b; }
+    .quiz-fb-explain {
+      background: #fff9eb;
+      border: 2px solid #ffe08a;
+      border-radius: 15px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #6b3d00;
+      line-height: 1.48;
+      text-align: left;
+    }
+    .buy-preview-box {
+      background: linear-gradient(160deg, #fff5fa 0%, #fffbe8 100%);
+      border: 3px solid #ffc0df;
+      border-radius: 24px;
+      padding: 14px 14px 12px;
+      margin: 10px 0 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+    .buy-preview-swatch {
+      width: 78px;
+      height: 78px;
+      border-radius: 24px;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 18px rgba(180, 50, 115, 0.22);
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+    }
 
     /* Bottom Navigation */
     .bottom-nav {
@@ -1634,12 +1790,12 @@
     }
     .t3d-stage-wrap.studio-lg {
       max-width: 100%;
-      height: 295px;
+      height: clamp(168px, 26dvh, 224px);
       background: transparent;
       border: none;
     }
     @media (min-width: 720px) {
-      .t3d-stage-wrap.studio-lg { height: 340px; }
+      .t3d-stage-wrap.studio-lg { flex: 1 1 auto; height: auto; min-height: 240px; max-height: 430px; }
     }
     .t3d-canvas {
       width: 100%;
@@ -1651,8 +1807,8 @@
     .t3d-canvas:active { cursor: grabbing; }
     .t3d-hint-badge {
       position: absolute;
-      top: 8px;
-      left: 10px;
+      top: 6px;
+      left: 8px;
       background: rgba(255, 255, 255, 0.88);
       color: var(--berry-soft);
       font-size: 11px;
@@ -1671,14 +1827,14 @@
       width: 100%;
     }
     .t3d-ctrl-btn {
-      height: 36px;
-      padding: 0 11px;
+      height: 34px;
+      padding: 0 10px;
       border-radius: 999px;
       border: 2px solid #f8cde2;
       background: rgba(255, 255, 255, 0.94);
       color: var(--berry-text);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 900;
       cursor: pointer;
       display: inline-flex;
@@ -1687,6 +1843,7 @@
       box-shadow: 0 3px 0 #f2c0d9;
       transition: transform 0.1s ease;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .t3d-ctrl-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #f2c0d9; }
     .t3d-ctrl-btn.active {
@@ -1694,6 +1851,18 @@
       color: #fff;
       border-color: #fff;
       box-shadow: 0 3px 0 #be1c66;
+    }
+    @media (max-width: 719px) {
+      .dressup-stage .t3d-ctrl-bar {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .dressup-stage .t3d-ctrl-bar::-webkit-scrollbar { display: none; }
+      .dressup-stage .t3d-ctrl-btn { height: 30px; padding: 0 9px; font-size: 11.5px; }
     }
 
     /* Clean Picture-Book 1-Tap Island Grid (Khan Kids / Duolingo ABC Style) */
@@ -5626,6 +5795,110 @@
       }
     }
 
+    function buildWrongExplanation(q, selected) {
+      let core = String(q.praise || '')
+        .replace(/^(정답이야!|정답!|맞았어!|딩동댕!|우와!|대단해!|천재야!|최고야!|잘했어!|완벽해!|정확해!|짝짝짝!|멋져!|와아!|초성 퀴즈 천재!|수열 규칙 천재!|규칙 찾기 천재야!|구구단 천재!|9세 시간 마스터!|시간 계산 척척!|요일 계산 척척!|곱셈 문장제까지 척척!)\s*/g, '')
+        .replace(/,\s*[^,]+$/g, '')
+        .replace(/정말 똑똑해|초등 국어 박사님이야|완벽해|성공/g, '')
+        .trim();
+      if (!core || core.length < 4) {
+        core = `이 문제의 알맞은 정답은 "${q.answer}"이에요!`;
+      } else if (!/[.!요]$/.test(core)) {
+        core = core + '!';
+      }
+      const cleanPrompt = String(q.prompt || '').replace(/<[^>]+>/g, '').trim();
+      return {
+        prompt: cleanPrompt,
+        detail: core,
+        speakHint: `내가 고른 답은 ${selected}, 알맞은 정답은 ${q.answer}이에요. ${core}`
+      };
+    }
+
+    function quizAdvanceNext() {
+      closeModal();
+      const g = activeGame;
+      if (!g || g.mode !== 'quiz') return;
+      if (g.cycleCount >= 5) {
+        triggerFiveStreakBonus();
+        return;
+      }
+      g.question = g.isReview ? pullNextReviewItem(g) : generateFreshQuestion(g.kind, g.age);
+      g.locked = false;
+      g.mood = 'happy';
+      g.feedback = null;
+      render();
+      speak(g.question.speakText);
+    }
+
+    function quizRetryCurrent() {
+      closeModal();
+      const g = activeGame;
+      if (!g || g.mode !== 'quiz') return;
+      g.locked = false;
+      g.mood = 'happy';
+      document.querySelectorAll('.choice-btn.wrong').forEach(b => b.classList.remove('wrong'));
+    }
+
+    function openQuizFeedbackModal(isCorrect, q, selected) {
+      const g = activeGame;
+      const p = getActivePartner();
+      if (isCorrect) {
+        const isBonusReady = g.cycleCount >= 5;
+        const heartsMini = [0,1,2,3,4].map(i => `<span style="font-size:17px; opacity:${i < g.cycleCount ? 1 : 0.28};">💖</span>`).join('');
+        showModal(`
+          <div class="modal-card quiz-fb-card is-correct" id="quizFeedbackModal">
+            <div class="quiz-fb-stamp correct">⭕ 정답입니다!</div>
+            <div style="width:116px; height:116px; margin:2px auto;">${renderTeenieSVG(p.id, 'excited', 'bounce')}</div>
+            <div class="quiz-fb-box">
+              <div style="font-size:12.5px; font-weight:900; color:#128c61; margin-bottom:4px;">✨ 완벽하게 맞췄어요!</div>
+              <div style="font-size:26px; font-weight:900; color:#0b734f; margin-bottom:6px; word-break:keep-all;">${q.answer}</div>
+              <p style="font-size:15px; font-weight:800; color:var(--berry-text); margin:0 0 10px; line-height:1.45;">${q.praise}</p>
+              <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; align-items:center;">
+                <span style="background:#ffe4f2; color:#d92374; font-size:13.5px; font-weight:900; padding:4px 12px; border-radius:999px;">💖 하트 +2</span>
+                <span style="background:#fff3c4; color:#9c6200; font-size:13.5px; font-weight:900; padding:4px 12px; border-radius:999px;">⭐ ${g.sessionSolved}문제 성공</span>
+              </div>
+              <div style="margin-top:8px;">${heartsMini} <span style="font-size:12px; font-weight:900; color:var(--berry-soft);">(${g.cycleCount}/5)</span></div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="jelly-btn jelly-white" style="min-width:56px; min-height:54px; padding:0 14px; font-size:19px;" onclick="speak(activeGame.question.praise, 'praise')" aria-label="칭찬 다시 듣기">🔊</button>
+              <button class="jelly-btn ${isBonusReady ? 'jelly-gold' : 'jelly-pink'}" id="btnQuizNext" style="flex:1; min-height:54px; font-size:17.5px; white-space:nowrap;" onclick="quizAdvanceNext()">
+                ${isBonusReady ? '🎁 5문제 보너스 받기!' : '다음 문제 ➡️'}
+              </button>
+            </div>
+          </div>
+        `, 'quizAdvanceNext()');
+      } else {
+        const exp = buildWrongExplanation(q, selected);
+        showModal(`
+          <div class="modal-card quiz-fb-card is-wrong" id="quizFeedbackModal">
+            <div class="quiz-fb-stamp wrong">❌ 오답이에요!</div>
+            <div style="width:106px; height:106px; margin:2px auto;">${renderTeenieSVG(p.id, 'thinking')}</div>
+            <div class="quiz-fb-box">
+              <div class="quiz-fb-compare">
+                <div class="quiz-fb-chip picked">
+                  <span style="font-size:11.5px; font-weight:900; color:#b82548;">내가 고른 답</span>
+                  <span style="font-size:20px; font-weight:900; color:#d9305c; text-decoration:line-through; word-break:keep-all;">${selected}</span>
+                </div>
+                <div class="quiz-fb-chip answer">
+                  <span style="font-size:11.5px; font-weight:900; color:#0f7a55;">✨ 알맞은 정답</span>
+                  <span style="font-size:22px; font-weight:900; color:#0b734f; word-break:keep-all;">${q.answer}</span>
+                </div>
+              </div>
+              <div class="quiz-fb-explain">
+                <div style="font-size:12.5px; color:#a65e00; margin-bottom:3px;">💡 오답 내용 확인하기</div>
+                <div style="font-size:13.5px; color:var(--berry-soft); margin-bottom:4px;">문제: ${exp.prompt}</div>
+                <div>👉 ${exp.detail}</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="jelly-btn jelly-pink" id="btnQuizRetry" style="flex:1; min-height:52px; font-size:16px; white-space:nowrap;" onclick="quizRetryCurrent()">🔁 다시 풀어보기</button>
+              <button class="jelly-btn jelly-white" id="btnQuizSkipNext" style="flex:0.85; min-height:52px; font-size:15.5px; white-space:nowrap;" onclick="quizAdvanceNext()">다음 문제 ➡️</button>
+            </div>
+          </div>
+        `, 'quizRetryCurrent()');
+      }
+    }
+
     function handleChoice(btnEl, selected) {
       const g = activeGame;
       if (!g || g.locked) return;
@@ -5642,7 +5915,7 @@
         g.mood = 'excited';
         btnEl.classList.add('correct');
         SFX.correct();
-        launchConfetti(10);
+        launchConfetti(20);
 
         // Save to persistent history for tomorrow's "어제까지 복습하기"!
         if (!g.isReview) {
@@ -5657,41 +5930,21 @@
         }
 
         const fb = document.getElementById('feedbackBar');
-        if (fb) { fb.className = 'feedback-bar good'; fb.textContent = '🎉 ' + q.praise + ' (+2 💖)'; }
+        if (fb) { fb.className = 'feedback-bar good'; fb.textContent = '⭕ 정답입니다! ' + q.praise + ' (+2 💖)'; }
         saveState();
-
-        if (g.cycleCount >= 5) {
-          setTimeout(() => { if (activeGame && activeGame.mode === 'quiz') triggerFiveStreakBonus(); }, 950);
-        } else {
-          const hasParentPraise = state.soundOn && state.useParentVoiceOnPraise && !!state.parentClips.praise;
-          const advanceNext = () => {
-            if (!activeGame || activeGame.mode !== 'quiz') return;
-            g.question = g.isReview ? pullNextReviewItem(g) : generateFreshQuestion(g.kind, g.age);
-            g.locked = false;
-            g.mood = 'happy';
-            g.feedback = null;
-            render();
-            speak(g.question.speakText);
-          };
-          if (hasParentPraise) {
-            let moved = false;
-            const safeAdvance = () => { if (!moved) { moved = true; setTimeout(advanceNext, 250); } };
-            speak(q.praise, 'praise').then(safeAdvance);
-            setTimeout(safeAdvance, 4800);
-          } else {
-            speak(q.praise, 'praise');
-            setTimeout(advanceNext, 1250);
-          }
-        }
+        speak(q.praise, 'praise');
+        openQuizFeedbackModal(true, q, selected);
       } else {
+        g.locked = true;
         SFX.oops();
         btnEl.classList.add('wrong');
         g.mood = 'thinking';
+        const exp = buildWrongExplanation(q, selected);
         const fb = document.getElementById('feedbackBar');
-        if (fb) { fb.className = 'feedback-bar try'; fb.textContent = `💗 괜찮아! ${getActivePartner().name}이랑 다시 골라보자!`; }
-        speak('괜찮아! 다시 한 번 골라보자!');
+        if (fb) { fb.className = 'feedback-bar try'; fb.textContent = `❌ 오답이에요! 정답은 "${q.answer}"! 다시 확인해 봐요!`; }
+        speak(`아쉬워요! 오답이에요. ${exp.speakHint}`);
         saveState();
-        setTimeout(() => btnEl.classList.remove('wrong'), 450);
+        openQuizFeedbackModal(false, q, selected);
       }
     }
 
@@ -6320,6 +6573,25 @@
       speak(`찰칵! ${getActivePartner().name} 반짝 포즈! 너무 예쁘지? ${getActivePartner().catchphrase}`);
     }
 
+    let dressupWardrobeScroll = 0;
+    let dressupCatsScroll = 0;
+
+    function saveDressupScroll() {
+      const ws = document.getElementById('dressupItemsScroll');
+      const cs = document.getElementById('dressupCatsBar');
+      if (ws) dressupWardrobeScroll = ws.scrollTop;
+      if (cs) dressupCatsScroll = cs.scrollLeft;
+    }
+
+    function selectDressupCategory(catKey) {
+      saveDressupScroll();
+      dressupWardrobeScroll = 0;
+      dressupCategory = catKey;
+      dressupMood = 'happy';
+      SFX.pop();
+      render();
+    }
+
     function renderDressupView(view) {
       const p = getActivePartner();
       const items = DRESSUP_ITEMS.filter(i => i.cat === dressupCategory);
@@ -6328,18 +6600,18 @@
       const totalItems = DRESSUP_ITEMS.length;
 
       view.innerHTML = `
-        <div class="section-heading" style="flex-wrap:wrap; gap:8px;">
-          <h2>🎀 ${p.name} 3D 마법 꾸미기 방</h2>
+        <div class="section-heading" style="flex-wrap:wrap; gap:6px; margin-bottom:2px;">
+          <h2 style="font-size:17.5px;">🎀 ${p.name} 3D 마법 꾸미기 방</h2>
           <span class="star-mini-tag" style="background:#fff; color:var(--pink-600); border:2px solid #f6cde2;">✨ 보유 ${ownedCount}/${totalItems}종</span>
         </div>
         <section class="dressup-layout">
-          <div class="dressup-stage ${bgCls}" id="dressupStage" style="padding:12px 12px 14px; gap:8px;">
+          <div class="dressup-stage ${bgCls}" id="dressupStage">
             <div class="t3d-stage-wrap studio-lg">
               <span class="t3d-hint-badge">👆 360° 드래그 회전 · 두 손가락 확대</span>
               <canvas id="dressup3DCanvas" class="t3d-canvas" aria-label="${p.name} 3D 꾸미기 무대"></canvas>
             </div>
 
-            <div style="background:rgba(255,255,255,0.94); color:var(--pink-600); padding:4px 13px; border-radius:999px; font-size:13.5px; font-weight:900; box-shadow:0 3px 8px rgba(0,0,0,0.07);">
+            <div style="background:rgba(255,255,255,0.94); color:var(--pink-600); padding:3px 12px; border-radius:999px; font-size:12.5px; font-weight:900; box-shadow:0 3px 8px rgba(0,0,0,0.07);">
               ${p.icon} ${p.name} · 💖 하트 보석 ${state.gems}개
             </div>
 
@@ -6348,32 +6620,39 @@
               <button class="t3d-ctrl-btn" id="btn3dZoomOut" onclick="t3dCmd('dressup3DCanvas','zoomOut')">🔍- 축소</button>
               <button class="t3d-ctrl-btn" id="btn3dBack" onclick="t3dCmd('dressup3DCanvas','backView')">↩️ 뒷모습</button>
               <button class="t3d-ctrl-btn ${t3dPrefs.autoSpin ? 'active' : ''}" id="btnSpin_dressup3DCanvas" onclick="t3dCmd('dressup3DCanvas','autoSpin')">🔄 자동회전</button>
-              <button class="t3d-ctrl-btn active" id="btnRandomDress" onclick="randomDressUp()">🎲 랜덤</button>
+              <button class="t3d-ctrl-btn active" id="btnRandomDress" onclick="saveDressupScroll(); randomDressUp();">🎲 랜덤</button>
               <button class="t3d-ctrl-btn" id="btnPoseDress" onclick="poseDressUp()">📸 포즈</button>
             </div>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <div class="dressup-cats" role="tablist" aria-label="꾸미기 카테고리">
-              ${DRESSUP_CATS.map(c => `<button class="cat-pill ${dressupCategory === c.k ? 'active' : ''}" id="dcat-${c.k}" onclick="dressupCategory='${c.k}'; dressupMood='happy'; SFX.pop(); render();">${c.label}</button>`).join('')}
+          <div class="dressup-wardrobe">
+            <div class="dressup-cats" id="dressupCatsBar" role="tablist" aria-label="꾸미기 카테고리">
+              ${DRESSUP_CATS.map(c => `<button class="cat-pill ${dressupCategory === c.k ? 'active' : ''}" id="dcat-${c.k}" onclick="selectDressupCategory('${c.k}')">${c.label}</button>`).join('')}
             </div>
-            <div class="item-grid">
-              ${items.map(item => {
-                const owned = state.ownedItems.includes(item.id);
-                const equipped = state.equipped[item.cat] === item.id;
-                const swBg = item.swatch || '#ffd8ec';
-                return `
-                  <button class="dress-item ${equipped ? 'equipped' : ''}" id="ditem-${item.id}" onclick="tapDressItem('${item.id}')">
-                    <div class="item-swatch-badge" style="background:${swBg};">${item.icon}</div>
-                    <span style="font-size:14px; font-weight:900; color:var(--berry-text);">${item.name}</span>
-                    <span style="font-size:12px; font-weight:900; padding:3px 10px; border-radius:999px; background:${equipped ? '#f64293' : owned ? '#ffe4f2' : '#fff3c4'}; color:${equipped ? '#fff' : owned ? '#d92374' : '#9c6200'};">
-                      ${equipped ? '✨ 착용 중' : owned ? '착용하기' : `💖 ${item.cost}개`}
-                    </span>
-                  </button>`;
-              }).join('')}
+            <div class="dressup-items-scroll" id="dressupItemsScroll">
+              <div class="item-grid">
+                ${items.map(item => {
+                  const owned = state.ownedItems.includes(item.id);
+                  const equipped = state.equipped[item.cat] === item.id;
+                  const swBg = item.swatch || '#ffd8ec';
+                  return `
+                    <button class="dress-item ${equipped ? 'equipped' : ''}" id="ditem-${item.id}" onclick="tapDressItem('${item.id}')">
+                      <div class="item-swatch-badge" style="background:${swBg};">${item.icon}</div>
+                      <span style="font-size:12.5px; font-weight:900; color:var(--berry-text); line-height:1.25;">${item.name}</span>
+                      <span style="font-size:11.5px; font-weight:900; padding:2px 9px; border-radius:999px; background:${equipped ? '#f64293' : owned ? '#ffe4f2' : '#fff3c4'}; color:${equipped ? '#fff' : owned ? '#d92374' : '#9c6200'};">
+                        ${equipped ? '✨ 착용 중' : owned ? '착용하기' : `💖 ${item.cost}개`}
+                      </span>
+                    </button>`;
+                }).join('')}
+              </div>
             </div>
           </div>
         </section>`;
+
+      const ws = document.getElementById('dressupItemsScroll');
+      const cs = document.getElementById('dressupCatsBar');
+      if (ws) ws.scrollTop = dressupWardrobeScroll;
+      if (cs) cs.scrollLeft = dressupCatsScroll;
 
       requestAnimationFrame(() => {
         mountTeenie3D('dressup3DCanvas', p.id, {
@@ -6387,22 +6666,86 @@
     function tapDressItem(itemId) {
       const item = DRESSUP_ITEMS.find(i => i.id === itemId);
       if (!item) return;
+      saveDressupScroll();
       if (state.ownedItems.includes(itemId)) {
         state.equipped[item.cat] = itemId;
         dressupMood = 'excited';
+        saveState();
         SFX.sparkle(); launchConfetti(10);
         speak(`우와! ${item.name}, ${getActivePartner().name}한테 너무 잘 어울려!`);
-        render(); return;
-      }
-      if (state.gems >= item.cost) {
-        state.gems -= item.cost; state.ownedItems.push(itemId); state.equipped[item.cat] = itemId;
-        dressupMood = 'excited';
-        SFX.fanfare(); launchConfetti(20);
-        speak(`짠! ${item.name} 선물 고마워!`);
         render();
-      } else {
-        SFX.oops(); speak(`하트 보석이 ${item.cost - state.gems}개 더 필요해!`);
+        return;
       }
+      openBuyConfirmModal(item);
+    }
+
+    function openBuyConfirmModal(item) {
+      const catInfo = DRESSUP_CATS.find(c => c.k === item.cat);
+      const canBuy = state.gems >= item.cost;
+      const diff = item.cost - state.gems;
+      if (canBuy) {
+        SFX.pop();
+        speak(`${item.name}! 하트 보석 ${item.cost}개로 구매할까요?`);
+      } else {
+        SFX.oops();
+        speak(`하트 보석이 ${diff}개 더 필요해! 퀴즈를 풀고 하트를 모아보자!`);
+      }
+      showModal(`
+        <div class="modal-card quiz-fb-card" id="buyConfirmModal" style="max-width:400px !important; border-color:${canBuy ? '#ff7eb9' : '#ffb85c'} !important;">
+          <div style="font-size:20px; font-weight:900; color:${canBuy ? 'var(--pink-600)' : '#c25e00'}; margin-bottom:2px;">
+            ${canBuy ? '🛍️ 아이템을 구매하시겠습니까?' : '💖 하트 보석이 조금 부족해요!'}
+          </div>
+          <div class="buy-preview-box">
+            <div class="buy-preview-swatch" style="background:${item.swatch || '#ffd8ec'};">${item.icon}</div>
+            <div style="font-size:12.5px; font-weight:900; color:var(--berry-soft);">${catInfo ? catInfo.label : '꾸미기 아이템'}</div>
+            <div style="font-size:21px; font-weight:900; color:var(--berry-text);">${item.name}</div>
+            <div style="display:inline-flex; align-items:center; gap:5px; background:#fff3c4; color:#9c6200; border:2px solid #ffd859; padding:5px 14px; border-radius:999px; font-size:15.5px; font-weight:900;">
+              💖 하트 보석 ${item.cost}개
+            </div>
+          </div>
+          ${canBuy ? `
+            <p style="font-size:14.5px; font-weight:800; color:var(--berry-text); margin:0 0 14px; line-height:1.45;">
+              내 하트 <strong style="color:var(--pink-600);">💖 ${state.gems}개</strong> → 구매 후 <strong style="color:#129668;">💖 ${state.gems - item.cost}개</strong><br>
+              구매하면 ${getActivePartner().name}에게 바로 입혀줄게요!
+            </p>
+            <div style="display:flex; gap:10px;">
+              <button class="jelly-btn jelly-pink" id="btnBuyConfirmYes" style="flex:1; min-height:52px; font-size:16px; white-space:nowrap;" onclick="confirmBuyDressItem('${item.id}')">💖 예, 구매할게요!</button>
+              <button class="jelly-btn jelly-white" id="btnBuyConfirmNo" style="flex:0.85; min-height:52px; font-size:16px; white-space:nowrap;" onclick="closeModal()">아니요</button>
+            </div>
+          ` : `
+            <p style="font-size:14.5px; font-weight:800; color:var(--berry-text); margin:0 0 14px; line-height:1.45;">
+              현재 하트 <strong style="color:var(--pink-600);">💖 ${state.gems}개</strong> · <strong style="color:#d9305c;">${diff}개 더 필요해요!</strong><br>
+              재미있는 퀴즈를 풀면 하트를 금방 모을 수 있어요!
+            </p>
+            <div style="display:flex; gap:10px;">
+              <button class="jelly-btn jelly-pink" style="flex:1; min-height:50px; font-size:15px; white-space:nowrap;" onclick="closeModal(); goTab('map');">🗺️ 하트 모으러 가기</button>
+              <button class="jelly-btn jelly-white" id="btnBuyConfirmNo" style="flex:0.7; min-height:50px; font-size:15px; white-space:nowrap;" onclick="closeModal()">닫기</button>
+            </div>
+          `}
+        </div>
+      `);
+    }
+
+    function confirmBuyDressItem(itemId) {
+      const item = DRESSUP_ITEMS.find(i => i.id === itemId);
+      closeModal();
+      if (!item) return;
+      if (state.ownedItems.includes(itemId)) {
+        state.equipped[item.cat] = itemId;
+        saveState(); render(); return;
+      }
+      if (state.gems < item.cost) {
+        SFX.oops(); return;
+      }
+      state.gems -= item.cost;
+      state.ownedItems.push(itemId);
+      state.equipped[item.cat] = itemId;
+      dressupMood = 'excited';
+      saveState();
+      SFX.fanfare();
+      launchConfetti(22);
+      speak(`짠! ${item.name} 구매 완료! ${getActivePartner().name}한테 정말 예쁘다!`);
+      render();
     }
 
     /* =====================================================================
@@ -6928,22 +7271,26 @@
       recAutoStopId = setTimeout(() => { if (recStopFn) recStopFn(); }, maxSec * 1000);
     }
 
-    function showModal(html) {
+    function showModal(html, backdropAction = 'closeModal()') {
       const root = document.getElementById('modalRoot');
-      root.innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this) closeModal()">${html}</div>`;
+      root.innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this) ${backdropAction}">${html}</div>`;
       root.classList.remove('hidden');
     }
     function closeModal() {
       if (recordingSlot && recStopFn) recStopFn();
+      const wasQuizFb = !!document.getElementById('quizFeedbackModal');
       const root = document.getElementById('modalRoot');
       root.classList.add('hidden');
       root.innerHTML = '';
+      if (wasQuizFb && activeGame && activeGame.mode === 'quiz') {
+        activeGame.locked = false;
+      }
     }
 
     /* =====================================================================
        12. PWA APP INSTALL & ZERO-REINSTALL OTA AUTO-UPDATE ENGINE
        ===================================================================== */
-    const APP_VERSION = '4.3.0';
+    const APP_VERSION = '4.4.0';
     let deferredInstallPrompt = null;
     let installBannerDismissed = false;
     let pwaStatusText = '';
@@ -7076,23 +7423,37 @@
     }
 
     /* =====================================================================
-       13. ANDROID / GALAXY TAB S8 BACK-BUTTON CONFIRMATION GUARD (ZERO-POISON)
+       13. ANDROID / GALAXY TAB S8 BACK-BUTTON CONFIRMATION GUARD (TOUCH-SAFE 2-LEVEL)
        ===================================================================== */
     let allowAppExit = false;
-    let isAtGuardEntry = false;
+    let guardLevel = 0; // 0 = base, 1 = cushion, 2 = top guard
     let guardSeq = 0;
 
-    // Chromium History Manipulation Intervention marks the *previous* history entry as skippable
-    // whenever pushState() is called WITHOUT a real user gesture (e.g. on page load or inside popstate).
-    // Therefore we ONLY ever call pushState() inside a real user gesture (pointerdown/click/touchend),
-    // keeping Entry 0 ('base') permanently unpoisoned so Back ALWAYS fires popstate on 1st, 2nd, Nth press!
+    function hasTransientActivation() {
+      // On Android touchscreens (Galaxy Tab S8), pointerdown/touchstart do NOT grant user activation!
+      // Only click / touchend / non-mouse pointerup / keydown set navigator.userActivation.isActive = true.
+      // Calling pushState while isActive === false causes Chromium's History Manipulation Intervention
+      // to mark ALL same-document entries as skippable and immediately close the PWA on Back!
+      if (typeof navigator !== 'undefined' && navigator.userActivation) {
+        return !!navigator.userActivation.isActive;
+      }
+      return true;
+    }
+
     function armBackGuardFromGesture(force = false) {
-      if (allowAppExit || isAtGuardEntry) return;
+      if (allowAppExit) return;
       if (!force && isBackConfirmOpen()) return;
+      if (!hasTransientActivation()) return;
       try {
-        guardSeq += 1;
-        history.pushState({ hpGuard: 'armed', seq: guardSeq }, '', '#hp' + guardSeq);
-        isAtGuardEntry = true;
+        while (guardLevel < 2) {
+          guardSeq += 1;
+          guardLevel += 1;
+          history.pushState(
+            { hpGuard: 'armed', level: guardLevel, seq: guardSeq },
+            '',
+            '#hp' + guardLevel + '-' + guardSeq
+          );
+        }
       } catch (e) {}
     }
 
@@ -7112,7 +7473,7 @@
         root.classList.add('hidden');
         root.innerHTML = '';
       }
-      // Real user click -> immediately re-arm without poisoning base entry!
+      // Runs inside a real click (userActivation.isActive === true) -> safely restores 2-level guard!
       armBackGuardFromGesture(true);
     }
 
@@ -7174,8 +7535,9 @@
         armBackGuardFromGesture(true);
       } else if (action === 'exitApp') {
         allowAppExit = true;
+        const stepsBack = Math.max(1, guardLevel + 1);
         try {
-          history.back();
+          history.go(-stepsBack);
           setTimeout(() => { try { window.close(); } catch (e) {} }, 250);
         } catch (e) {}
       }
@@ -7183,26 +7545,30 @@
 
     function initBackButtonGuard() {
       try {
-        // Keep base entry clean & unpoisoned (never call pushState before a real user gesture!)
+        // Keep Entry 0 ('base') clean & permanently unpoisoned (NEVER pushState on load!)
         const cleanUrl = location.pathname + location.search;
-        history.replaceState({ hpGuard: 'base', seq: 0 }, '', cleanUrl);
+        history.replaceState({ hpGuard: 'base', level: 0, seq: 0 }, '', cleanUrl);
       } catch (e) {}
-      isAtGuardEntry = false;
+      guardLevel = 0;
 
-      // Arm on the first real user gesture (and whenever re-arming is needed)
-      const onRealGesture = () => armBackGuardFromGesture(false);
-      window.addEventListener('pointerdown', onRealGesture, { capture: true, passive: true });
-      window.addEventListener('click', onRealGesture, { capture: true, passive: true });
-      window.addEventListener('touchend', onRealGesture, { capture: true, passive: true });
+      // ONLY listen to HTML-spec activation-triggering events (NEVER pointerdown or touchstart!)
+      const onActivatedGesture = () => armBackGuardFromGesture(false);
+      window.addEventListener('click', onActivatedGesture, { capture: true, passive: true });
+      window.addEventListener('touchend', onActivatedGesture, { capture: true, passive: true });
+      window.addEventListener('pointerup', (e) => {
+        if (e.pointerType !== 'mouse') armBackGuardFromGesture(false);
+      }, { capture: true, passive: true });
+      window.addEventListener('keydown', onActivatedGesture, { capture: true, passive: true });
 
       window.addEventListener('popstate', (ev) => {
         if (allowAppExit) return;
-        if (ev.state && ev.state.hpGuard === 'armed') {
-          isAtGuardEntry = true;
-          return;
-        }
-        // We cleanly landed on the unpoisoned base entry! Do NOT pushState inside popstate!
-        isAtGuardEntry = false;
+        const st = ev.state;
+        const newLevel = (st && typeof st.level === 'number') ? st.level : 0;
+        const wasBack = newLevel < guardLevel;
+        guardLevel = newLevel;
+        if (!wasBack && st && st.hpGuard === 'armed' && newLevel >= 2) return;
+
+        // NEVER call pushState inside popstate (would poison all entries per crbug.com/1248529!)
         if (!isBackConfirmOpen()) {
           openBackConfirmModal();
         }
