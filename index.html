@@ -1366,6 +1366,7 @@
   </div>
 
   <div id="modalRoot" class="hidden"></div>
+  <div id="backConfirmRoot" class="hidden"></div>
 
   <script>
     /* =====================================================================
@@ -4495,7 +4496,7 @@
     /* =====================================================================
        12. PWA APP INSTALL & ZERO-REINSTALL OTA AUTO-UPDATE ENGINE
        ===================================================================== */
-    const APP_VERSION = '4.0.1';
+    const APP_VERSION = '4.0.2';
     let deferredInstallPrompt = null;
     let installBannerDismissed = false;
     let pwaStatusText = '';
@@ -4627,6 +4628,139 @@
       setTimeout(() => checkAndApplyUpdate(false), 2500);
     }
 
+    /* =====================================================================
+       13. ANDROID / GALAXY TAB S8 BACK-BUTTON CONFIRMATION GUARD
+       ===================================================================== */
+    let allowAppExit = false;
+    let backGuardArmedByGesture = false;
+    let guardPushes = 0;
+
+    function pushGuard() {
+      if (allowAppExit) return;
+      try {
+        history.pushState({ hpGuard: 'active', t: Date.now() }, '');
+        guardPushes += 1;
+      } catch (e) {}
+    }
+
+    function ensureBackGuard() {
+      if (allowAppExit) return;
+      if (!history.state || history.state.hpGuard !== 'active') pushGuard();
+    }
+
+    function isMainModalOpen() {
+      const m = document.getElementById('modalRoot');
+      return !!(m && !m.classList.contains('hidden') && m.innerHTML.trim());
+    }
+
+    function isBackConfirmOpen() {
+      const b = document.getElementById('backConfirmRoot');
+      return !!(b && !b.classList.contains('hidden'));
+    }
+
+    function closeBackConfirm() {
+      const root = document.getElementById('backConfirmRoot');
+      if (root) {
+        root.classList.add('hidden');
+        root.innerHTML = '';
+      }
+      ensureBackGuard();
+    }
+
+    function openBackConfirmModal() {
+      const root = document.getElementById('backConfirmRoot');
+      if (!root) return;
+      SFX.pop();
+
+      const modalOpen = isMainModalOpen();
+      let title = '🔙 뒤로 가시겠습니까?';
+      let desc = '';
+      let yesLabel = '예 (뒤로 가기)';
+      let targetAction = 'map';
+
+      if (modalOpen) {
+        desc = '열려 있는 창을 닫고 이전 화면으로 돌아갈까요?';
+        targetAction = 'closeModal';
+      } else if (currentTab === 'game') {
+        desc = '지금 놀이를 멈추고 모험 지도로 돌아갈까요?';
+        targetAction = 'stopGame';
+      } else if (currentTab !== 'map') {
+        desc = '모험 지도 화면으로 돌아갈까요?';
+        targetAction = 'map';
+      } else {
+        title = '💖 뒤로 가시겠습니까?';
+        desc = '하츄핑 마법학교 어플에서 나가시겠습니까?';
+        yesLabel = '예 (나가기)';
+        targetAction = 'exitApp';
+      }
+
+      root.innerHTML = `
+        <div class="modal-backdrop" style="z-index:105;" onclick="if(event.target===this) closeBackConfirm()">
+          <div class="modal-card" id="backConfirmModal" style="max-width:390px;">
+            <div style="font-size:20px; font-weight:900; color:var(--pink-600); margin-bottom:4px;">${title}</div>
+            <div style="width:112px; height:112px; margin:2px auto;">${renderTeenieSVG(state.activePartner, 'thinking')}</div>
+            <p style="font-size:15.5px; font-weight:800; color:var(--berry-text); line-height:1.45; margin:6px 0 16px;">${desc}</p>
+            <div style="display:flex; gap:10px;">
+              <button class="jelly-btn jelly-pink" id="btnBackConfirmYes" style="flex:1; min-height:50px; font-size:15.5px; white-space:nowrap;" onclick="confirmGoBack('${targetAction}')">${yesLabel}</button>
+              <button class="jelly-btn jelly-white" id="btnBackConfirmNo" style="flex:1; min-height:50px; font-size:15.5px; white-space:nowrap;" onclick="closeBackConfirm()">아니요</button>
+            </div>
+          </div>
+        </div>`;
+      root.classList.remove('hidden');
+    }
+
+    function confirmGoBack(action) {
+      SFX.pop();
+      const root = document.getElementById('backConfirmRoot');
+      if (root) { root.classList.add('hidden'); root.innerHTML = ''; }
+
+      if (action === 'closeModal') {
+        closeModal();
+        ensureBackGuard();
+      } else if (action === 'stopGame') {
+        stopEndlessQuiz();
+        ensureBackGuard();
+      } else if (action === 'map') {
+        goTab('map');
+        ensureBackGuard();
+      } else if (action === 'exitApp') {
+        allowAppExit = true;
+        try {
+          history.go(-(guardPushes + 1));
+          setTimeout(() => { try { window.close(); } catch (e) {} }, 250);
+        } catch (e) {}
+      }
+    }
+
+    function initBackButtonGuard() {
+      try {
+        history.replaceState({ hpGuard: 'base' }, '');
+      } catch (e) {}
+      pushGuard();
+
+      // Chrome Android requires a user gesture before honoring pushState on Back!
+      const armOnGesture = () => {
+        if (allowAppExit) return;
+        if (!backGuardArmedByGesture) {
+          backGuardArmedByGesture = true;
+          pushGuard();
+        }
+      };
+      window.addEventListener('pointerdown', armOnGesture, { capture: true, passive: true });
+      window.addEventListener('click', armOnGesture, { capture: true, passive: true });
+
+      window.addEventListener('popstate', () => {
+        if (allowAppExit) return;
+        guardPushes = Math.max(0, guardPushes - 1);
+        // Immediately restore guard so pressing Back never abruptly closes the PWA
+        pushGuard();
+        if (!isBackConfirmOpen()) {
+          openBackConfirmModal();
+        }
+      });
+    }
+
+    initBackButtonGuard();
     initServiceWorkerAndUpdates();
     render();
   </script>

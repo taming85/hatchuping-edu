@@ -1,5 +1,5 @@
 {
-  "version": "4.0.1",
+  "version": "4.0.2",
   "updatedAt": "2026-12-23",
-  "shortNote": "태블릿·모바일 스크롤 문제 해결"
+  "shortNote": "뒤로 가기 확인 팝업 추가"
 }
