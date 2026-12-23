@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "하츄핑 핑크 마법학교",
+  "short_name": "하츄핑 학교",
+  "description": "5~9세 어린이를 위한 분홍색 하츄핑 테마 무한 한글·숫자·시계·상식·따라쓰기 교육 앱",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffe5f2",
+  "theme_color": "#ff6fa5",
+  "lang": "ko-KR",
+  "categories": ["education", "kids", "games"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
