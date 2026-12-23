@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hatchuping-edu-v4.4.0';
+const CACHE_NAME = 'hatchuping-edu-v4.5.0';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -2076,9 +2076,71 @@
       unlockedTeeniepings: ['hatchuping'],
       activePartner: 'hatchuping',
       ownedItems: ['hat_none', 'hat_ribbon', 'dress_none', 'wing_none', 'face_none', 'wand_none', 'wand_heart', 'aura_none', 'pet_none', 'bg_pinkcloud'],
-      equipped: { hat: 'hat_ribbon', dress: 'dress_none', wing: 'wing_none', face: 'face_none', wand: 'wand_heart', aura: 'aura_none', pet: 'pet_none', bg: 'bg_pinkcloud' },
+      equipped: { hat: 'hat_ribbon', dress: 'dress_none', wing: 'wing_none', face: 'face_none', wand: 'wand_heart', aura: [], pet: [], bg: 'bg_pinkcloud' },
       totalSolved: 0
     };
+
+    const MULTI_EQUIP_LIMIT = { pet: 3, aura: 3 };
+
+    function getEquippedList(eq, cat) {
+      if (!eq) return [];
+      const limit = MULTI_EQUIP_LIMIT[cat] || 1;
+      const noneId = cat + '_none';
+      const raw = eq[cat];
+      const arr = Array.isArray(raw) ? raw : (typeof raw === 'string' && raw ? [raw] : []);
+      const clean = [];
+      for (let i = 0; i < arr.length; i++) {
+        const id = arr[i];
+        if (id && id !== noneId && !clean.includes(id)) {
+          clean.push(id);
+          if (clean.length >= limit) break;
+        }
+      }
+      return clean;
+    }
+
+    function isItemEquipped(item, eq = state.equipped) {
+      if (!item || !eq) return false;
+      if (MULTI_EQUIP_LIMIT[item.cat]) {
+        const list = getEquippedList(eq, item.cat);
+        if (item.id === item.cat + '_none') return list.length === 0;
+        return list.includes(item.id);
+      }
+      return eq[item.cat] === item.id;
+    }
+
+    function applyEquipItem(item, allowToggleOff = true) {
+      if (!item) return 'noop';
+      const limit = MULTI_EQUIP_LIMIT[item.cat];
+      if (!limit) {
+        state.equipped[item.cat] = item.id;
+        return 'equipped';
+      }
+      const noneId = item.cat + '_none';
+      if (item.id === noneId) {
+        state.equipped[item.cat] = [];
+        return 'cleared';
+      }
+      const list = getEquippedList(state.equipped, item.cat);
+      const idx = list.indexOf(item.id);
+      if (idx >= 0) {
+        if (allowToggleOff) {
+          list.splice(idx, 1);
+          state.equipped[item.cat] = list;
+          return 'removed';
+        }
+        return 'equipped';
+      }
+      if (list.length >= limit) {
+        list.shift();
+        list.push(item.id);
+        state.equipped[item.cat] = list;
+        return 'swapped';
+      }
+      list.push(item.id);
+      state.equipped[item.cat] = list;
+      return 'added';
+    }
 
     function loadState() {
       try {
@@ -2086,6 +2148,9 @@
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
         const p = JSON.parse(raw);
         const mergedOwned = Array.from(new Set([...DEFAULT_STATE.ownedItems, ...(p.ownedItems || [])]));
+        const mergedEq = { ...DEFAULT_STATE.equipped, ...(p.equipped || {}) };
+        mergedEq.pet = getEquippedList(mergedEq, 'pet');
+        mergedEq.aura = getEquippedList(mergedEq, 'aura');
         return {
           ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
           ...p,
@@ -2094,7 +2159,7 @@
           stars: { ...DEFAULT_STATE.stars, ...(p.stars || {}) },
           stats: { ...DEFAULT_STATE.stats, ...(p.stats || {}) },
           history: { ...DEFAULT_STATE.history, ...(p.history || {}) },
-          equipped: { ...DEFAULT_STATE.equipped, ...(p.equipped || {}) },
+          equipped: mergedEq,
           parentClips: { ...DEFAULT_STATE.parentClips, ...(p.parentClips || {}) }
         };
       } catch (e) {
@@ -2871,19 +2936,22 @@
           <circle cx="110" cy="38" r="7" fill="${t.accent}" stroke="${ink}" stroke-width="2"/>`;
       }
 
-      // 2. Magical Aura / Effects (12 clean hand-drawn vector styles)
-      let auraSVG = '';
-      if (eq.aura === 'aura_sparkles') auraSVG = `<g fill="#ffd447" stroke="#e09a00" stroke-width="1"><path d="M24 34 L27 42 L35 45 L27 48 L24 56 L21 48 L13 45 L21 42 Z"/><path d="M192 46 L194 52 L200 54 L194 56 L192 62 L190 56 L184 54 L190 52 Z"/><path d="M190 154 L193 161 L200 164 L193 167 L190 174 L187 167 L180 164 L187 161 Z"/><circle cx="28" cy="158" r="4.5" fill="#fff4a8"/></g>`;
-      else if (eq.aura === 'aura_rainbow') auraSVG = `<g fill="none" stroke-linecap="round" opacity="0.72"><path d="M22 150 A88 88 0 0 1 198 150" stroke="#ff96c8" stroke-width="8"/><path d="M30 150 A80 80 0 0 1 190 150" stroke="#ffe070" stroke-width="7.5"/><path d="M38 150 A72 72 0 0 1 182 150" stroke="#80e8cc" stroke-width="7.5"/><path d="M46 150 A64 64 0 0 1 174 150" stroke="#99d6ff" stroke-width="7"/></g>`;
-      else if (eq.aura === 'aura_cape') auraSVG = `<path d="M68 132 Q110 124 152 132 L176 200 Q110 214 44 200 Z" fill="#e62c68" stroke="#ffd966" stroke-width="3.2" stroke-linejoin="round"/>`;
-      else if (eq.aura === 'aura_bluecape') auraSVG = `<path d="M68 132 Q110 124 152 132 L176 200 Q110 214 44 200 Z" fill="#246ee0" stroke="#a8e8ff" stroke-width="3.2" stroke-linejoin="round"/>`;
-      else if (eq.aura === 'aura_sakura') auraSVG = `<g opacity="0.9"><ellipse cx="24" cy="46" rx="9" ry="5.5" transform="rotate(-30 24 46)" fill="#ffb5da" stroke="#ff7eb9" stroke-width="1.4"/><ellipse cx="192" cy="52" rx="8" ry="5" transform="rotate(28 192 52)" fill="#ffc9e6" stroke="#ff7eb9" stroke-width="1.4"/><ellipse cx="22" cy="134" rx="7.5" ry="4.5" transform="rotate(20 22 134)" fill="#ff9ed0" stroke="#f64293" stroke-width="1.2"/><ellipse cx="194" cy="142" rx="8.5" ry="5" transform="rotate(-24 194 142)" fill="#ffb5da" stroke="#ff7eb9" stroke-width="1.4"/></g>`;
-      else if (eq.aura === 'aura_hearts') auraSVG = `<g><ellipse cx="110" cy="112" rx="90" ry="84" fill="none" stroke="#ff9ed0" stroke-width="3.5" stroke-dasharray="9 8" opacity="0.7"/><path d="M24 62 C20 56 12 62 24 72 C36 62 28 56 24 62 Z" fill="#ff69b4"/><path d="M194 66 C190 60 182 66 194 76 C206 66 198 60 194 66 Z" fill="#ff9ed0"/><path d="M190 176 C186 170 178 176 190 186 C202 176 194 170 190 176 Z" fill="#ff69b4"/></g>`;
-      else if (eq.aura === 'aura_snow') auraSVG = `<g fill="#c4f4ff" stroke="#5cc4eb" stroke-width="1.4"><circle cx="24" cy="48" r="6"/><circle cx="192" cy="54" r="5.5"/><circle cx="26" cy="150" r="5"/><circle cx="194" cy="146" r="6"/><circle cx="110" cy="18" r="4.5"/></g>`;
-      else if (eq.aura === 'aura_bubbles') auraSVG = `<g fill="rgba(133,220,255,0.42)" stroke="#ffffff" stroke-width="2"><circle cx="26" cy="52" r="10"/><circle cx="192" cy="60" r="8"/><circle cx="28" cy="148" r="7"/><circle cx="190" cy="158" r="11"/></g>`;
-      else if (eq.aura === 'aura_galaxy') auraSVG = `<g><ellipse cx="110" cy="122" rx="96" ry="34" transform="rotate(-14 110 122)" fill="none" stroke="#9b6bff" stroke-width="4.5" stroke-dasharray="10 7" opacity="0.8"/><circle cx="24" cy="100" r="4.5" fill="#ffe866"/><circle cx="194" cy="142" r="4.5" fill="#7ceeff"/></g>`;
-      else if (eq.aura === 'aura_clover') auraSVG = `<g fill="#38cc7c" stroke="#188c4f" stroke-width="1.2"><circle cx="22" cy="50" r="5.5"/><circle cx="30" cy="50" r="5.5"/><circle cx="26" cy="44" r="5.5"/><circle cx="188" cy="56" r="5"/><circle cx="196" cy="56" r="5"/><circle cx="192" cy="50" r="5"/><circle cx="190" cy="156" r="5.5"/><circle cx="197" cy="156" r="5.5"/></g>`;
-      else if (eq.aura === 'aura_goldhalo') auraSVG = `<g fill="none" stroke="#ffd84d" stroke-width="4.5" stroke-dasharray="12 8" opacity="0.85"><circle cx="110" cy="106" r="90"/><circle cx="110" cy="106" r="80" stroke="#fff3a8" stroke-width="2"/></g>`;
+      // 2. Magical Aura / Effects (up to 3 simultaneous clean hand-drawn vector styles!)
+      const activeAuras = getEquippedList(eq, 'aura');
+      const auraSVGMap = {
+        aura_rainbow:  `<g fill="none" stroke-linecap="round" opacity="0.72"><path d="M22 150 A88 88 0 0 1 198 150" stroke="#ff96c8" stroke-width="8"/><path d="M30 150 A80 80 0 0 1 190 150" stroke="#ffe070" stroke-width="7.5"/><path d="M38 150 A72 72 0 0 1 182 150" stroke="#80e8cc" stroke-width="7.5"/><path d="M46 150 A64 64 0 0 1 174 150" stroke="#99d6ff" stroke-width="7"/></g>`,
+        aura_goldhalo: `<g fill="none" stroke="#ffd84d" stroke-width="4.5" stroke-dasharray="12 8" opacity="0.85"><circle cx="110" cy="106" r="90"/><circle cx="110" cy="106" r="80" stroke="#fff3a8" stroke-width="2"/></g>`,
+        aura_galaxy:   `<g><ellipse cx="110" cy="122" rx="96" ry="34" transform="rotate(-14 110 122)" fill="none" stroke="#9b6bff" stroke-width="4.5" stroke-dasharray="10 7" opacity="0.8"/><circle cx="24" cy="100" r="4.5" fill="#ffe866"/><circle cx="194" cy="142" r="4.5" fill="#7ceeff"/></g>`,
+        aura_cape:     `<path d="M68 132 Q110 124 152 132 L176 200 Q110 214 44 200 Z" fill="#e62c68" stroke="#ffd966" stroke-width="3.2" stroke-linejoin="round"/>`,
+        aura_bluecape: `<path d="M68 132 Q110 124 152 132 L176 200 Q110 214 44 200 Z" fill="#246ee0" stroke="#a8e8ff" stroke-width="3.2" stroke-linejoin="round"/>`,
+        aura_sparkles: `<g fill="#ffd447" stroke="#e09a00" stroke-width="1"><path d="M24 34 L27 42 L35 45 L27 48 L24 56 L21 48 L13 45 L21 42 Z"/><path d="M192 46 L194 52 L200 54 L194 56 L192 62 L190 56 L184 54 L190 52 Z"/><path d="M190 154 L193 161 L200 164 L193 167 L190 174 L187 167 L180 164 L187 161 Z"/><circle cx="28" cy="158" r="4.5" fill="#fff4a8"/></g>`,
+        aura_sakura:   `<g opacity="0.9"><ellipse cx="24" cy="46" rx="9" ry="5.5" transform="rotate(-30 24 46)" fill="#ffb5da" stroke="#ff7eb9" stroke-width="1.4"/><ellipse cx="192" cy="52" rx="8" ry="5" transform="rotate(28 192 52)" fill="#ffc9e6" stroke="#ff7eb9" stroke-width="1.4"/><ellipse cx="22" cy="134" rx="7.5" ry="4.5" transform="rotate(20 22 134)" fill="#ff9ed0" stroke="#f64293" stroke-width="1.2"/><ellipse cx="194" cy="142" rx="8.5" ry="5" transform="rotate(-24 194 142)" fill="#ffb5da" stroke="#ff7eb9" stroke-width="1.4"/></g>`,
+        aura_hearts:   `<g><ellipse cx="110" cy="112" rx="90" ry="84" fill="none" stroke="#ff9ed0" stroke-width="3.5" stroke-dasharray="9 8" opacity="0.7"/><path d="M24 62 C20 56 12 62 24 72 C36 62 28 56 24 62 Z" fill="#ff69b4"/><path d="M194 66 C190 60 182 66 194 76 C206 66 198 60 194 66 Z" fill="#ff9ed0"/><path d="M190 176 C186 170 178 176 190 186 C202 176 194 170 190 176 Z" fill="#ff69b4"/></g>`,
+        aura_snow:     `<g fill="#c4f4ff" stroke="#5cc4eb" stroke-width="1.4"><circle cx="24" cy="48" r="6"/><circle cx="192" cy="54" r="5.5"/><circle cx="26" cy="150" r="5"/><circle cx="194" cy="146" r="6"/><circle cx="110" cy="18" r="4.5"/></g>`,
+        aura_bubbles:  `<g fill="rgba(133,220,255,0.42)" stroke="#ffffff" stroke-width="2"><circle cx="26" cy="52" r="10"/><circle cx="192" cy="60" r="8"/><circle cx="28" cy="148" r="7"/><circle cx="190" cy="158" r="11"/></g>`,
+        aura_clover:   `<g fill="#38cc7c" stroke="#188c4f" stroke-width="1.2"><circle cx="22" cy="50" r="5.5"/><circle cx="30" cy="50" r="5.5"/><circle cx="26" cy="44" r="5.5"/><circle cx="188" cy="56" r="5"/><circle cx="196" cy="56" r="5"/><circle cx="192" cy="50" r="5"/><circle cx="190" cy="156" r="5.5"/><circle cx="197" cy="156" r="5.5"/></g>`
+      };
+      const auraSVG = activeAuras.map(id => auraSVGMap[id] || '').join('');
 
       // 3. Wings (13 color-accurate storybook styles!)
       let wingsSVG = `<g class="wing-l"><ellipse cx="64" cy="146" rx="28" ry="15" transform="rotate(-22 64 146)" fill="url(#w_${uid})" stroke="${ink}" stroke-width="2"/><ellipse cx="70" cy="164" rx="18" ry="10.5" transform="rotate(14 70 164)" fill="url(#w_${uid})" stroke="${ink}" stroke-width="1.8"/></g><g class="wing-r"><ellipse cx="156" cy="146" rx="28" ry="15" transform="rotate(22 156 146)" fill="url(#w_${uid})" stroke="${ink}" stroke-width="2"/><ellipse cx="150" cy="164" rx="18" ry="10.5" transform="rotate(-14 150 164)" fill="url(#w_${uid})" stroke="${ink}" stroke-width="1.8"/></g>`;
@@ -3076,19 +3144,32 @@
       else if (eq.wand === 'wand_ribbon') wandSVG = `<g transform="translate(168,144) rotate(14)"><rect x="-2" y="2" width="4" height="36" rx="2" fill="#fff" stroke="${ink}" stroke-width="1.4"/><path d="M0 2 C14 -10 2 -22 18 -34 C28 -40 16 -50 28 -58" fill="none" stroke="#ff5ca8" stroke-width="5" stroke-linecap="round"/></g>`;
       else if (eq.wand === 'wand_violin') wandSVG = `<g transform="translate(168,144) rotate(18)"><rect x="-2.5" y="-22" width="5" height="30" fill="#592c0a"/><ellipse cx="0" cy="14" rx="12" ry="14" fill="#d47f3b" stroke="#4a2206" stroke-width="2"/><ellipse cx="0" cy="1" rx="9" ry="9" fill="#d47f3b" stroke="#4a2206" stroke-width="2"/><line x1="-14" y1="8" x2="14" y2="2" stroke="#ffe6b8" stroke-width="2.4"/></g>`;
 
-      // 9. Adorable Chubby Storybook Pets (12 color-accurate styles!)
-      let petSVG = '';
-      if (eq.pet === 'pet_bunny') petSVG = `<g transform="translate(30,174)"><ellipse cx="-7" cy="-16" rx="5" ry="12" fill="#fff" stroke="${ink}" stroke-width="2"/><ellipse cx="7" cy="-16" rx="5" ry="12" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="0" r="15" fill="#fff" stroke="${ink}" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="${ink}"/><circle cx="5" cy="-1" r="2.2" fill="${ink}"/><circle cx="0" cy="3" r="2" fill="#ff5ca8"/></g>`;
-      else if (eq.pet === 'pet_puppy') petSVG = `<g transform="translate(30,174)"><ellipse cx="-14" cy="1" rx="6" ry="10" fill="#ffd499" stroke="${ink}" stroke-width="2"/><ellipse cx="14" cy="1" rx="6" ry="10" fill="#ffd499" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="0" r="15" fill="#fff7ee" stroke="${ink}" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="${ink}"/><circle cx="5" cy="-1" r="2.2" fill="${ink}"/><circle cx="0" cy="3" r="2.4" fill="#6b3416"/></g>`;
-      else if (eq.pet === 'pet_cat') petSVG = `<g transform="translate(30,174)"><polygon points="-13,-8 -9,-22 -1,-12" fill="#ffb85c" stroke="#8c4c0a" stroke-width="2"/><polygon points="13,-8 9,-22 1,-12" fill="#ffb85c" stroke="#8c4c0a" stroke-width="2"/><circle cx="0" cy="0" r="14.5" fill="#ffd18a" stroke="#8c4c0a" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="#5c2d08"/><circle cx="5" cy="-1" r="2.2" fill="#5c2d08"/><path d="M-3 4 Q0 7 3 4" fill="none" stroke="#5c2d08" stroke-width="1.8"/></g>`;
-      else if (eq.pet === 'pet_unicorn') petSVG = `<g transform="translate(30,174)"><polygon points="0,-28 -5,-12 5,-12" fill="#ffd859" stroke="${ink}" stroke-width="1.8"/><circle cx="0" cy="0" r="15" fill="#e8d4ff" stroke="${ink}" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="${ink}"/><circle cx="5" cy="-1" r="2.2" fill="${ink}"/><circle cx="0" cy="4" r="2" fill="#ff7eb9"/></g>`;
-      else if (eq.pet === 'pet_fairy') petSVG = `<g transform="translate(30,172)"><ellipse cx="-14" cy="0" rx="8" ry="5" fill="#fff" opacity="0.9" stroke="${ink}" stroke-width="1.6"/><ellipse cx="14" cy="0" rx="8" ry="5" fill="#fff" opacity="0.9" stroke="${ink}" stroke-width="1.6"/><path d="M0 -8 C-10 -20 -22 -4 0 12 C22 -4 10 -20 0 -8 Z" fill="#ff4f9e" stroke="${ink}" stroke-width="2"/><circle cx="-4" cy="-1" r="1.8" fill="#fff"/><circle cx="4" cy="-1" r="1.8" fill="#fff"/></g>`;
-      else if (eq.pet === 'pet_bear') petSVG = `<g transform="translate(30,174)"><circle cx="-11" cy="-11" r="6" fill="#d18f54" stroke="#5c3412" stroke-width="2"/><circle cx="11" cy="-11" r="6" fill="#d18f54" stroke="#5c3412" stroke-width="2"/><circle cx="0" cy="0" r="14.5" fill="#d18f54" stroke="#5c3412" stroke-width="2.2"/><circle cx="0" cy="3" r="6" fill="#fae3c6"/><circle cx="-5" cy="-2" r="2.2" fill="#3a1c08"/><circle cx="5" cy="-2" r="2.2" fill="#3a1c08"/><circle cx="0" cy="2" r="2.2" fill="#5c3412"/></g>`;
-      else if (eq.pet === 'pet_chick') petSVG = `<g transform="translate(30,174)"><circle cx="0" cy="0" r="14.5" fill="#ffe159" stroke="#a66f00" stroke-width="2.2"/><circle cx="-5" cy="-2" r="2.2" fill="#4a2800"/><circle cx="5" cy="-2" r="2.2" fill="#4a2800"/><polygon points="-3,3 3,3 0,8" fill="#ff8c2b"/></g>`;
-      else if (eq.pet === 'pet_fox') petSVG = `<g transform="translate(30,174)"><polygon points="-14,-6 -13,-24 -2,-11" fill="#ff944d" stroke="#8c3b0a" stroke-width="2"/><polygon points="14,-6 13,-24 2,-11" fill="#ff944d" stroke="#8c3b0a" stroke-width="2"/><circle cx="0" cy="0" r="14.5" fill="#ff944d" stroke="#8c3b0a" stroke-width="2.2"/><ellipse cx="0" cy="5" rx="9" ry="6" fill="#fff2e6"/><circle cx="-5" cy="-2" r="2.2" fill="#4a1d06"/><circle cx="5" cy="-2" r="2.2" fill="#4a1d06"/><circle cx="0" cy="3" r="2.2" fill="#4a1d06"/></g>`;
-      else if (eq.pet === 'pet_penguin') petSVG = `<g transform="translate(30,174)"><circle cx="0" cy="0" r="14.5" fill="#47a6ff" stroke="#185ba8" stroke-width="2.2"/><ellipse cx="0" cy="3" rx="10" ry="10" fill="#fff"/><circle cx="-5" cy="-2" r="2.2" fill="#183254"/><circle cx="5" cy="-2" r="2.2" fill="#183254"/><polygon points="-3,2 3,2 0,6" fill="#ffaa24"/></g>`;
-      else if (eq.pet === 'pet_dragon') petSVG = `<g transform="translate(30,174)"><polygon points="-8,-12 -11,-22 -3,-13" fill="#ffe169" stroke="#8a5500" stroke-width="1.6"/><polygon points="8,-12 11,-22 3,-13" fill="#ffe169" stroke="#8a5500" stroke-width="1.6"/><circle cx="0" cy="0" r="14.5" fill="#46d6a6" stroke="#146e50" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="#0d3d2c"/><circle cx="5" cy="-1" r="2.2" fill="#0d3d2c"/></g>`;
-      else if (eq.pet === 'pet_hamster') petSVG = `<g transform="translate(30,174)"><circle cx="-10" cy="-11" r="5" fill="#ffc78c" stroke="#8c541c" stroke-width="2"/><circle cx="10" cy="-11" r="5" fill="#ffc78c" stroke="#8c541c" stroke-width="2"/><ellipse cx="0" cy="1" rx="16" ry="13.5" fill="#ffd6a6" stroke="#8c541c" stroke-width="2.2"/><circle cx="-9" cy="4" r="4" fill="#ff9ec4" opacity="0.65"/><circle cx="9" cy="4" r="4" fill="#ff9ec4" opacity="0.65"/><circle cx="-5" cy="-2" r="2.2" fill="#4a280a"/><circle cx="5" cy="-2" r="2.2" fill="#4a280a"/></g>`;
+      // 9. Adorable Chubby Storybook Pets (up to 3 simultaneous companions!)
+      const activePets2D = getEquippedList(eq, 'pet');
+      const petBodySVG = {
+        pet_bunny:   `<ellipse cx="-7" cy="-16" rx="5" ry="12" fill="#fff" stroke="${ink}" stroke-width="2"/><ellipse cx="7" cy="-16" rx="5" ry="12" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="0" r="15" fill="#fff" stroke="${ink}" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="${ink}"/><circle cx="5" cy="-1" r="2.2" fill="${ink}"/><circle cx="0" cy="3" r="2" fill="#ff5ca8"/>`,
+        pet_puppy:   `<ellipse cx="-14" cy="1" rx="6" ry="10" fill="#ffd499" stroke="${ink}" stroke-width="2"/><ellipse cx="14" cy="1" rx="6" ry="10" fill="#ffd499" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="0" r="15" fill="#fff7ee" stroke="${ink}" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="${ink}"/><circle cx="5" cy="-1" r="2.2" fill="${ink}"/><circle cx="0" cy="3" r="2.4" fill="#6b3416"/>`,
+        pet_cat:     `<polygon points="-13,-8 -9,-22 -1,-12" fill="#ffb85c" stroke="#8c4c0a" stroke-width="2"/><polygon points="13,-8 9,-22 1,-12" fill="#ffb85c" stroke="#8c4c0a" stroke-width="2"/><circle cx="0" cy="0" r="14.5" fill="#ffd18a" stroke="#8c4c0a" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="#5c2d08"/><circle cx="5" cy="-1" r="2.2" fill="#5c2d08"/><path d="M-3 4 Q0 7 3 4" fill="none" stroke="#5c2d08" stroke-width="1.8"/>`,
+        pet_unicorn: `<polygon points="0,-28 -5,-12 5,-12" fill="#ffd859" stroke="${ink}" stroke-width="1.8"/><circle cx="0" cy="0" r="15" fill="#e8d4ff" stroke="${ink}" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="${ink}"/><circle cx="5" cy="-1" r="2.2" fill="${ink}"/><circle cx="0" cy="4" r="2" fill="#ff7eb9"/>`,
+        pet_fairy:   `<ellipse cx="-14" cy="0" rx="8" ry="5" fill="#fff" opacity="0.9" stroke="${ink}" stroke-width="1.6"/><ellipse cx="14" cy="0" rx="8" ry="5" fill="#fff" opacity="0.9" stroke="${ink}" stroke-width="1.6"/><path d="M0 -8 C-10 -20 -22 -4 0 12 C22 -4 10 -20 0 -8 Z" fill="#ff4f9e" stroke="${ink}" stroke-width="2"/><circle cx="-4" cy="-1" r="1.8" fill="#fff"/><circle cx="4" cy="-1" r="1.8" fill="#fff"/>`,
+        pet_bear:    `<circle cx="-11" cy="-11" r="6" fill="#d18f54" stroke="#5c3412" stroke-width="2"/><circle cx="11" cy="-11" r="6" fill="#d18f54" stroke="#5c3412" stroke-width="2"/><circle cx="0" cy="0" r="14.5" fill="#d18f54" stroke="#5c3412" stroke-width="2.2"/><circle cx="0" cy="3" r="6" fill="#fae3c6"/><circle cx="-5" cy="-2" r="2.2" fill="#3a1c08"/><circle cx="5" cy="-2" r="2.2" fill="#3a1c08"/><circle cx="0" cy="2" r="2.2" fill="#5c3412"/>`,
+        pet_chick:   `<circle cx="0" cy="0" r="14.5" fill="#ffe159" stroke="#a66f00" stroke-width="2.2"/><circle cx="-5" cy="-2" r="2.2" fill="#4a2800"/><circle cx="5" cy="-2" r="2.2" fill="#4a2800"/><polygon points="-3,3 3,3 0,8" fill="#ff8c2b"/>`,
+        pet_fox:     `<polygon points="-14,-6 -13,-24 -2,-11" fill="#ff944d" stroke="#8c3b0a" stroke-width="2"/><polygon points="14,-6 13,-24 2,-11" fill="#ff944d" stroke="#8c3b0a" stroke-width="2"/><circle cx="0" cy="0" r="14.5" fill="#ff944d" stroke="#8c3b0a" stroke-width="2.2"/><ellipse cx="0" cy="5" rx="9" ry="6" fill="#fff2e6"/><circle cx="-5" cy="-2" r="2.2" fill="#4a1d06"/><circle cx="5" cy="-2" r="2.2" fill="#4a1d06"/><circle cx="0" cy="3" r="2.2" fill="#4a1d06"/>`,
+        pet_penguin: `<circle cx="0" cy="0" r="14.5" fill="#47a6ff" stroke="#185ba8" stroke-width="2.2"/><ellipse cx="0" cy="3" rx="10" ry="10" fill="#fff"/><circle cx="-5" cy="-2" r="2.2" fill="#183254"/><circle cx="5" cy="-2" r="2.2" fill="#183254"/><polygon points="-3,2 3,2 0,6" fill="#ffaa24"/>`,
+        pet_dragon:  `<polygon points="-8,-12 -11,-22 -3,-13" fill="#ffe169" stroke="#8a5500" stroke-width="1.6"/><polygon points="8,-12 11,-22 3,-13" fill="#ffe169" stroke="#8a5500" stroke-width="1.6"/><circle cx="0" cy="0" r="14.5" fill="#46d6a6" stroke="#146e50" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="#0d3d2c"/><circle cx="5" cy="-1" r="2.2" fill="#0d3d2c"/>`,
+        pet_hamster: `<circle cx="-10" cy="-11" r="5" fill="#ffc78c" stroke="#8c541c" stroke-width="2"/><circle cx="10" cy="-11" r="5" fill="#ffc78c" stroke="#8c541c" stroke-width="2"/><ellipse cx="0" cy="1" rx="16" ry="13.5" fill="#ffd6a6" stroke="#8c541c" stroke-width="2.2"/><circle cx="-9" cy="4" r="4" fill="#ff9ec4" opacity="0.65"/><circle cx="9" cy="4" r="4" fill="#ff9ec4" opacity="0.65"/><circle cx="-5" cy="-2" r="2.2" fill="#4a280a"/><circle cx="5" cy="-2" r="2.2" fill="#4a280a"/>`
+      };
+      const pet2DSlots = activePets2D.length <= 1
+        ? [[30, 174, 1]]
+        : activePets2D.length === 2
+          ? [[28, 174, 0.92], [190, 60, 0.85]]
+          : [[28, 176, 0.88], [28, 56, 0.82], [192, 60, 0.82]];
+      const petSVG = activePets2D.map((pid, idx) => {
+        const body = petBodySVG[pid];
+        if (!body) return '';
+        const [tx, ty, sc] = pet2DSlots[idx] || [30, 174, 0.85];
+        return `<g transform="translate(${tx},${ty}) scale(${sc})">${body}</g>`;
+      }).join('');
 
       return `
         <svg viewBox="0 0 220 220" class="mascot-svg ${extraClass}" aria-label="${t.name}">
@@ -3828,17 +3909,21 @@
         };
         pushWingPair(wingCfgs[eq.wing] || { main: '#ffffff', inner: teenie.hair1, sub: '#fff5fa', edge: teenie.hair2, alpha: 0.85 });
 
-        // --- E. 3D ROYAL CAPES (flows cleanly behind back when equipped!) ---
-        if (eq.aura === 'aura_cape' || eq.aura === 'aura_bluecape') {
-          const capeSway = Math.sin(tSec * 3.2) * 3;
-          const isBlueCape = eq.aura === 'aura_bluecape';
+        // --- E. 3D ROYAL CAPES (flows cleanly behind back; supports multi-aura layering!) ---
+        const activeAuras3D = getEquippedList(eq, 'aura');
+        const equippedCapes = activeAuras3D.filter(a => a === 'aura_cape' || a === 'aura_bluecape');
+        equippedCapes.forEach((capeId, cIdx) => {
+          const capeSway = Math.sin(tSec * 3.2 + cIdx * 0.6) * 3;
+          const isBlueCape = capeId === 'aura_bluecape';
+          const pad = cIdx * 4;
+          const zOff = cIdx * 4;
           addPoly3D(
-            [[-18, 8, -14],[18, 8, -14],[34 + capeSway, 72, -30],[-34 + capeSway, 72, -30]],
+            [[-18 - pad, 8, -14 - zOff],[18 + pad, 8, -14 - zOff],[34 + pad + capeSway, 72 + pad, -30 - zOff],[-34 - pad + capeSway, 72 + pad, -30 - zOff]],
             isBlueCape ? '#246ee0' : '#e62c68',
             isBlueCape ? '#a8e8ff' : '#ffd859',
-            2.8, 0.96, -2
+            2.8, 0.96, -2 - cIdx
           );
-        }
+        });
 
         // --- F. 3D HEAD & GLOSSY HAIR SPHERE + 10 3D HAIRSTYLES ---
         // Face skin sphere
@@ -4198,59 +4283,66 @@
           }
         }
 
-        // --- J. 3D ORBITING MINI PETS (12 adorable 3D companions!) ---
-        if (eq.pet && eq.pet !== 'pet_none') {
-          const orbitA = tSec * 1.15;
-          const px = -56 + Math.cos(orbitA) * 10;
-          const py = 24 + Math.sin(tSec * 3.4) * 7;
-          const pz = 18 + Math.sin(orbitA) * 16;
-          if (eq.pet === 'pet_bunny') {
+        // --- J. 3D ORBITING MINI PETS (up to 3 simultaneous adorable 3D companions!) ---
+        const activePets3D = getEquippedList(eq, 'pet');
+        const pet3DSlots = activePets3D.length <= 1
+          ? [[-56, 24, 18]]
+          : activePets3D.length === 2
+            ? [[-60, 22, 18], [62, -30, 8]]
+            : [[-62, 26, 18], [-58, -46, 6], [62, -38, 8]];
+        activePets3D.forEach((petId, pIdx) => {
+          const [bx, by, bz] = pet3DSlots[pIdx] || [-56, 24, 18];
+          const orbitA = tSec * 1.15 + pIdx * 2.09;
+          const px = bx + Math.cos(orbitA) * 9;
+          const py = by + Math.sin(tSec * 3.4 + pIdx * 1.7) * 6.5;
+          const pz = bz + Math.sin(orbitA) * 14;
+          if (petId === 'pet_bunny') {
             addEllipsoid(px - 6, py - 16, pz, 4.5, 10, -0.15, '#fff', '#fff5fa', '#e6cedb');
             addEllipsoid(px + 6, py - 16, pz, 4.5, 10, 0.15, '#fff', '#fff5fa', '#e6cedb');
             addSphere(px, py, pz, 13.5, '#ffffff', '#fff7fb', '#e6cedb');
-          } else if (eq.pet === 'pet_puppy') {
+          } else if (petId === 'pet_puppy') {
             addEllipsoid(px - 12, py + 2, pz, 5, 9, 0.15, '#ffe0b3', '#f2b866', '#b87628');
             addEllipsoid(px + 12, py + 2, pz, 5, 9, -0.15, '#ffe0b3', '#f2b866', '#b87628');
             addSphere(px, py, pz, 13.5, '#ffffff', '#fff2df', '#e0be92');
-          } else if (eq.pet === 'pet_cat') {
+          } else if (petId === 'pet_cat') {
             addPoly3D([[px-11,py-6,pz],[px-7,py-19,pz],[px-1,py-10,pz]], '#ffb85c', '#8c4c0a', 1.8);
             addPoly3D([[px+11,py-6,pz],[px+7,py-19,pz],[px+1,py-10,pz]], '#ffb85c', '#8c4c0a', 1.8);
             addSphere(px, py, pz, 13.5, '#fff4de', '#ffd18a', '#d9933b');
-          } else if (eq.pet === 'pet_unicorn') {
+          } else if (petId === 'pet_unicorn') {
             addPoly3D([[px-4,py-11,pz+2],[px,py-25,pz+4],[px+4,py-11,pz+2]], '#ffe680', '#b87600', 1.6, 1, 2);
             addSphere(px, py, pz, 13.5, '#ffffff', '#e8d4ff', '#b58cff');
-          } else if (eq.pet === 'pet_fairy') {
+          } else if (petId === 'pet_fairy') {
             addEllipsoid(px - 13, py, pz - 4, 7.5, 4.5, -0.2, '#fff', '#ffe0f2', '#ff94c8');
             addEllipsoid(px + 13, py, pz - 4, 7.5, 4.5, 0.2, '#fff', '#ffe0f2', '#ff94c8');
             addSphere(px, py, pz, 11.5, '#ff9ed0', '#ff479b', '#b8145d');
-          } else if (eq.pet === 'pet_bear') {
+          } else if (petId === 'pet_bear') {
             addSphere(px - 10, py - 11, pz, 6, '#e8b07a', '#d18f54', '#8c5424');
             addSphere(px + 10, py - 11, pz, 6, '#e8b07a', '#d18f54', '#8c5424');
             addSphere(px, py, pz, 13.5, '#ebba88', '#d18f54', '#965c29');
             addSphere(px, py + 3, pz + 11, 5.5, '#ffffff', '#fae3c6', '#d6b289', null, 2);
-          } else if (eq.pet === 'pet_chick') {
+          } else if (petId === 'pet_chick') {
             addEllipsoid(px - 13, py + 2, pz, 5, 4, -0.3, '#fff7b8', '#ffe159', '#d49a14');
             addEllipsoid(px + 13, py + 2, pz, 5, 4, 0.3, '#fff7b8', '#ffe159', '#d49a14');
             addSphere(px, py, pz, 13, '#fffbe0', '#ffe159', '#e0a214');
             addSphere(px, py + 2, pz + 12, 3.6, '#ffcf80', '#ff8c2b', '#c45200', null, 3);
-          } else if (eq.pet === 'pet_fox') {
+          } else if (petId === 'pet_fox') {
             addPoly3D([[px-14,py-4,pz],[px-12,py-23,pz],[px-2,py-10,pz]], '#ff944d', '#8c3b0a', 1.8);
             addPoly3D([[px+14,py-4,pz],[px+12,py-23,pz],[px+2,py-10,pz]], '#ff944d', '#8c3b0a', 1.8);
             addSphere(px, py, pz, 13.5, '#ffc294', '#ff944d', '#cc5c1b');
             addSphere(px, py + 4, pz + 10, 6.5, '#ffffff', '#fff2e6', '#e6c8b0', null, 2);
-          } else if (eq.pet === 'pet_penguin') {
+          } else if (petId === 'pet_penguin') {
             addEllipsoid(px - 13, py + 3, pz, 4.5, 7, 0.25, '#85ccff', '#3b96eb', '#185ba8');
             addEllipsoid(px + 13, py + 3, pz, 4.5, 7, -0.25, '#85ccff', '#3b96eb', '#185ba8');
             addSphere(px, py, pz, 13.5, '#85ccff', '#47a6ff', '#1c6ac2');
             addSphere(px, py + 2, pz + 8, 9.5, '#ffffff', '#ffffff', '#dcebf7', null, 1);
             addSphere(px, py + 2, pz + 13, 3.5, '#ffe680', '#ffaa24', '#bd6b00', null, 3);
-          } else if (eq.pet === 'pet_dragon') {
+          } else if (petId === 'pet_dragon') {
             addPoly3D([[px-8,py-10,pz],[px-11,py-22,pz],[px-3,py-12,pz]], '#ffe169', '#b87600', 1.6);
             addPoly3D([[px+8,py-10,pz],[px+11,py-22,pz],[px+3,py-12,pz]], '#ffe169', '#b87600', 1.6);
             addEllipsoid(px - 14, py, pz - 4, 7, 4.5, -0.35, '#9ef7d8', '#46d6a6', '#1c8c68');
             addEllipsoid(px + 14, py, pz - 4, 7, 4.5, 0.35, '#9ef7d8', '#46d6a6', '#1c8c68');
             addSphere(px, py, pz, 13.5, '#9ef7d8', '#46d6a6', '#1c8c68');
-          } else if (eq.pet === 'pet_hamster') {
+          } else if (petId === 'pet_hamster') {
             addSphere(px - 10, py - 10, pz, 5, '#ffe8cc', '#ffc78c', '#c98842');
             addSphere(px + 10, py - 10, pz, 5, '#ffe8cc', '#ffc78c', '#c98842');
             addEllipsoid(px, py + 1, pz, 15.5, 13, 0, '#fff4e6', '#ffd6a6', '#d99e5b');
@@ -4260,49 +4352,54 @@
           // Cute pet eyes on front side
           addSphere(px - 4.5, py - 1, pz + 12, 2.2, '#fff', '#4a1030', '#2b081d', null, 3);
           addSphere(px + 4.5, py - 1, pz + 12, 2.2, '#fff', '#4a1030', '#2b081d', null, 3);
-        }
+        });
 
-        // --- K. 3D ORBITING AURA PARTICLES (12 aura styles!) ---
-        if (eq.aura === 'aura_sparkles' || eq.aura === 'aura_sakura' || eq.aura === 'aura_hearts' || eq.aura === 'aura_snow' || eq.aura === 'aura_bubbles' || eq.aura === 'aura_clover') {
-          const pCol = eq.aura === 'aura_sparkles' ? '#ffe45e'
-            : eq.aura === 'aura_sakura' ? '#ffb5da'
-            : eq.aura === 'aura_snow' ? '#b8f4ff'
-            : eq.aura === 'aura_bubbles' ? '#85dcff'
-            : eq.aura === 'aura_clover' ? '#38cc7c' : '#ff479b';
-          const pCount = (eq.aura === 'aura_snow' || eq.aura === 'aura_bubbles') ? 9 : 7;
-          for (let k = 0; k < pCount; k++) {
-            const ang = tSec * (eq.aura === 'aura_snow' ? 0.95 : 1.4) + (k / pCount) * Math.PI * 2;
-            const ax = Math.cos(ang) * 68;
-            const ay = -25 + Math.sin(ang * 2 + k) * 36;
-            const az = Math.sin(ang) * 56;
-            const rad = eq.aura === 'aura_bubbles' ? (k % 2 ? 6.2 : 4.4) : (k % 2 ? 4.8 : 3.4);
-            const c = eq.aura === 'aura_bubbles' ? ['#85dcff','#ffb8e6','#c4b5ff'][k % 3] : pCol;
-            addSphere(ax, ay, az, rad, '#ffffff', c, hexShade(c, -26), eq.aura === 'aura_bubbles' ? '#ffffff' : null, 0);
-          }
-        } else if (eq.aura === 'aura_galaxy') {
-          for (let k = 0; k < 14; k++) {
-            const ang = tSec * 1.1 + (k / 14) * Math.PI * 2;
-            const ax = Math.cos(ang) * 76;
-            const ay = -6 + Math.sin(ang) * 24;
-            const az = Math.sin(ang) * 62;
-            const c = k % 3 === 0 ? '#ffe866' : k % 3 === 1 ? '#a678ff' : '#7ceeff';
-            addSphere(ax, ay, az, k % 2 ? 4.5 : 3.2, '#ffffff', c, hexShade(c, -30), null, 0);
-          }
-        } else if (eq.aura === 'aura_goldhalo') {
-          for (let k = 0; k < 12; k++) {
-            const ang = tSec * 0.65 + (k / 12) * Math.PI * 2;
-            addSphere(Math.cos(ang) * 74, -14 + Math.sin(ang) * 74, -36, k % 2 ? 5.5 : 3.8, '#ffffff', '#ffd84d', '#e09600', null, -4);
-          }
-        } else if (eq.aura === 'aura_rainbow') {
-          const cols = ['#ff7eb9','#ffe159','#4de0c0','#5bc2ff'];
-          for (let rIdx = 0; rIdx < 4; rIdx++) {
-            const rr = 76 - rIdx * 6;
-            for (let s = 0; s <= 12; s++) {
-              const a = Math.PI + (s / 12) * Math.PI;
-              addSphere(Math.cos(a) * rr, 22 + Math.sin(a) * rr, -36, 3.6, '#ffffff', cols[rIdx], cols[rIdx], null, -4);
+        // --- K. 3D ORBITING AURA PARTICLES (up to 3 simultaneous aura effects!) ---
+        activeAuras3D.forEach((auraId, aIdx) => {
+          const rBoost = aIdx * 7;
+          const phase = aIdx * 1.45;
+          if (auraId === 'aura_sparkles' || auraId === 'aura_sakura' || auraId === 'aura_hearts' || auraId === 'aura_snow' || auraId === 'aura_bubbles' || auraId === 'aura_clover') {
+            const pCol = auraId === 'aura_sparkles' ? '#ffe45e'
+              : auraId === 'aura_sakura' ? '#ffb5da'
+              : auraId === 'aura_snow' ? '#b8f4ff'
+              : auraId === 'aura_bubbles' ? '#85dcff'
+              : auraId === 'aura_clover' ? '#38cc7c' : '#ff479b';
+            const pCount = (auraId === 'aura_snow' || auraId === 'aura_bubbles') ? 8 : 7;
+            const dir = aIdx % 2 === 0 ? 1 : -1;
+            for (let k = 0; k < pCount; k++) {
+              const ang = dir * tSec * (auraId === 'aura_snow' ? 0.95 : 1.35) + phase + (k / pCount) * Math.PI * 2;
+              const ax = Math.cos(ang) * (66 + rBoost);
+              const ay = -24 + Math.sin(ang * 2 + k + phase) * 35;
+              const az = Math.sin(ang) * (54 + rBoost * 0.7);
+              const rad = auraId === 'aura_bubbles' ? (k % 2 ? 6.0 : 4.2) : (k % 2 ? 4.8 : 3.4);
+              const c = auraId === 'aura_bubbles' ? ['#85dcff','#ffb8e6','#c4b5ff'][k % 3] : pCol;
+              addSphere(ax, ay, az, rad, '#ffffff', c, hexShade(c, -26), auraId === 'aura_bubbles' ? '#ffffff' : null, 0);
+            }
+          } else if (auraId === 'aura_galaxy') {
+            for (let k = 0; k < 14; k++) {
+              const ang = tSec * 1.1 + phase + (k / 14) * Math.PI * 2;
+              const ax = Math.cos(ang) * (74 + rBoost * 0.6);
+              const ay = -6 + Math.sin(ang) * 24;
+              const az = Math.sin(ang) * (60 + rBoost * 0.5);
+              const c = k % 3 === 0 ? '#ffe866' : k % 3 === 1 ? '#a678ff' : '#7ceeff';
+              addSphere(ax, ay, az, k % 2 ? 4.5 : 3.2, '#ffffff', c, hexShade(c, -30), null, 0);
+            }
+          } else if (auraId === 'aura_goldhalo') {
+            for (let k = 0; k < 12; k++) {
+              const ang = tSec * 0.65 + phase + (k / 12) * Math.PI * 2;
+              addSphere(Math.cos(ang) * (72 + rBoost * 0.6), -14 + Math.sin(ang) * (72 + rBoost * 0.6), -36 - aIdx * 3, k % 2 ? 5.5 : 3.8, '#ffffff', '#ffd84d', '#e09600', null, -4);
+            }
+          } else if (auraId === 'aura_rainbow') {
+            const cols = ['#ff7eb9','#ffe159','#4de0c0','#5bc2ff'];
+            for (let rIdx = 0; rIdx < 4; rIdx++) {
+              const rr = 76 - rIdx * 6;
+              for (let s = 0; s <= 12; s++) {
+                const a = Math.PI + (s / 12) * Math.PI;
+                addSphere(Math.cos(a) * rr, 22 + Math.sin(a) * rr, -36 - aIdx * 3, 3.6, '#ffffff', cols[rIdx], cols[rIdx], null, -4);
+              }
             }
           }
-        }
+        });
 
         // Depth-sort back-to-front & draw!
         queue.sort((a, b) => a.z - b.z);
@@ -6554,7 +6651,18 @@
       DRESSUP_CATS.forEach(c => {
         const ownedInCat = DRESSUP_ITEMS.filter(i => i.cat === c.k && state.ownedItems.includes(i.id));
         if (ownedInCat.length > 0) {
-          state.equipped[c.k] = pickOne(ownedInCat).id;
+          const limit = MULTI_EQUIP_LIMIT[c.k];
+          if (limit) {
+            const realOwned = ownedInCat.filter(i => i.id !== c.k + '_none');
+            if (realOwned.length === 0) {
+              state.equipped[c.k] = [];
+            } else {
+              const count = Math.min(limit, realOwned.length, Math.floor(Math.random() * limit) + 1);
+              state.equipped[c.k] = shuffle(realOwned).slice(0, count).map(i => i.id);
+            }
+          } else {
+            state.equipped[c.k] = pickOne(ownedInCat).id;
+          }
         }
       });
       dressupMood = 'excited';
@@ -6598,6 +6706,20 @@
       const bgCls = getEquippedBgClass();
       const ownedCount = state.ownedItems.length;
       const totalItems = DRESSUP_ITEMS.length;
+      const multiLimit = MULTI_EQUIP_LIMIT[dressupCategory] || 0;
+      const activeMultiIds = multiLimit ? getEquippedList(state.equipped, dressupCategory) : [];
+
+      const multiBarHTML = multiLimit ? `
+        <div id="multiEquipBar" style="flex:0 0 auto; display:flex; align-items:center; gap:6px; flex-wrap:wrap; background:linear-gradient(135deg,#fff4fa,#fffbe8); border:2px solid #ffc0df; border-radius:16px; padding:6px 10px; font-size:12px; font-weight:900; color:var(--pink-600);">
+          <span style="white-space:nowrap;">${dressupCategory === 'pet' ? '🐰 펫친구' : '✨ 마법 오라'} 동시 적용 (${activeMultiIds.length}/${multiLimit})</span>
+          ${activeMultiIds.length > 0
+            ? activeMultiIds.map(id => {
+                const it = DRESSUP_ITEMS.find(x => x.id === id);
+                return it ? `<button type="button" style="border:1.5px solid #ff94c8; background:#fff; color:var(--berry-text); border-radius:999px; padding:2px 8px; font-size:11.5px; font-weight:900; cursor:pointer;" onclick="tapDressItem('${it.id}')">${it.icon} ${it.name} ✕</button>` : '';
+              }).join('')
+            : `<span style="color:var(--berry-soft); font-weight:800;">최대 ${multiLimit}개까지 동시에 적용할 수 있어요!</span>`}
+        </div>
+      ` : '';
 
       view.innerHTML = `
         <div class="section-heading" style="flex-wrap:wrap; gap:6px; margin-bottom:2px;">
@@ -6627,20 +6749,34 @@
 
           <div class="dressup-wardrobe">
             <div class="dressup-cats" id="dressupCatsBar" role="tablist" aria-label="꾸미기 카테고리">
-              ${DRESSUP_CATS.map(c => `<button class="cat-pill ${dressupCategory === c.k ? 'active' : ''}" id="dcat-${c.k}" onclick="selectDressupCategory('${c.k}')">${c.label}</button>`).join('')}
+              ${DRESSUP_CATS.map(c => {
+                const cnt = MULTI_EQUIP_LIMIT[c.k] ? getEquippedList(state.equipped, c.k).length : 0;
+                const badge = cnt > 0 ? ` (${cnt})` : '';
+                return `<button class="cat-pill ${dressupCategory === c.k ? 'active' : ''}" id="dcat-${c.k}" onclick="selectDressupCategory('${c.k}')">${c.label}${badge}</button>`;
+              }).join('')}
             </div>
+            ${multiBarHTML}
             <div class="dressup-items-scroll" id="dressupItemsScroll">
               <div class="item-grid">
                 ${items.map(item => {
                   const owned = state.ownedItems.includes(item.id);
-                  const equipped = state.equipped[item.cat] === item.id;
+                  const equipped = isItemEquipped(item);
+                  const isNoneItem = item.id === item.cat + '_none';
+                  const slotIdx = (multiLimit && !isNoneItem) ? activeMultiIds.indexOf(item.id) : -1;
                   const swBg = item.swatch || '#ffd8ec';
+                  const statusLabel = equipped
+                    ? (multiLimit
+                        ? (isNoneItem ? '✨ 해제됨' : `✨ 착용 #${slotIdx + 1}`)
+                        : '✨ 착용 중')
+                    : owned
+                      ? (multiLimit ? (isNoneItem ? '모두 해제' : '추가 착용') : '착용하기')
+                      : `💖 ${item.cost}개`;
                   return `
                     <button class="dress-item ${equipped ? 'equipped' : ''}" id="ditem-${item.id}" onclick="tapDressItem('${item.id}')">
                       <div class="item-swatch-badge" style="background:${swBg};">${item.icon}</div>
                       <span style="font-size:12.5px; font-weight:900; color:var(--berry-text); line-height:1.25;">${item.name}</span>
                       <span style="font-size:11.5px; font-weight:900; padding:2px 9px; border-radius:999px; background:${equipped ? '#f64293' : owned ? '#ffe4f2' : '#fff3c4'}; color:${equipped ? '#fff' : owned ? '#d92374' : '#9c6200'};">
-                        ${equipped ? '✨ 착용 중' : owned ? '착용하기' : `💖 ${item.cost}개`}
+                        ${statusLabel}
                       </span>
                     </button>`;
                 }).join('')}
@@ -6668,11 +6804,22 @@
       if (!item) return;
       saveDressupScroll();
       if (state.ownedItems.includes(itemId)) {
-        state.equipped[item.cat] = itemId;
-        dressupMood = 'excited';
+        const res = applyEquipItem(item, true);
+        dressupMood = (res === 'removed' || res === 'cleared') ? 'happy' : 'excited';
         saveState();
-        SFX.sparkle(); launchConfetti(10);
-        speak(`우와! ${item.name}, ${getActivePartner().name}한테 너무 잘 어울려!`);
+        if (res === 'removed' || res === 'cleared') {
+          SFX.pop();
+          speak(res === 'cleared' ? `${item.cat === 'pet' ? '펫친구' : '마법 오라'}를 모두 해제했어요!` : `${item.name} 착용을 해제했어요!`);
+        } else if (res === 'swapped') {
+          SFX.sparkle(); launchConfetti(12);
+          speak(`최대 3개까지 동시 착용이라 가장 먼저 있던 걸 바꾸고 ${item.name}을 착용했어!`);
+        } else {
+          SFX.sparkle(); launchConfetti(10);
+          const cnt = MULTI_EQUIP_LIMIT[item.cat] ? getEquippedList(state.equipped, item.cat).length : 0;
+          speak(cnt > 1
+            ? `우와! ${item.name}까지 ${cnt}개 동시 착용! ${getActivePartner().name} 너무 멋지다!`
+            : `우와! ${item.name}, ${getActivePartner().name}한테 너무 잘 어울려!`);
+        }
         render();
         return;
       }
@@ -6683,6 +6830,8 @@
       const catInfo = DRESSUP_CATS.find(c => c.k === item.cat);
       const canBuy = state.gems >= item.cost;
       const diff = item.cost - state.gems;
+      const multiLimit = MULTI_EQUIP_LIMIT[item.cat] || 0;
+      const curMultiCnt = multiLimit ? getEquippedList(state.equipped, item.cat).length : 0;
       if (canBuy) {
         SFX.pop();
         speak(`${item.name}! 하트 보석 ${item.cost}개로 구매할까요?`);
@@ -6697,7 +6846,7 @@
           </div>
           <div class="buy-preview-box">
             <div class="buy-preview-swatch" style="background:${item.swatch || '#ffd8ec'};">${item.icon}</div>
-            <div style="font-size:12.5px; font-weight:900; color:var(--berry-soft);">${catInfo ? catInfo.label : '꾸미기 아이템'}</div>
+            <div style="font-size:12.5px; font-weight:900; color:var(--berry-soft);">${catInfo ? catInfo.label : '꾸미기 아이템'}${multiLimit ? ` · 최대 ${multiLimit}개 동시 착용` : ''}</div>
             <div style="font-size:21px; font-weight:900; color:var(--berry-text);">${item.name}</div>
             <div style="display:inline-flex; align-items:center; gap:5px; background:#fff3c4; color:#9c6200; border:2px solid #ffd859; padding:5px 14px; border-radius:999px; font-size:15.5px; font-weight:900;">
               💖 하트 보석 ${item.cost}개
@@ -6706,7 +6855,9 @@
           ${canBuy ? `
             <p style="font-size:14.5px; font-weight:800; color:var(--berry-text); margin:0 0 14px; line-height:1.45;">
               내 하트 <strong style="color:var(--pink-600);">💖 ${state.gems}개</strong> → 구매 후 <strong style="color:#129668;">💖 ${state.gems - item.cost}개</strong><br>
-              구매하면 ${getActivePartner().name}에게 바로 입혀줄게요!
+              ${multiLimit
+                ? `구매하면 바로 함께 착용할게요! (현재 ${curMultiCnt}/${multiLimit}개 착용 중)`
+                : `구매하면 ${getActivePartner().name}에게 바로 입혀줄게요!`}
             </p>
             <div style="display:flex; gap:10px;">
               <button class="jelly-btn jelly-pink" id="btnBuyConfirmYes" style="flex:1; min-height:52px; font-size:16px; white-space:nowrap;" onclick="confirmBuyDressItem('${item.id}')">💖 예, 구매할게요!</button>
@@ -6731,7 +6882,7 @@
       closeModal();
       if (!item) return;
       if (state.ownedItems.includes(itemId)) {
-        state.equipped[item.cat] = itemId;
+        applyEquipItem(item, false);
         saveState(); render(); return;
       }
       if (state.gems < item.cost) {
@@ -6739,7 +6890,7 @@
       }
       state.gems -= item.cost;
       state.ownedItems.push(itemId);
-      state.equipped[item.cat] = itemId;
+      applyEquipItem(item, false);
       dressupMood = 'excited';
       saveState();
       SFX.fanfare();
@@ -7290,7 +7441,7 @@
     /* =====================================================================
        12. PWA APP INSTALL & ZERO-REINSTALL OTA AUTO-UPDATE ENGINE
        ===================================================================== */
-    const APP_VERSION = '4.4.0';
+    const APP_VERSION = '4.5.0';
     let deferredInstallPrompt = null;
     let installBannerDismissed = false;
     let pwaStatusText = '';
