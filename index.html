@@ -1280,10 +1280,10 @@
       .nav-tab .tab-ico { font-size: 21px; }
 
       /* Compact Hero so Islands are immediately visible on 1280x800 */
-      .hero-kingdom { padding: 12px 18px; border-radius: 26px; }
-      .hero-grid { grid-template-columns: 1.12fr 0.88fr; gap: 16px; }
-      .mascot-stage { flex-direction: row; justify-content: center; gap: 14px; }
-      .mascot-btn { width: 132px; height: 132px; flex-shrink: 0; }
+      .hero-kingdom { padding: 12px 16px; border-radius: 26px; }
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+      .mascot-stage { flex-direction: column; justify-content: center; gap: 7px; }
+      .t3d-stage-wrap { height: 200px; max-width: 340px; }
       .speech-bubble::after { display: none; }
       .heart-tree-card { flex-direction: column; justify-content: center; padding: 10px 14px; gap: 5px; }
 
@@ -1540,6 +1540,270 @@
     @keyframes cubeShake {
       0%, 100% { transform: rotate(-8deg) scale(1); }
       50% { transform: rotate(8deg) scale(1.12); }
+    }
+
+    /* =====================================================================
+       CALM STORYBOOK KIDS UI (Khan Academy Kids / Duolingo ABC Style) & 3D STAGE
+       ===================================================================== */
+    body {
+      background: linear-gradient(180deg, #fff5fa 0%, #fffafd 52%, #ffeef6 100%) !important;
+    }
+    .bg-sparkles { display: none !important; }
+    .top-bar {
+      background: rgba(255, 252, 254, 0.94);
+      border-bottom: 1.5px solid #f6d5e6;
+      box-shadow: 0 4px 16px rgba(180, 60, 120, 0.06);
+    }
+    .bottom-nav {
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1.5px solid #f6d5e6;
+      box-shadow: 0 -6px 24px rgba(180, 60, 120, 0.07);
+    }
+    .nav-tab {
+      border: 2px solid transparent;
+      background: #fff5fa;
+      box-shadow: none;
+      transition: transform 0.14s ease, background 0.16s ease;
+    }
+    .nav-tab.active {
+      box-shadow: 0 4px 0 #be1c66;
+    }
+
+    /* Calm Unified Hero & Adventure Road */
+    .hero-kingdom {
+      border: 2.5px solid #fff;
+      box-shadow: 0 10px 28px rgba(190, 60, 125, 0.11);
+      padding: 14px 16px 16px;
+    }
+    .kingdom-level-bar {
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 3px 10px rgba(190, 60, 125, 0.08);
+      padding: 7px 12px;
+      margin-bottom: 12px;
+    }
+    .heart-tree-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #fff;
+      box-shadow: 0 6px 18px rgba(180, 60, 120, 0.09);
+      border-radius: 24px;
+    }
+    .adventure-road-card {
+      background: #fff;
+      border: 2px solid #f8dbe9;
+      box-shadow: 0 6px 20px rgba(180, 60, 120, 0.07);
+      border-radius: 26px;
+      padding: 13px 15px 14px;
+    }
+    .road-scroller {
+      background: linear-gradient(180deg, #fff6fb 0%, #ffebf5 100%);
+      border: 1.5px solid #f9d5e7;
+    }
+    .visual-stage {
+      background: #fffafd;
+      border: 2.5px solid #f6d0e4;
+      border-style: solid;
+    }
+    .game-container {
+      border: 2.5px solid #f7cde2;
+      box-shadow: 0 10px 26px rgba(180, 60, 120, 0.09);
+    }
+    .prompt-banner {
+      background: #fff6fb;
+      border: 2px solid #f7cde2;
+    }
+
+    /* Interactive 3D Figurine Turntable Stage */
+    .t3d-stage-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      height: 230px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 42%, rgba(255,255,255,0.88) 0%, rgba(255,232,244,0.45) 75%, rgba(255,205,230,0.22) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .t3d-stage-wrap.studio-lg {
+      max-width: 100%;
+      height: 295px;
+      background: transparent;
+      border: none;
+    }
+    @media (min-width: 720px) {
+      .t3d-stage-wrap.studio-lg { height: 340px; }
+    }
+    .t3d-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    .t3d-canvas:active { cursor: grabbing; }
+    .t3d-hint-badge {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--berry-soft);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+    .t3d-ctrl-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .t3d-ctrl-btn {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 2px solid #f8cde2;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--berry-text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 0 #f2c0d9;
+      transition: transform 0.1s ease;
+      white-space: nowrap;
+    }
+    .t3d-ctrl-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #f2c0d9; }
+    .t3d-ctrl-btn.active {
+      background: linear-gradient(180deg, #ff85bf, #f64293);
+      color: #fff;
+      border-color: #fff;
+      box-shadow: 0 3px 0 #be1c66;
+    }
+
+    /* Clean Picture-Book 1-Tap Island Grid (Khan Kids / Duolingo ABC Style) */
+    .clean-island-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .clean-island-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    }
+    @media (min-width: 960px) {
+      .clean-island-grid { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    }
+    .clean-island-card {
+      position: relative;
+      border-radius: 26px;
+      padding: 15px 12px 13px;
+      border: 3px solid #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.12s cubic-bezier(.34,1.56,.64,1);
+    }
+    .clean-island-card:active { transform: translateY(3px) scale(0.985); }
+    .clean-island-card.span-wide { grid-column: span 2; }
+    @media (min-width: 720px) { .clean-island-card.span-wide { grid-column: span 1; } }
+
+    .ci-hangul { background: linear-gradient(160deg, #fff0f7 0%, #ffd6ea 100%); box-shadow: 0 6px 0 #f29bc6, 0 10px 20px rgba(246, 66, 147, 0.12); }
+    .ci-math   { background: linear-gradient(160deg, #fff5ee 0%, #ffd8c4 100%); box-shadow: 0 6px 0 #f0a484, 0 10px 20px rgba(240, 120, 80, 0.12); }
+    .ci-clock  { background: linear-gradient(160deg, #f6f0ff 0%, #e1d1ff 100%); box-shadow: 0 6px 0 #b898f2, 0 10px 20px rgba(140, 90, 230, 0.12); }
+    .ci-life   { background: linear-gradient(160deg, #ecfcf6 0%, #c4f5e4 100%); box-shadow: 0 6px 0 #6fd4b5, 0 10px 20px rgba(40, 175, 135, 0.12); }
+    .ci-play   { background: linear-gradient(160deg, #fffbeb 0%, #ffe8a3 100%); box-shadow: 0 6px 0 #e6b84c, 0 10px 20px rgba(220, 165, 40, 0.13); }
+
+    .island-art-svg {
+      width: 68px;
+      height: 68px;
+      display: block;
+      filter: drop-shadow(0 5px 8px rgba(120, 43, 82, 0.12));
+    }
+    .ci-star-pill {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--pink-600);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+    }
+    .ci-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--berry-text);
+      letter-spacing: -0.3px;
+    }
+    .ci-pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 2px;
+    }
+    .ci-mini-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(120, 43, 82, 0.14);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--berry-text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+    .ci-mini-btn.has-rev {
+      background: #fff;
+      border-color: #ff85bf;
+      color: var(--pink-600);
+    }
+
+    /* Color Swatch Dot on Dress-Up Item Cards */
+    .item-swatch-badge {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 27px;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 10px rgba(120, 43, 82, 0.14);
+    }
+    .dress-item {
+      border: 2px solid #f4d2e4;
+      box-shadow: 0 4px 0 #efc4db;
+    }
+    .dress-item.equipped {
+      background: #fff4fa;
+      border-color: var(--pink-500);
+      box-shadow: 0 4px 0 var(--pink-500);
+    }
+    .teenie-card {
+      border: 2.5px solid #fff;
+      box-shadow: 0 5px 0 #eab5d1, 0 8px 18px rgba(180, 60, 120, 0.09);
     }
   </style>
 </head>
@@ -2355,190 +2619,345 @@
         ? state.equipped
         : { hat: 'hat_none', dress: 'dress_none', wing: 'wing_none', face: 'face_none', wand: 'wand_none', aura: 'aura_none', pet: 'pet_none', bg: 'bg_pinkcloud' };
       const uid = 'tp' + (++svgUidCounter);
+      const ink = '#782b52';
 
-      // 1. 10 Distinct Teenieping Hair Silhouettes
+      // 1. 10 Storybook Layered Hair Silhouettes (warm ink + silky highlight sheen)
       let hairExtras = '';
       if (t.hairStyle === 'heartBuns') {
-        hairExtras = `<path d="M52 80 C24 56 18 96 42 114 C56 124 66 106 60 88 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><path d="M168 80 C196 56 202 96 178 114 C164 124 154 106 160 88 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="57" cy="83" r="7" fill="${t.accent}" stroke="#fff" stroke-width="2"/><circle cx="163" cy="83" r="7" fill="${t.accent}" stroke="#fff" stroke-width="2"/>`;
+        hairExtras = `
+          <path d="M52 76 C18 46 8 92 38 116 C54 128 68 106 60 86 Z" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M168 76 C202 46 212 92 182 116 C166 128 152 106 160 86 Z" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M32 76 C24 84 26 98 38 104" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+          <path d="M188 76 C196 84 194 98 182 104" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+          <circle cx="57" cy="80" r="7.5" fill="${t.accent}" stroke="${ink}" stroke-width="2"/>
+          <circle cx="163" cy="80" r="7.5" fill="${t.accent}" stroke="${ink}" stroke-width="2"/>`;
       } else if (t.hairStyle === 'fluffyEars') {
-        hairExtras = `<circle cx="44" cy="96" r="24" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="36" cy="112" r="14" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/><circle cx="176" cy="96" r="24" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="184" cy="112" r="14" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/><circle cx="55" cy="80" r="6.5" fill="${t.accent}" stroke="#fff" stroke-width="2"/><circle cx="165" cy="80" r="6.5" fill="${t.accent}" stroke="#fff" stroke-width="2"/>`;
+        hairExtras = `
+          <circle cx="42" cy="92" r="24" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="34" cy="112" r="14" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.4"/>
+          <circle cx="178" cy="92" r="24" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="186" cy="112" r="14" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.4"/>
+          <circle cx="36" cy="82" r="6" fill="#fff" opacity="0.4"/>
+          <circle cx="172" cy="82" r="6" fill="#fff" opacity="0.4"/>
+          <circle cx="56" cy="78" r="7" fill="${t.accent}" stroke="${ink}" stroke-width="2"/>
+          <circle cx="164" cy="78" r="7" fill="${t.accent}" stroke="${ink}" stroke-width="2"/>`;
       } else if (t.hairStyle === 'bunnyTwin') {
-        hairExtras = `<ellipse cx="52" cy="70" rx="15" ry="34" transform="rotate(-26 52 70)" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><ellipse cx="168" cy="70" rx="15" ry="34" transform="rotate(26 168 70)" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><ellipse cx="52" cy="72" rx="7" ry="20" transform="rotate(-26 52 72)" fill="${t.accent}" opacity="0.6"/><ellipse cx="168" cy="72" rx="7" ry="20" transform="rotate(26 168 72)" fill="${t.accent}" opacity="0.6"/>`;
+        hairExtras = `
+          <ellipse cx="50" cy="68" rx="16" ry="36" transform="rotate(-28 50 68)" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6"/>
+          <ellipse cx="170" cy="68" rx="16" ry="36" transform="rotate(28 170 68)" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6"/>
+          <ellipse cx="50" cy="70" rx="7.5" ry="21" transform="rotate(-28 50 70)" fill="${t.accent}" opacity="0.65"/>
+          <ellipse cx="170" cy="70" rx="7.5" ry="21" transform="rotate(28 170 70)" fill="${t.accent}" opacity="0.65"/>`;
       } else if (t.hairStyle === 'swirlCone') {
-        hairExtras = `<path d="M84 52 C92 18 128 18 136 52 C146 34 156 54 142 64 L78 64 C64 54 74 34 84 52 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="46" cy="108" r="20" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="174" cy="108" r="20" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="110" cy="30" r="8" fill="${t.accent}" stroke="#fff" stroke-width="2"/>`;
+        hairExtras = `
+          <path d="M84 52 C92 16 128 16 136 52 C146 34 156 54 142 64 L78 64 C64 54 74 34 84 52 Z" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="44" cy="108" r="21" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="176" cy="108" r="21" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="110" cy="30" r="8" fill="${t.accent}" stroke="${ink}" stroke-width="2"/>`;
       } else if (t.hairStyle === 'cloudPuff') {
-        hairExtras = `<circle cx="48" cy="84" r="22" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="172" cy="84" r="22" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="72" cy="48" r="20" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/><circle cx="148" cy="48" r="20" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/><circle cx="110" cy="40" r="22" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/>`;
+        hairExtras = `
+          <circle cx="46" cy="84" r="23" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="174" cy="84" r="23" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="72" cy="46" r="20" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.4"/>
+          <circle cx="148" cy="46" r="20" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.4"/>
+          <circle cx="110" cy="38" r="22" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.4"/>`;
       } else if (t.hairStyle === 'starTwin') {
-        hairExtras = `<polygon points="44,62 56,82 28,96 52,106 38,130 68,108 62,80" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><polygon points="176,62 164,82 192,96 168,106 182,130 152,108 158,80" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><text x="48" y="88" font-size="16" fill="${t.accent}">★</text><text x="158" y="88" font-size="16" fill="${t.accent}">★</text>`;
+        hairExtras = `
+          <polygon points="44,60 56,82 26,96 52,108 38,132 68,110 62,80" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="176,60 164,82 194,96 168,108 182,132 152,110 158,80" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="54" cy="84" r="6" fill="${t.accent}" stroke="${ink}" stroke-width="1.8"/>
+          <circle cx="166" cy="84" r="6" fill="${t.accent}" stroke="${ink}" stroke-width="1.8"/>`;
       } else if (t.hairStyle === 'twinTails') {
-        hairExtras = `<path d="M58 84 C32 82 22 120 34 148 C48 152 54 128 60 112 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><path d="M162 84 C188 82 198 120 186 148 C172 152 166 128 160 112 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><path d="M56 80 L45 70 L53 86 Z" fill="${t.accent}" stroke="#fff" stroke-width="1.8"/><path d="M164 80 L175 70 L167 86 Z" fill="${t.accent}" stroke="#fff" stroke-width="1.8"/>`;
+        hairExtras = `
+          <path d="M58 82 C28 80 18 122 32 152 C48 156 54 130 60 112 Z" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M162 82 C192 80 202 122 188 152 C172 156 166 130 160 112 Z" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M56 78 L44 68 L52 86 Z" fill="${t.accent}" stroke="${ink}" stroke-width="1.8"/>
+          <path d="M164 78 L176 68 L168 86 Z" fill="${t.accent}" stroke="${ink}" stroke-width="1.8"/>`;
       } else if (t.hairStyle === 'bobWave') {
-        hairExtras = `<path d="M52 78 C34 102 36 132 58 136 C68 138 72 122 68 104 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><path d="M168 78 C186 102 184 132 162 136 C152 138 148 122 152 104 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="62" cy="70" r="8" fill="${t.accent}" stroke="#fff" stroke-width="2"/><circle cx="158" cy="70" r="8" fill="${t.accent}" stroke="#fff" stroke-width="2"/>`;
+        hairExtras = `
+          <path d="M52 76 C32 102 34 134 58 138 C68 140 72 122 68 104 Z" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6"/>
+          <path d="M168 76 C188 102 186 134 162 138 C152 140 148 122 152 104 Z" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="62" cy="68" r="8" fill="${t.accent}" stroke="${ink}" stroke-width="2"/>
+          <circle cx="158" cy="68" r="8" fill="${t.accent}" stroke="${ink}" stroke-width="2"/>`;
       } else if (t.hairStyle === 'crownBraids') {
-        hairExtras = `<circle cx="48" cy="96" r="19" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="46" cy="120" r="15" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/><circle cx="172" cy="96" r="19" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="174" cy="120" r="15" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/><circle cx="78" cy="46" r="14" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/><circle cx="110" cy="41" r="16" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/><circle cx="142" cy="46" r="14" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/><circle cx="110" cy="41" r="6" fill="${t.accent}" stroke="#fff" stroke-width="1.8"/>`;
+        hairExtras = `
+          <circle cx="46" cy="96" r="19" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="44" cy="120" r="15" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.4"/>
+          <circle cx="174" cy="96" r="19" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="176" cy="120" r="15" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.4"/>
+          <circle cx="78" cy="44" r="14" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.4"/>
+          <circle cx="110" cy="39" r="16" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.4"/>
+          <circle cx="142" cy="44" r="14" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.4"/>
+          <circle cx="110" cy="39" r="6" fill="${t.accent}" stroke="${ink}" stroke-width="1.8"/>`;
       } else {
-        // royalCurl
-        hairExtras = `<path d="M52 72 C20 84 20 132 48 144 C64 148 68 122 58 106 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><path d="M168 72 C200 84 200 132 172 144 C156 148 152 122 162 106 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="110" cy="40" r="18" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="110" cy="40" r="7" fill="${t.accent}" stroke="#fff" stroke-width="2"/>`;
+        hairExtras = `
+          <path d="M52 70 C18 82 18 134 48 146 C64 150 68 124 58 106 Z" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6"/>
+          <path d="M168 70 C202 82 202 134 172 146 C156 150 152 124 162 106 Z" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="110" cy="38" r="18" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="110" cy="38" r="7" fill="${t.accent}" stroke="${ink}" stroke-width="2"/>`;
       }
 
-      // 2. Magical Aura / Effects
+      // 2. Magical Aura / Effects (clean hand-drawn vector sparkles & petals)
       let auraSVG = '';
-      if (eq.aura === 'aura_sparkles') auraSVG = `<g fill="#ffd447" opacity="0.95"><text x="14" y="44" font-size="22">✦</text><text x="182" y="52" font-size="18">★</text><text x="18" y="168" font-size="18">✧</text><text x="178" y="166" font-size="22">✦</text><text x="104" y="22" font-size="16">✨</text></g>`;
-      else if (eq.aura === 'aura_rainbow') auraSVG = `<g fill="none" stroke-linecap="round" opacity="0.78"><path d="M20 150 A90 90 0 0 1 200 150" stroke="#ff8cc6" stroke-width="9"/><path d="M29 150 A81 81 0 0 1 191 150" stroke="#ffd86b" stroke-width="8"/><path d="M38 150 A72 72 0 0 1 182 150" stroke="#7fe6c8" stroke-width="8"/><path d="M47 150 A63 63 0 0 1 173 150" stroke="#99d4ff" stroke-width="7"/></g>`;
-      else if (eq.aura === 'aura_cape') auraSVG = `<path d="M68 130 Q110 122 152 130 L176 200 Q110 214 44 200 Z" fill="#ff3e8d" stroke="#ffd966" stroke-width="3.5"/>`;
-      else if (eq.aura === 'aura_sakura') auraSVG = `<g opacity="0.92"><text x="14" y="46" font-size="20">🌸</text><text x="178" y="48" font-size="18">🌸</text><text x="18" y="132" font-size="16">🌺</text><text x="184" y="128" font-size="17">🌸</text><text x="170" y="196" font-size="18">🌸</text></g>`;
-      else if (eq.aura === 'aura_hearts') auraSVG = `<g><ellipse cx="110" cy="112" rx="92" ry="86" fill="none" stroke="#ff85bf" stroke-width="4" stroke-dasharray="10 8" opacity="0.65"/><text x="16" y="66" font-size="18">💖</text><text x="182" y="68" font-size="18">💕</text><text x="180" y="182" font-size="18">💗</text><text x="18" y="180" font-size="16">💖</text></g>`;
+      if (eq.aura === 'aura_sparkles') auraSVG = `<g fill="#ffd447" stroke="#e09a00" stroke-width="1"><path d="M24 34 L27 42 L35 45 L27 48 L24 56 L21 48 L13 45 L21 42 Z"/><path d="M192 46 L194 52 L200 54 L194 56 L192 62 L190 56 L184 54 L190 52 Z"/><path d="M190 154 L193 161 L200 164 L193 167 L190 174 L187 167 L180 164 L187 161 Z"/><circle cx="28" cy="158" r="4.5" fill="#fff4a8"/></g>`;
+      else if (eq.aura === 'aura_rainbow') auraSVG = `<g fill="none" stroke-linecap="round" opacity="0.72"><path d="M22 150 A88 88 0 0 1 198 150" stroke="#ff96c8" stroke-width="8"/><path d="M30 150 A80 80 0 0 1 190 150" stroke="#ffe070" stroke-width="7.5"/><path d="M38 150 A72 72 0 0 1 182 150" stroke="#80e8cc" stroke-width="7.5"/><path d="M46 150 A64 64 0 0 1 174 150" stroke="#99d6ff" stroke-width="7"/></g>`;
+      else if (eq.aura === 'aura_cape') auraSVG = `<path d="M68 132 Q110 124 152 132 L176 200 Q110 214 44 200 Z" fill="#ff4d98" stroke="#ffd966" stroke-width="3.2" stroke-linejoin="round"/>`;
+      else if (eq.aura === 'aura_sakura') auraSVG = `<g opacity="0.9"><ellipse cx="24" cy="46" rx="9" ry="5.5" transform="rotate(-30 24 46)" fill="#ffb5da" stroke="#ff7eb9" stroke-width="1.4"/><ellipse cx="192" cy="52" rx="8" ry="5" transform="rotate(28 192 52)" fill="#ffc9e6" stroke="#ff7eb9" stroke-width="1.4"/><ellipse cx="22" cy="134" rx="7.5" ry="4.5" transform="rotate(20 22 134)" fill="#ff9ed0" stroke="#f64293" stroke-width="1.2"/><ellipse cx="194" cy="142" rx="8.5" ry="5" transform="rotate(-24 194 142)" fill="#ffb5da" stroke="#ff7eb9" stroke-width="1.4"/></g>`;
+      else if (eq.aura === 'aura_hearts') auraSVG = `<g><ellipse cx="110" cy="112" rx="90" ry="84" fill="none" stroke="#ff9ed0" stroke-width="3.5" stroke-dasharray="9 8" opacity="0.7"/><path d="M24 62 C20 56 12 62 24 72 C36 62 28 56 24 62 Z" fill="#ff69b4"/><path d="M194 66 C190 60 182 66 194 76 C206 66 198 60 194 66 Z" fill="#ff9ed0"/><path d="M190 176 C186 170 178 176 190 186 C202 176 194 170 190 176 Z" fill="#ff69b4"/></g>`;
 
-      // 3. Wings (7 styles!)
-      let wingsSVG = `<g class="wing-l"><ellipse cx="64" cy="144" rx="28" ry="16" transform="rotate(-24 64 144)" fill="url(#w_${uid})" stroke="${t.hair2}" stroke-width="2.2"/><ellipse cx="70" cy="162" rx="18" ry="11" transform="rotate(14 70 162)" fill="url(#w_${uid})" stroke="${t.hair2}" stroke-width="1.8"/></g><g class="wing-r"><ellipse cx="156" cy="144" rx="28" ry="16" transform="rotate(24 156 144)" fill="url(#w_${uid})" stroke="${t.hair2}" stroke-width="2.2"/><ellipse cx="150" cy="162" rx="18" ry="11" transform="rotate(-14 150 162)" fill="url(#w_${uid})" stroke="${t.hair2}" stroke-width="1.8"/></g>`;
+      // 3. Wings (7 color-accurate storybook styles!)
+      let wingsSVG = `<g class="wing-l"><ellipse cx="64" cy="146" rx="28" ry="15" transform="rotate(-22 64 146)" fill="url(#w_${uid})" stroke="${ink}" stroke-width="2"/><ellipse cx="70" cy="164" rx="18" ry="10.5" transform="rotate(14 70 164)" fill="url(#w_${uid})" stroke="${ink}" stroke-width="1.8"/></g><g class="wing-r"><ellipse cx="156" cy="146" rx="28" ry="15" transform="rotate(22 156 146)" fill="url(#w_${uid})" stroke="${ink}" stroke-width="2"/><ellipse cx="150" cy="164" rx="18" ry="10.5" transform="rotate(-14 150 164)" fill="url(#w_${uid})" stroke="${ink}" stroke-width="1.8"/></g>`;
       if (eq.wing === 'wing_butterfly') {
-        wingsSVG = `<g class="wing-l"><path d="M84 148 C42 104 12 126 30 156 C18 174 44 192 84 166 Z" fill="#ffb8f0" stroke="#e84ca8" stroke-width="3"/><circle cx="44" cy="144" r="9" fill="#ffe47a"/><circle cx="48" cy="168" r="6" fill="#82e8ff"/></g><g class="wing-r"><path d="M136 148 C178 104 208 126 190 156 C202 174 176 192 136 166 Z" fill="#ffb8f0" stroke="#e84ca8" stroke-width="3"/><circle cx="176" cy="144" r="9" fill="#ffe47a"/><circle cx="172" cy="168" r="6" fill="#82e8ff"/></g>`;
+        wingsSVG = `<g class="wing-l"><path d="M84 148 C40 100 10 124 28 156 C16 176 44 194 84 166 Z" fill="#35b6ff" stroke="#185ea8" stroke-width="2.5"/><path d="M74 150 C48 122 28 136 38 156 C32 168 50 178 74 162 Z" fill="#82ebff" opacity="0.72"/><circle cx="42" cy="142" r="7" fill="#ffe680" stroke="#185ea8" stroke-width="1.4"/><circle cx="46" cy="168" r="5" fill="#fff"/></g><g class="wing-r"><path d="M136 148 C180 100 210 124 192 156 C204 176 176 194 136 166 Z" fill="#35b6ff" stroke="#185ea8" stroke-width="2.5"/><path d="M146 150 C172 122 192 136 182 156 C188 168 170 178 146 162 Z" fill="#82ebff" opacity="0.72"/><circle cx="178" cy="142" r="7" fill="#ffe680" stroke="#185ea8" stroke-width="1.4"/><circle cx="174" cy="168" r="5" fill="#fff"/></g>`;
       } else if (eq.wing === 'wing_angel') {
-        wingsSVG = `<g class="wing-l"><path d="M82 146 C50 108 16 116 24 142 C14 156 32 168 48 164 C38 178 60 184 82 168 Z" fill="#ffffff" stroke="#b5d8ff" stroke-width="2.8"/></g><g class="wing-r"><path d="M138 146 C170 108 204 116 196 142 C206 156 188 168 172 164 C182 178 160 184 138 168 Z" fill="#ffffff" stroke="#b5d8ff" stroke-width="2.8"/></g>`;
+        wingsSVG = `<g class="wing-l"><path d="M82 146 C50 108 16 116 24 142 C14 156 32 168 48 164 C38 178 60 184 82 168 Z" fill="#ffffff" stroke="#8cb8e8" stroke-width="2.4"/></g><g class="wing-r"><path d="M138 146 C170 108 204 116 196 142 C206 156 188 168 172 164 C182 178 160 184 138 168 Z" fill="#ffffff" stroke="#8cb8e8" stroke-width="2.4"/></g>`;
       } else if (eq.wing === 'wing_crystal') {
-        wingsSVG = `<g class="wing-l"><path d="M82 148 C48 112 20 132 42 162 C26 176 54 190 82 166 Z" fill="#d9f4ff" opacity="0.92" stroke="#5cc4ff" stroke-width="2.8"/><path d="M58 148 L44 156 L58 164 L70 156 Z" fill="#fff"/></g><g class="wing-r"><path d="M138 148 C172 112 200 132 178 162 C194 176 166 190 138 166 Z" fill="#d9f4ff" opacity="0.92" stroke="#5cc4ff" stroke-width="2.8"/><path d="M162 148 L176 156 L162 164 L150 156 Z" fill="#fff"/></g>`;
+        wingsSVG = `<g class="wing-l"><path d="M82 148 C48 112 20 132 42 162 C26 176 54 190 82 166 Z" fill="#99f0ff" opacity="0.94" stroke="#2994d6" stroke-width="2.4"/><path d="M58 148 L44 156 L58 164 L70 156 Z" fill="#fff"/></g><g class="wing-r"><path d="M138 148 C172 112 200 132 178 162 C194 176 166 190 138 166 Z" fill="#99f0ff" opacity="0.94" stroke="#2994d6" stroke-width="2.4"/><path d="M162 148 L176 156 L162 164 L150 156 Z" fill="#fff"/></g>`;
       } else if (eq.wing === 'wing_rainbow') {
-        wingsSVG = `<g class="wing-l"><ellipse cx="52" cy="138" rx="34" ry="16" transform="rotate(-24 52 138)" fill="#ff9ed0" stroke="#fff" stroke-width="2.5"/><ellipse cx="58" cy="156" rx="28" ry="13" transform="rotate(-6 58 156)" fill="#ffe47a" stroke="#fff" stroke-width="2"/><ellipse cx="64" cy="172" rx="22" ry="11" transform="rotate(14 64 172)" fill="#7ee8d2" stroke="#fff" stroke-width="2"/></g><g class="wing-r"><ellipse cx="168" cy="138" rx="34" ry="16" transform="rotate(24 168 138)" fill="#ff9ed0" stroke="#fff" stroke-width="2.5"/><ellipse cx="162" cy="156" rx="28" ry="13" transform="rotate(6 162 156)" fill="#ffe47a" stroke="#fff" stroke-width="2"/><ellipse cx="156" cy="172" rx="22" ry="11" transform="rotate(-14 156 172)" fill="#7ee8d2" stroke="#fff" stroke-width="2"/></g>`;
+        wingsSVG = `<g class="wing-l"><ellipse cx="52" cy="138" rx="34" ry="16" transform="rotate(-24 52 138)" fill="#ff7eb9" stroke="${ink}" stroke-width="2"/><ellipse cx="58" cy="156" rx="28" ry="13" transform="rotate(-6 58 156)" fill="#ffe159" stroke="${ink}" stroke-width="1.8"/><ellipse cx="64" cy="172" rx="22" ry="11" transform="rotate(14 64 172)" fill="#4de0c0" stroke="${ink}" stroke-width="1.8"/></g><g class="wing-r"><ellipse cx="168" cy="138" rx="34" ry="16" transform="rotate(24 168 138)" fill="#ff7eb9" stroke="${ink}" stroke-width="2"/><ellipse cx="162" cy="156" rx="28" ry="13" transform="rotate(6 162 156)" fill="#ffe159" stroke="${ink}" stroke-width="1.8"/><ellipse cx="156" cy="172" rx="22" ry="11" transform="rotate(-14 156 172)" fill="#4de0c0" stroke="${ink}" stroke-width="1.8"/></g>`;
       } else if (eq.wing === 'wing_star') {
-        wingsSVG = `<g class="wing-l"><polygon points="82,150 38,116 48,148 22,162 52,170 44,192 82,168" fill="#ffe680" stroke="#ff9e44" stroke-width="2.5" stroke-linejoin="round"/></g><g class="wing-r"><polygon points="138,150 182,116 172,148 198,162 168,170 176,192 138,168" fill="#ffe680" stroke="#ff9e44" stroke-width="2.5" stroke-linejoin="round"/></g>`;
+        wingsSVG = `<g class="wing-l"><polygon points="82,150 38,116 48,148 22,162 52,170 44,192 82,168" fill="#ffe45e" stroke="#c97a16" stroke-width="2.4" stroke-linejoin="round"/></g><g class="wing-r"><polygon points="138,150 182,116 172,148 198,162 168,170 176,192 138,168" fill="#ffe45e" stroke="#c97a16" stroke-width="2.4" stroke-linejoin="round"/></g>`;
       } else if (eq.wing === 'wing_royal') {
-        wingsSVG = `<g class="wing-l"><path d="M84 146 C44 98 10 116 24 150 C14 170 42 194 84 170 Z" fill="url(#gold_${uid})" stroke="#d48c00" stroke-width="2.8"/><text x="36" y="158" font-size="16" fill="#ff3b93">♥</text></g><g class="wing-r"><path d="M136 146 C176 98 210 116 196 150 C206 170 178 194 136 170 Z" fill="url(#gold_${uid})" stroke="#d48c00" stroke-width="2.8"/><text x="168" y="158" font-size="16" fill="#ff3b93">♥</text></g>`;
+        wingsSVG = `<g class="wing-l"><path d="M84 146 C44 98 10 116 24 150 C14 170 42 194 84 170 Z" fill="url(#gold_${uid})" stroke="#b87600" stroke-width="2.4"/><path d="M44 150 C40 144 32 150 44 160 C56 150 48 144 44 150 Z" fill="#e62b5c"/></g><g class="wing-r"><path d="M136 146 C176 98 210 116 196 150 C206 170 178 194 136 170 Z" fill="url(#gold_${uid})" stroke="#b87600" stroke-width="2.4"/><path d="M176 150 C172 144 164 150 176 160 C188 150 180 144 176 150 Z" fill="#e62b5c"/></g>`;
       }
 
-      // 4. Dresses (8 styles!)
+      // 4. Dresses (8 color-accurate storybook styles!)
       let dressSVG = `
-        <ellipse cx="94" cy="196" rx="11" ry="8" fill="${t.dress2}" stroke="#fff" stroke-width="2.5"/>
-        <ellipse cx="126" cy="196" rx="11" ry="8" fill="${t.dress2}" stroke="#fff" stroke-width="2.5"/>
-        <path d="M84 142 L136 142 L152 188 Q138 196 124 188 Q110 197 96 188 Q82 196 68 188 Z" fill="url(#d_${uid})" stroke="#fff" stroke-width="3"/>
-        <path d="M86 143 Q110 158 134 143 Q122 136 110 142 Q98 136 86 143 Z" fill="#fff"/>
-        <path d="M110 158 C105 151 96 158 110 169 C124 158 115 151 110 158 Z" fill="${t.accent}" stroke="#fff" stroke-width="1.8"/>`;
+        <ellipse cx="94" cy="197" rx="11" ry="7.5" fill="${t.dress2}" stroke="${ink}" stroke-width="2.2"/>
+        <ellipse cx="126" cy="197" rx="11" ry="7.5" fill="${t.dress2}" stroke="${ink}" stroke-width="2.2"/>
+        <path d="M84 144 L136 144 L152 189 Q138 197 124 189 Q110 198 96 189 Q82 197 68 189 Z" fill="url(#d_${uid})" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M86 145 Q110 160 134 145 Q122 138 110 144 Q98 138 86 145 Z" fill="#fff" stroke="${ink}" stroke-width="1.6"/>
+        <path d="M110 158 C105 151 96 158 110 169 C124 158 115 151 110 158 Z" fill="${t.accent}" stroke="${ink}" stroke-width="1.6"/>`;
       if (eq.dress === 'dress_ballgown') {
         dressSVG = `
-          <ellipse cx="94" cy="199" rx="11" ry="7" fill="#d92374" stroke="#fff" stroke-width="2"/>
-          <ellipse cx="126" cy="199" rx="11" ry="7" fill="#d92374" stroke="#fff" stroke-width="2"/>
-          <path d="M82 142 L138 142 L166 192 Q138 206 110 194 Q82 206 54 192 Z" fill="#ff5ca8" stroke="#ffe47a" stroke-width="3.2"/>
-          <path d="M88 158 Q110 170 132 158 L148 190 Q110 198 72 190 Z" fill="#ff9ed0" opacity="0.8"/>
-          <path d="M84 142 Q110 156 136 142" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-          <path d="M110 154 C104 147 95 154 110 166 C125 154 116 147 110 154 Z" fill="#ffd859" stroke="#fff" stroke-width="1.8"/>`;
+          <ellipse cx="94" cy="199" rx="11" ry="7" fill="#1e78d6" stroke="${ink}" stroke-width="2"/>
+          <ellipse cx="126" cy="199" rx="11" ry="7" fill="#1e78d6" stroke="${ink}" stroke-width="2"/>
+          <path d="M82 144 L138 144 L166 193 Q138 206 110 195 Q82 206 54 193 Z" fill="#47b8ff" stroke="#185ea8" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M88 160 Q110 172 132 160 L148 191 Q110 199 72 191 Z" fill="#a8e4ff" opacity="0.88"/>
+          <path d="M84 144 Q110 158 136 144" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M110 155 C104 148 95 155 110 167 C125 155 116 148 110 155 Z" fill="#ffd859" stroke="#185ea8" stroke-width="1.6"/>`;
       } else if (eq.dress === 'dress_tutu') {
         dressSVG = `
-          <ellipse cx="94" cy="196" rx="10" ry="7" fill="#ff9ed0" stroke="#fff" stroke-width="2"/>
-          <ellipse cx="126" cy="196" rx="10" ry="7" fill="#ff9ed0" stroke="#fff" stroke-width="2"/>
-          <rect x="88" y="142" width="44" height="24" rx="10" fill="#ff69b4" stroke="#fff" stroke-width="2.5"/>
-          <path d="M64 166 Q80 156 96 164 Q110 154 124 164 Q140 156 156 166 L164 184 Q142 194 126 184 Q110 195 94 184 Q78 194 56 184 Z" fill="#fff0f8" stroke="#ff99cc" stroke-width="2.5"/>
-          <circle cx="110" cy="156" r="6" fill="#ffd859" stroke="#fff" stroke-width="2"/>`;
+          <ellipse cx="94" cy="197" rx="10" ry="7" fill="#ff9ed0" stroke="${ink}" stroke-width="2"/>
+          <ellipse cx="126" cy="197" rx="10" ry="7" fill="#ff9ed0" stroke="${ink}" stroke-width="2"/>
+          <rect x="88" y="144" width="44" height="23" rx="10" fill="#ff69b4" stroke="${ink}" stroke-width="2.2"/>
+          <path d="M64 167 Q80 157 96 165 Q110 155 124 165 Q140 157 156 167 L164 185 Q142 195 126 185 Q110 196 94 185 Q78 195 56 185 Z" fill="#fff2f9" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="110" cy="157" r="6" fill="#ffd859" stroke="${ink}" stroke-width="1.6"/>`;
       } else if (eq.dress === 'dress_cake') {
         dressSVG = `
-          <ellipse cx="94" cy="197" rx="11" ry="7" fill="#ff5e8e" stroke="#fff" stroke-width="2"/>
-          <ellipse cx="126" cy="197" rx="11" ry="7" fill="#ff5e8e" stroke="#fff" stroke-width="2"/>
-          <path d="M84 142 L136 142 L156 190 Q110 202 64 190 Z" fill="#ff85b3" stroke="#fff" stroke-width="3"/>
-          <path d="M72 170 Q84 178 96 170 Q110 178 124 170 Q136 178 148 170 L142 152 L78 152 Z" fill="#fffdf6" stroke="#ffd1e4" stroke-width="2"/>
-          <text x="102" y="186" font-size="14">🍓</text><text x="80" y="186" font-size="12">🍓</text><text x="124" y="186" font-size="12">🍓</text>`;
+          <ellipse cx="94" cy="198" rx="11" ry="7" fill="#ff5e8e" stroke="${ink}" stroke-width="2"/>
+          <ellipse cx="126" cy="198" rx="11" ry="7" fill="#ff5e8e" stroke="${ink}" stroke-width="2"/>
+          <path d="M84 144 L136 144 L156 191 Q110 203 64 191 Z" fill="#ff85b3" stroke="${ink}" stroke-width="2.4"/>
+          <path d="M72 171 Q84 179 96 171 Q110 179 124 171 Q136 179 148 171 L142 153 L78 153 Z" fill="#fffdf6" stroke="${ink}" stroke-width="1.8"/>
+          <circle cx="110" cy="184" r="5" fill="#ff3b72"/><circle cx="88" cy="183" r="4.5" fill="#ff3b72"/><circle cx="132" cy="183" r="4.5" fill="#ff3b72"/>`;
       } else if (eq.dress === 'dress_starlight') {
         dressSVG = `
-          <ellipse cx="94" cy="197" rx="11" ry="7" fill="#4f2d91" stroke="#ffe47a" stroke-width="2"/>
-          <ellipse cx="126" cy="197" rx="11" ry="7" fill="#4f2d91" stroke="#ffe47a" stroke-width="2"/>
-          <path d="M84 142 L136 142 L160 192 Q110 205 60 192 Z" fill="#6b3fc9" stroke="#ffe47a" stroke-width="3"/>
-          <text x="80" y="176" font-size="13" fill="#ffe47a">✦</text><text x="105" y="188" font-size="15" fill="#fff">★</text><text x="128" y="175" font-size="13" fill="#ffe47a">✦</text>
-          <path d="M88 144 Q110 156 132 144" fill="none" stroke="#ffd859" stroke-width="4" stroke-linecap="round"/>`;
+          <ellipse cx="94" cy="198" rx="11" ry="7" fill="#4f2d91" stroke="${ink}" stroke-width="2"/>
+          <ellipse cx="126" cy="198" rx="11" ry="7" fill="#4f2d91" stroke="${ink}" stroke-width="2"/>
+          <path d="M84 144 L136 144 L160 193 Q110 205 60 193 Z" fill="#7046cc" stroke="${ink}" stroke-width="2.4"/>
+          <polygon points="110,168 113,176 121,176 115,181 117,189 110,184 103,189 105,181 99,176 107,176" fill="#ffe680"/>
+          <circle cx="84" cy="178" r="3" fill="#fff"/><circle cx="136" cy="178" r="3" fill="#fff"/>
+          <path d="M88 146 Q110 158 132 146" fill="none" stroke="#ffd859" stroke-width="4" stroke-linecap="round"/>`;
       } else if (eq.dress === 'dress_rainbow') {
         dressSVG = `
-          <ellipse cx="94" cy="197" rx="11" ry="7" fill="#ff7eb9" stroke="#fff" stroke-width="2"/>
-          <ellipse cx="126" cy="197" rx="11" ry="7" fill="#7ce8c4" stroke="#fff" stroke-width="2"/>
-          <path d="M84 142 L136 142 L156 190 Q110 202 64 190 Z" fill="url(#rb_${uid})" stroke="#fff" stroke-width="3"/>
-          <path d="M86 143 Q110 158 134 143" fill="#fff"/>
-          <text x="101" y="174" font-size="16">🌈</text>`;
+          <ellipse cx="94" cy="198" rx="11" ry="7" fill="#ff7eb9" stroke="${ink}" stroke-width="2"/>
+          <ellipse cx="126" cy="198" rx="11" ry="7" fill="#7ce8c4" stroke="${ink}" stroke-width="2"/>
+          <path d="M84 144 L136 144 L156 191 Q110 203 64 191 Z" fill="url(#rb_${uid})" stroke="${ink}" stroke-width="2.4"/>
+          <path d="M86 145 Q110 160 134 145" fill="#fff" stroke="${ink}" stroke-width="1.6"/>`;
       } else if (eq.dress === 'dress_sailor') {
         dressSVG = `
-          <ellipse cx="94" cy="197" rx="11" ry="7" fill="#ff479b" stroke="#fff" stroke-width="2"/>
-          <ellipse cx="126" cy="197" rx="11" ry="7" fill="#ff479b" stroke="#fff" stroke-width="2"/>
-          <path d="M84 142 L136 142 L152 188 L68 188 Z" fill="#fff" stroke="#ff69b4" stroke-width="2.5"/>
-          <path d="M74 168 L146 168 L152 188 L68 188 Z" fill="#ff69b4" stroke="#fff" stroke-width="2"/>
-          <polygon points="86,142 134,142 126,162 110,154 94,162" fill="#56b4f5" stroke="#fff" stroke-width="2"/>
-          <circle cx="110" cy="156" r="6" fill="#ff3b93" stroke="#fff" stroke-width="1.5"/>`;
+          <ellipse cx="94" cy="198" rx="11" ry="7" fill="#2563c9" stroke="#143b7d" stroke-width="2"/>
+          <ellipse cx="126" cy="198" rx="11" ry="7" fill="#2563c9" stroke="#143b7d" stroke-width="2"/>
+          <path d="M84 144 L136 144 L152 189 L68 189 Z" fill="#fff" stroke="#1d4fa3" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M74 169 L146 169 L152 189 L68 189 Z" fill="#2f78e6" stroke="#143b7d" stroke-width="2"/>
+          <polygon points="86,144 134,144 126,163 110,155 94,163" fill="#2f78e6" stroke="#fff" stroke-width="1.8"/>
+          <circle cx="110" cy="157" r="5.5" fill="#ff3b5c" stroke="#fff" stroke-width="1.5"/>`;
       } else if (eq.dress === 'dress_hanbok') {
         dressSVG = `
-          <ellipse cx="94" cy="198" rx="10" ry="7" fill="#ff5ca8" stroke="#fff" stroke-width="2"/>
-          <ellipse cx="126" cy="198" rx="10" ry="7" fill="#ff5ca8" stroke="#fff" stroke-width="2"/>
-          <path d="M80 156 L140 156 C158 176 164 196 154 198 Q110 206 66 198 C56 196 62 176 80 156 Z" fill="#ff7eb9" stroke="#fff" stroke-width="2.8"/>
-          <path d="M84 142 L136 142 L140 158 L80 158 Z" fill="#fff7b8" stroke="#ff94c8" stroke-width="2.2"/>
-          <path d="M98 142 L110 156 L122 142" fill="none" stroke="#fff" stroke-width="3.5"/>
-          <path d="M116 156 L128 178" stroke="#f64293" stroke-width="4" stroke-linecap="round"/>`;
+          <ellipse cx="94" cy="199" rx="10" ry="7" fill="#ff5ca8" stroke="${ink}" stroke-width="2"/>
+          <ellipse cx="126" cy="199" rx="10" ry="7" fill="#ff5ca8" stroke="${ink}" stroke-width="2"/>
+          <path d="M80 157 L140 157 C158 177 164 196 154 199 Q110 207 66 199 C56 196 62 177 80 157 Z" fill="#ff85bf" stroke="${ink}" stroke-width="2.4"/>
+          <path d="M84 144 L136 144 L140 159 L80 159 Z" fill="#fff7c2" stroke="${ink}" stroke-width="2"/>
+          <path d="M98 144 L110 157 L122 144" fill="none" stroke="#fff" stroke-width="3.5"/>
+          <path d="M116 157 L128 179" stroke="#f64293" stroke-width="4" stroke-linecap="round"/>`;
       }
 
-      // 5. Eyes & Mouth
-      let eyesSVG = `<g class="eyes-blink"><ellipse cx="88" cy="106" rx="11.5" ry="13.5" fill="#4a1030"/><ellipse cx="88" cy="109" rx="9" ry="9.5" fill="${t.eye}"/><ellipse cx="88" cy="106" rx="6.2" ry="7.2" fill="#3a0a25"/><circle cx="84" cy="100" r="4.2" fill="#fff"/><circle cx="92" cy="111" r="2.2" fill="#fff"/><ellipse cx="132" cy="106" rx="11.5" ry="13.5" fill="#4a1030"/><ellipse cx="132" cy="109" rx="9" ry="9.5" fill="${t.eye}"/><ellipse cx="132" cy="106" rx="6.2" ry="7.2" fill="#3a0a25"/><circle cx="128" cy="100" r="4.2" fill="#fff"/><circle cx="136" cy="111" r="2.2" fill="#fff"/></g>`;
-      if (mood === 'excited') eyesSVG = `<g><path d="M77 107 Q88 94 99 107" stroke="#5c163a" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M121 107 Q132 94 143 107" stroke="#5c163a" stroke-width="4.2" fill="none" stroke-linecap="round"/><text x="64" y="96" font-size="14" fill="#ffc93c">✦</text><text x="145" y="96" font-size="14" fill="#ffc93c">✦</text></g>`;
-      else if (mood === 'thinking') eyesSVG = `<g class="eyes-blink"><ellipse cx="88" cy="105" rx="11" ry="12.5" fill="#4a1030"/><circle cx="90" cy="101" r="4" fill="#fff"/><ellipse cx="132" cy="105" rx="11" ry="12.5" fill="#4a1030"/><circle cx="134" cy="101" r="4" fill="#fff"/></g>`;
+      // 5. Sparkling Anime Storybook Eyes, Brows & Cute Mouth
+      let eyesSVG = `
+        <g class="eyes-blink">
+          <!-- Soft curved eyebrows -->
+          <path d="M77 88 Q88 83 97 88" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+          <path d="M123 88 Q132 83 143 88" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+          <!-- Left Sparkling Eye -->
+          <ellipse cx="87" cy="107" rx="12" ry="14" fill="#3a0d27"/>
+          <ellipse cx="87" cy="110" rx="9.5" ry="10.2" fill="url(#ey_${uid})"/>
+          <ellipse cx="87" cy="106" rx="5.5" ry="6.5" fill="#2b081d"/>
+          <path d="M81 116 Q87 120 93 116" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+          <circle cx="82.5" cy="100.5" r="4.4" fill="#fff"/>
+          <circle cx="92" cy="112" r="2.2" fill="#fff"/>
+          <path d="M73 100 Q87 88 100 100" fill="none" stroke="${ink}" stroke-width="3.4" stroke-linecap="round"/>
+          <!-- Right Sparkling Eye -->
+          <ellipse cx="133" cy="107" rx="12" ry="14" fill="#3a0d27"/>
+          <ellipse cx="133" cy="110" rx="9.5" ry="10.2" fill="url(#ey_${uid})"/>
+          <ellipse cx="133" cy="106" rx="5.5" ry="6.5" fill="#2b081d"/>
+          <path d="M127 116 Q133 120 139 116" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+          <circle cx="128.5" cy="100.5" r="4.4" fill="#fff"/>
+          <circle cx="138" cy="112" r="2.2" fill="#fff"/>
+          <path d="M120 100 Q133 88 147 100" fill="none" stroke="${ink}" stroke-width="3.4" stroke-linecap="round"/>
+        </g>`;
+      if (mood === 'excited') {
+        eyesSVG = `
+          <g>
+            <path d="M75 108 Q87 93 99 108" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M121 108 Q133 93 145 108" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M65 92 L67 96 L71 98 L67 100 L65 104 L63 100 L59 98 L63 96 Z" fill="#ffc93c"/>
+            <path d="M155 92 L157 96 L161 98 L157 100 L155 104 L153 100 L149 98 L153 96 Z" fill="#ffc93c"/>
+          </g>`;
+      } else if (mood === 'thinking') {
+        eyesSVG = `
+          <g class="eyes-blink">
+            <path d="M78 88 Q88 84 97 89" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+            <path d="M123 89 Q132 84 142 88" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+            <ellipse cx="87" cy="106" rx="11" ry="12.5" fill="#3a0d27"/><circle cx="90" cy="101" r="4.2" fill="#fff"/>
+            <ellipse cx="133" cy="106" rx="11" ry="12.5" fill="#3a0d27"/><circle cx="136" cy="101" r="4.2" fill="#fff"/>
+          </g>`;
+      }
 
-      let mouthSVG = `<path d="M101 122 Q110 132 119 122" stroke="#d92374" stroke-width="3.2" fill="#ff8ec2" stroke-linecap="round"/>`;
-      if (mood === 'excited') mouthSVG = `<path d="M98 120 Q110 137 122 120 Z" fill="#ff5e9e" stroke="#b2165c" stroke-width="2.6"/>`;
-      else if (mood === 'thinking') mouthSVG = `<circle cx="112" cy="124" r="4.2" fill="#ff73b2" stroke="#c92370" stroke-width="2"/>`;
+      let mouthSVG = `<path d="M102 123 Q110 132 118 123" stroke="${ink}" stroke-width="2.8" fill="#ff8ec2" stroke-linecap="round"/>`;
+      if (mood === 'excited') mouthSVG = `<path d="M98 121 Q110 138 122 121 Z" fill="#ff5e9e" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="110" cy="130" rx="6" ry="3.2" fill="#ff9bc4"/>`;
+      else if (mood === 'thinking') mouthSVG = `<circle cx="112" cy="125" r="4" fill="#ff8ec2" stroke="${ink}" stroke-width="2"/>`;
 
-      // 6. Hats & Headpieces (9 styles!)
+      // 6. Hats & Headpieces (9 styles with warm ink!)
       let hatSVG = '';
-      if (eq.hat === 'hat_ribbon') hatSVG = `<g transform="translate(110,48)"><path d="M0 4 C-16 -14 -34 -6 -28 10 C-22 22 -8 12 0 6 Z" fill="#ff3b93" stroke="#fff" stroke-width="2.5"/><path d="M0 4 C16 -14 34 -6 28 10 C22 22 8 12 0 6 Z" fill="#ff3b93" stroke="#fff" stroke-width="2.5"/><circle cx="0" cy="5" r="7" fill="#ffd866" stroke="#fff" stroke-width="2"/></g>`;
-      else if (eq.hat === 'hat_tiara') hatSVG = `<g transform="translate(110,42)"><path d="M-26 14 L-20 -6 L-8 6 L0 -14 L8 6 L20 -6 L26 14 Z" fill="#ffd859" stroke="#d48c00" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -3 C-4 -8 -9 -2 0 5 C9 -2 4 -8 0 -3 Z" fill="#ff3b93"/></g>`;
-      else if (eq.hat === 'hat_flower') hatSVG = `<g transform="translate(110,50)"><circle cx="-22" cy="4" r="9" fill="#ff9ed0" stroke="#fff" stroke-width="2"/><circle cx="-22" cy="4" r="3.5" fill="#ffe169"/><circle cx="0" cy="-2" r="11" fill="#ff69b4" stroke="#fff" stroke-width="2"/><circle cx="0" cy="-2" r="4.5" fill="#ffe169"/><circle cx="22" cy="4" r="9" fill="#ffc4e3" stroke="#fff" stroke-width="2"/><circle cx="22" cy="4" r="3.5" fill="#ffe169"/></g>`;
-      else if (eq.hat === 'hat_bunny') hatSVG = `<g><ellipse cx="88" cy="30" rx="11" ry="26" transform="rotate(-14 88 30)" fill="#fff" stroke="#ff85bf" stroke-width="3"/><ellipse cx="88" cy="32" rx="5.5" ry="17" transform="rotate(-14 88 32)" fill="#ffb5da"/><ellipse cx="132" cy="30" rx="11" ry="26" transform="rotate(14 132 30)" fill="#fff" stroke="#ff85bf" stroke-width="3"/><ellipse cx="132" cy="32" rx="5.5" ry="17" transform="rotate(14 132 32)" fill="#ffb5da"/></g>`;
-      else if (eq.hat === 'hat_cat') hatSVG = `<g><polygon points="72,56 80,22 102,48" fill="#ff7eb9" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><polygon points="79,50 83,31 94,47" fill="#ffe0ef"/><polygon points="148,56 140,22 118,48" fill="#ff7eb9" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><polygon points="141,50 137,31 126,47" fill="#ffe0ef"/></g>`;
-      else if (eq.hat === 'hat_beret') hatSVG = `<g transform="translate(110,42)"><ellipse cx="0" cy="4" rx="38" ry="18" fill="#ff4f8b" stroke="#fff" stroke-width="3"/><path d="M-2 -14 L6 -22" stroke="#45b56e" stroke-width="4" stroke-linecap="round"/><circle cx="-14" cy="4" r="2.5" fill="#ffe47a"/><circle cx="10" cy="0" r="2.5" fill="#ffe47a"/><circle cx="20" cy="7" r="2.5" fill="#ffe47a"/></g>`;
-      else if (eq.hat === 'hat_unicorn') hatSVG = `<g transform="translate(110,44)"><polygon points="0,-32 -10,8 10,8" fill="url(#gold_${uid})" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><line x1="-6" y1="-4" x2="6" y2="-10" stroke="#fff" stroke-width="2"/><line x1="-4" y1="-15" x2="4" y2="-19" stroke="#fff" stroke-width="2"/><circle cx="-14" cy="6" r="8" fill="#ff9ed0" stroke="#fff" stroke-width="2"/><circle cx="14" cy="6" r="8" fill="#99e8ff" stroke="#fff" stroke-width="2"/></g>`;
-      else if (eq.hat === 'hat_halo') hatSVG = `<ellipse cx="110" cy="24" rx="32" ry="9" fill="none" stroke="#ffd859" stroke-width="6"/><ellipse cx="110" cy="24" rx="32" ry="9" fill="none" stroke="#fff7b8" stroke-width="2.5"/>`;
+      if (eq.hat === 'hat_ribbon') hatSVG = `<g transform="translate(110,48)"><path d="M0 4 C-16 -14 -34 -6 -28 10 C-22 22 -8 12 0 6 Z" fill="#ff479b" stroke="${ink}" stroke-width="2.3"/><path d="M0 4 C16 -14 34 -6 28 10 C22 22 8 12 0 6 Z" fill="#ff479b" stroke="${ink}" stroke-width="2.3"/><circle cx="0" cy="5" r="7" fill="#ffd866" stroke="${ink}" stroke-width="2"/></g>`;
+      else if (eq.hat === 'hat_tiara') hatSVG = `<g transform="translate(110,42)"><path d="M-26 14 L-20 -6 L-8 6 L0 -14 L8 6 L20 -6 L26 14 Z" fill="url(#gold_${uid})" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 -3 C-4 -8 -9 -2 0 5 C9 -2 4 -8 0 -3 Z" fill="#ff3b93"/></g>`;
+      else if (eq.hat === 'hat_flower') hatSVG = `<g transform="translate(110,50)"><circle cx="-22" cy="4" r="9" fill="#ff9ed0" stroke="${ink}" stroke-width="2"/><circle cx="-22" cy="4" r="3.5" fill="#ffe169"/><circle cx="0" cy="-2" r="11" fill="#ff69b4" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="-2" r="4.5" fill="#ffe169"/><circle cx="22" cy="4" r="9" fill="#ffc4e3" stroke="${ink}" stroke-width="2"/><circle cx="22" cy="4" r="3.5" fill="#ffe169"/></g>`;
+      else if (eq.hat === 'hat_bunny') hatSVG = `<g><ellipse cx="88" cy="30" rx="11" ry="26" transform="rotate(-14 88 30)" fill="#fff" stroke="${ink}" stroke-width="2.4"/><ellipse cx="88" cy="32" rx="5.5" ry="17" transform="rotate(-14 88 32)" fill="#ffb5da"/><ellipse cx="132" cy="30" rx="11" ry="26" transform="rotate(14 132 30)" fill="#fff" stroke="${ink}" stroke-width="2.4"/><ellipse cx="132" cy="32" rx="5.5" ry="17" transform="rotate(14 132 32)" fill="#ffb5da"/></g>`;
+      else if (eq.hat === 'hat_cat') hatSVG = `<g><polygon points="72,56 80,22 102,48" fill="#ff85bf" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/><polygon points="79,50 83,31 94,47" fill="#ffe0ef"/><polygon points="148,56 140,22 118,48" fill="#ff85bf" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/><polygon points="141,50 137,31 126,47" fill="#ffe0ef"/></g>`;
+      else if (eq.hat === 'hat_beret') hatSVG = `<g transform="translate(110,42)"><ellipse cx="0" cy="4" rx="38" ry="17" fill="#ff528f" stroke="${ink}" stroke-width="2.4"/><path d="M-2 -13 L6 -21" stroke="#3aa865" stroke-width="4" stroke-linecap="round"/><circle cx="-14" cy="4" r="2.5" fill="#ffe47a"/><circle cx="10" cy="0" r="2.5" fill="#ffe47a"/><circle cx="20" cy="7" r="2.5" fill="#ffe47a"/></g>`;
+      else if (eq.hat === 'hat_unicorn') hatSVG = `<g transform="translate(110,44)"><polygon points="0,-32 -10,8 10,8" fill="url(#gold_${uid})" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/><line x1="-6" y1="-4" x2="6" y2="-10" stroke="#fff" stroke-width="2"/><line x1="-4" y1="-15" x2="4" y2="-19" stroke="#fff" stroke-width="2"/><circle cx="-14" cy="6" r="8" fill="#ff9ed0" stroke="${ink}" stroke-width="1.8"/><circle cx="14" cy="6" r="8" fill="#99e8ff" stroke="${ink}" stroke-width="1.8"/></g>`;
+      else if (eq.hat === 'hat_halo') hatSVG = `<ellipse cx="110" cy="24" rx="32" ry="9" fill="none" stroke="#ffd859" stroke-width="6"/><ellipse cx="110" cy="24" rx="32" ry="9" fill="none" stroke="#fff7b8" stroke-width="2.4"/>`;
 
       // 7. Face Accessories (7 styles!)
       let faceSVG = '';
-      if (eq.face === 'face_glasses') faceSVG = `<g fill="rgba(255,255,255,0.22)" stroke="#ffb72b" stroke-width="3.2"><circle cx="88" cy="106" r="16"/><circle cx="132" cy="106" r="16"/><line x1="104" y1="106" x2="116" y2="106"/></g>`;
-      else if (eq.face === 'face_hearts') faceSVG = `<g fill="#ff3b93"><text x="64" y="123" font-size="13">♥</text><text x="144" y="123" font-size="13">♥</text></g>`;
-      else if (eq.face === 'face_shades') faceSVG = `<g><rect x="70" y="95" width="34" height="21" rx="10" fill="#ff3b93" opacity="0.82" stroke="#fff" stroke-width="2.5"/><rect x="116" y="95" width="34" height="21" rx="10" fill="#ff3b93" opacity="0.82" stroke="#fff" stroke-width="2.5"/><line x1="104" y1="104" x2="116" y2="104" stroke="#fff" stroke-width="3"/></g>`;
-      else if (eq.face === 'face_stars') faceSVG = `<g fill="#ffc93c" stroke="#d48c00" stroke-width="0.6"><text x="63" y="124" font-size="14">★</text><text x="144" y="124" font-size="14">★</text></g>`;
-      else if (eq.face === 'face_mask') faceSVG = `<g><path d="M64 104 C64 88 94 88 110 100 C126 88 156 88 156 104 C156 120 124 122 110 110 C96 122 64 120 64 104 Z" fill="rgba(255,92,168,0.45)" stroke="#ffd859" stroke-width="2.5"/></g>`;
-      else if (eq.face === 'face_pearls') faceSVG = `<g fill="#fff" stroke="#ff99cc" stroke-width="1.3"><circle cx="71" cy="118" r="3"/><circle cx="77" cy="122" r="2.6"/><circle cx="149" cy="118" r="3"/><circle cx="143" cy="122" r="2.6"/></g>`;
+      if (eq.face === 'face_glasses') faceSVG = `<g fill="rgba(255,255,255,0.22)" stroke="#e59a12" stroke-width="3"><circle cx="87" cy="107" r="16.5"/><circle cx="133" cy="107" r="16.5"/><line x1="103.5" y1="107" x2="116.5" y2="107"/></g>`;
+      else if (eq.face === 'face_hearts') faceSVG = `<g fill="#ff3b93"><path d="M72 117 C70 113 65 117 72 123 C79 117 74 113 72 117 Z"/><path d="M148 117 C146 113 141 117 148 123 C155 117 150 113 148 117 Z"/></g>`;
+      else if (eq.face === 'face_shades') faceSVG = `<g><rect x="69" y="96" width="35" height="21" rx="10.5" fill="#ff3b93" opacity="0.84" stroke="#fff" stroke-width="2.4"/><rect x="116" y="96" width="35" height="21" rx="10.5" fill="#ff3b93" opacity="0.84" stroke="#fff" stroke-width="2.4"/><line x1="104" y1="105" x2="116" y2="105" stroke="#fff" stroke-width="3"/></g>`;
+      else if (eq.face === 'face_stars') faceSVG = `<g fill="#ffc93c" stroke="#c97a00" stroke-width="1"><polygon points="71,115 73,119 77,119 74,122 75,126 71,123 67,126 68,122 65,119 69,119"/><polygon points="149,115 151,119 155,119 152,122 153,126 149,123 145,126 146,122 143,119 147,119"/></g>`;
+      else if (eq.face === 'face_mask') faceSVG = `<g><path d="M64 105 C64 89 94 89 110 101 C126 89 156 89 156 105 C156 121 124 123 110 111 C96 123 64 121 64 105 Z" fill="rgba(255,92,168,0.45)" stroke="#ffd859" stroke-width="2.4"/></g>`;
+      else if (eq.face === 'face_pearls') faceSVG = `<g fill="#fff" stroke="#ff99cc" stroke-width="1.3"><circle cx="71" cy="120" r="3"/><circle cx="77" cy="124" r="2.6"/><circle cx="149" cy="120" r="3"/><circle cx="143" cy="124" r="2.6"/></g>`;
 
-      // 8. Wands & Handheld Props (8 styles!)
+      // 8. Hand-crafted Vector Wands & Props (no raw emoji!)
       let wandSVG = '';
-      if (eq.wand === 'wand_heart') wandSVG = `<g transform="translate(168,142) rotate(18)"><rect x="-3" y="0" width="6" height="44" rx="3" fill="#ffd966" stroke="#d48c00" stroke-width="1.5"/><path d="M0 -4 C-8 -16 -20 -4 0 11 C20 -4 8 -16 0 -4 Z" fill="#ff479b" stroke="#fff" stroke-width="2.5"/></g>`;
-      else if (eq.wand === 'wand_berry') wandSVG = `<g transform="translate(168,142) rotate(18)"><rect x="-3" y="2" width="6" height="42" rx="3" fill="#ff94c8" stroke="#fff" stroke-width="1.5"/><text x="-13" y="8" font-size="24">🍓</text></g>`;
-      else if (eq.wand === 'wand_rainbow') wandSVG = `<g transform="translate(168,142) rotate(16)"><rect x="-3" y="4" width="6" height="42" rx="3" fill="#82d4ff" stroke="#fff" stroke-width="1.5"/><text x="-14" y="9" font-size="25">🌟</text></g>`;
-      else if (eq.wand === 'wand_harp') wandSVG = `<g transform="translate(162,136) rotate(10)"><path d="M0 32 C-4 8 8 -4 20 2 C26 6 24 22 14 32 Z" fill="none" stroke="#ffc93c" stroke-width="4.5"/><line x1="6" y1="6" x2="6" y2="30" stroke="#fff" stroke-width="1.5"/><line x1="12" y1="4" x2="12" y2="29" stroke="#fff" stroke-width="1.5"/></g>`;
-      else if (eq.wand === 'wand_parasol') wandSVG = `<g transform="translate(170,136) rotate(16)"><line x1="0" y1="0" x2="0" y2="48" stroke="#d48c00" stroke-width="3.2"/><path d="M-28 6 Q0 -26 28 6 Q14 -2 0 6 Q-14 -2 -28 6 Z" fill="#ff7eb9" stroke="#fff" stroke-width="2.5"/></g>`;
-      else if (eq.wand === 'wand_candy') wandSVG = `<g transform="translate(168,144) rotate(16)"><rect x="-2.5" y="4" width="5" height="40" rx="2.5" fill="#fff" stroke="#ff99cc" stroke-width="1.5"/><circle cx="0" cy="-4" r="14" fill="#ffb5e8" stroke="#fff" stroke-width="2.2"/><circle cx="-8" cy="-8" r="9" fill="#a8e6ff" opacity="0.85"/><circle cx="8" cy="-6" r="9" fill="#ffe680" opacity="0.85"/></g>`;
-      else if (eq.wand === 'wand_mic') wandSVG = `<g transform="translate(168,146) rotate(22)"><rect x="-4" y="4" width="8" height="34" rx="4" fill="#ff479b" stroke="#fff" stroke-width="2"/><circle cx="0" cy="-2" r="11" fill="#ffd859" stroke="#fff" stroke-width="2.2"/><text x="-6" y="3" font-size="11">💖</text></g>`;
+      if (eq.wand === 'wand_heart') wandSVG = `<g transform="translate(169,144) rotate(18)"><rect x="-3" y="0" width="6" height="44" rx="3" fill="url(#gold_${uid})" stroke="${ink}" stroke-width="1.6"/><path d="M0 -4 C-9 -17 -22 -4 0 12 C22 -4 9 -17 0 -4 Z" fill="#ff479b" stroke="${ink}" stroke-width="2"/><circle cx="-5" cy="-4" r="2.4" fill="#fff" opacity="0.7"/></g>`;
+      else if (eq.wand === 'wand_berry') wandSVG = `<g transform="translate(169,144) rotate(18)"><rect x="-3" y="4" width="6" height="40" rx="3" fill="#ff94c8" stroke="${ink}" stroke-width="1.6"/><path d="M0 11 C-12 6 -13 -9 0 -10 C13 -9 12 6 0 11 Z" fill="#ff4575" stroke="${ink}" stroke-width="2"/><path d="M-7 -9 Q0 -15 7 -9 L0 -5 Z" fill="#46c97b" stroke="${ink}" stroke-width="1.4"/><circle cx="-4" cy="-1" r="1.4" fill="#ffe680"/><circle cx="4" cy="1" r="1.4" fill="#ffe680"/><circle cx="0" cy="5" r="1.4" fill="#ffe680"/></g>`;
+      else if (eq.wand === 'wand_rainbow') wandSVG = `<g transform="translate(169,144) rotate(16)"><rect x="-3" y="4" width="6" height="42" rx="3" fill="#82d4ff" stroke="${ink}" stroke-width="1.6"/><polygon points="0,-16 4,-5 15,-5 6,2 9,13 0,6 -9,13 -6,2 -15,-5 -4,-5" fill="url(#gold_${uid})" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/></g>`;
+      else if (eq.wand === 'wand_harp') wandSVG = `<g transform="translate(162,136) rotate(10)"><path d="M0 32 C-4 8 8 -4 20 2 C26 6 24 22 14 32 Z" fill="none" stroke="#f2ae1c" stroke-width="4.5"/><line x1="6" y1="6" x2="6" y2="30" stroke="#fff" stroke-width="1.6"/><line x1="12" y1="4" x2="12" y2="29" stroke="#fff" stroke-width="1.6"/></g>`;
+      else if (eq.wand === 'wand_parasol') wandSVG = `<g transform="translate(170,136) rotate(16)"><line x1="0" y1="0" x2="0" y2="48" stroke="${ink}" stroke-width="3"/><path d="M-28 6 Q0 -26 28 6 Q14 -2 0 6 Q-14 -2 -28 6 Z" fill="#ff85bf" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/></g>`;
+      else if (eq.wand === 'wand_candy') wandSVG = `<g transform="translate(169,144) rotate(16)"><rect x="-2.5" y="4" width="5" height="40" rx="2.5" fill="#fff" stroke="${ink}" stroke-width="1.5"/><circle cx="0" cy="-4" r="14" fill="#ffb5e8" stroke="${ink}" stroke-width="2"/><circle cx="-7" cy="-8" r="8" fill="#a8e6ff" opacity="0.85"/><circle cx="7" cy="-6" r="8" fill="#ffe680" opacity="0.85"/></g>`;
+      else if (eq.wand === 'wand_mic') wandSVG = `<g transform="translate(169,146) rotate(22)"><rect x="-4" y="4" width="8" height="34" rx="4" fill="#ff479b" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="-2" r="11" fill="url(#gold_${uid})" stroke="${ink}" stroke-width="2"/><path d="M0 -4 C-3 -8 -7 -4 0 2 C7 -4 3 -8 0 -4 Z" fill="#ff3b93"/></g>`;
 
-      // 9. Floating Mini Pets (6 styles!)
+      // 9. Adorable Chubby Storybook Pets (6 styles!)
       let petSVG = '';
-      if (eq.pet === 'pet_bunny') petSVG = `<g transform="translate(30,174)"><ellipse cx="-7" cy="-16" rx="5" ry="12" fill="#fff" stroke="#ff85bf" stroke-width="2"/><ellipse cx="7" cy="-16" rx="5" ry="12" fill="#fff" stroke="#ff85bf" stroke-width="2"/><circle cx="0" cy="0" r="15" fill="#fff" stroke="#ff85bf" stroke-width="2.5"/><circle cx="-5" cy="-1" r="2.2" fill="#5c163a"/><circle cx="5" cy="-1" r="2.2" fill="#5c163a"/><circle cx="0" cy="3" r="2" fill="#ff5ca8"/></g>`;
-      else if (eq.pet === 'pet_puppy') petSVG = `<g transform="translate(30,174)"><ellipse cx="-14" cy="1" rx="6" ry="10" fill="#ffd9a8" stroke="#d48c46" stroke-width="2"/><ellipse cx="14" cy="1" rx="6" ry="10" fill="#ffd9a8" stroke="#d48c46" stroke-width="2"/><circle cx="0" cy="0" r="15" fill="#fff6eb" stroke="#d48c46" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="#4a2210"/><circle cx="5" cy="-1" r="2.2" fill="#4a2210"/><circle cx="0" cy="3" r="2.4" fill="#5c2a14"/></g>`;
-      else if (eq.pet === 'pet_cat') petSVG = `<g transform="translate(30,174)"><polygon points="-13,-8 -9,-22 -1,-12" fill="#ffe0f2" stroke="#f64293" stroke-width="2"/><polygon points="13,-8 9,-22 1,-12" fill="#ffe0f2" stroke="#f64293" stroke-width="2"/><circle cx="0" cy="0" r="14.5" fill="#fff4fa" stroke="#f64293" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="#5c163a"/><circle cx="5" cy="-1" r="2.2" fill="#5c163a"/><path d="M-3 4 Q0 7 3 4" fill="none" stroke="#f64293" stroke-width="1.8"/></g>`;
-      else if (eq.pet === 'pet_unicorn') petSVG = `<g transform="translate(30,174)"><polygon points="0,-28 -5,-12 5,-12" fill="#ffd859" stroke="#d48c00" stroke-width="1.6"/><circle cx="0" cy="0" r="15" fill="#f4e6ff" stroke="#a86df2" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="#4b1e8a"/><circle cx="5" cy="-1" r="2.2" fill="#4b1e8a"/><circle cx="0" cy="4" r="2" fill="#ff7eb9"/></g>`;
-      else if (eq.pet === 'pet_fairy') petSVG = `<g transform="translate(30,172)"><ellipse cx="-14" cy="0" rx="8" ry="5" fill="#fff" opacity="0.85" stroke="#ff94c8" stroke-width="1.5"/><ellipse cx="14" cy="0" rx="8" ry="5" fill="#fff" opacity="0.85" stroke="#ff94c8" stroke-width="1.5"/><path d="M0 -8 C-10 -20 -22 -4 0 12 C22 -4 10 -20 0 -8 Z" fill="#ff479b" stroke="#fff" stroke-width="2.2"/><circle cx="-4" cy="-1" r="1.8" fill="#fff"/><circle cx="4" cy="-1" r="1.8" fill="#fff"/></g>`;
+      if (eq.pet === 'pet_bunny') petSVG = `<g transform="translate(30,174)"><ellipse cx="-7" cy="-16" rx="5" ry="12" fill="#fff" stroke="${ink}" stroke-width="2"/><ellipse cx="7" cy="-16" rx="5" ry="12" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="0" r="15" fill="#fff" stroke="${ink}" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="${ink}"/><circle cx="5" cy="-1" r="2.2" fill="${ink}"/><circle cx="-8.5" cy="2.5" r="2.4" fill="#ff9ed0" opacity="0.65"/><circle cx="8.5" cy="2.5" r="2.4" fill="#ff9ed0" opacity="0.65"/><circle cx="0" cy="3" r="2" fill="#ff5ca8"/></g>`;
+      else if (eq.pet === 'pet_puppy') petSVG = `<g transform="translate(30,174)"><ellipse cx="-14" cy="1" rx="6" ry="10" fill="#ffd499" stroke="${ink}" stroke-width="2"/><ellipse cx="14" cy="1" rx="6" ry="10" fill="#ffd499" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="0" r="15" fill="#fff7ee" stroke="${ink}" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="${ink}"/><circle cx="5" cy="-1" r="2.2" fill="${ink}"/><circle cx="0" cy="3" r="2.4" fill="#6b3416"/></g>`;
+      else if (eq.pet === 'pet_cat') petSVG = `<g transform="translate(30,174)"><polygon points="-13,-8 -9,-22 -1,-12" fill="#ffe0f2" stroke="${ink}" stroke-width="2"/><polygon points="13,-8 9,-22 1,-12" fill="#ffe0f2" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="0" r="14.5" fill="#fff5fa" stroke="${ink}" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="${ink}"/><circle cx="5" cy="-1" r="2.2" fill="${ink}"/><path d="M-3 4 Q0 7 3 4" fill="none" stroke="${ink}" stroke-width="1.8"/></g>`;
+      else if (eq.pet === 'pet_unicorn') petSVG = `<g transform="translate(30,174)"><polygon points="0,-28 -5,-12 5,-12" fill="#ffd859" stroke="${ink}" stroke-width="1.8"/><circle cx="0" cy="0" r="15" fill="#f5eaff" stroke="${ink}" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="${ink}"/><circle cx="5" cy="-1" r="2.2" fill="${ink}"/><circle cx="-8.5" cy="2.5" r="2.3" fill="#ff9ed0" opacity="0.65"/><circle cx="8.5" cy="2.5" r="2.3" fill="#ff9ed0" opacity="0.65"/><circle cx="0" cy="4" r="2" fill="#ff7eb9"/></g>`;
+      else if (eq.pet === 'pet_fairy') petSVG = `<g transform="translate(30,172)"><ellipse cx="-14" cy="0" rx="8" ry="5" fill="#fff" opacity="0.9" stroke="${ink}" stroke-width="1.6"/><ellipse cx="14" cy="0" rx="8" ry="5" fill="#fff" opacity="0.9" stroke="${ink}" stroke-width="1.6"/><path d="M0 -8 C-10 -20 -22 -4 0 12 C22 -4 10 -20 0 -8 Z" fill="#ff4f9e" stroke="${ink}" stroke-width="2"/><circle cx="-4" cy="-1" r="1.8" fill="#fff"/><circle cx="4" cy="-1" r="1.8" fill="#fff"/></g>`;
 
       return `
-        <svg viewBox="0 0 220 218" class="mascot-svg ${extraClass}" aria-label="${t.name}">
+        <svg viewBox="0 0 220 220" class="mascot-svg ${extraClass}" aria-label="${t.name}">
           <defs>
             <linearGradient id="h_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${t.hair1}"/><stop offset="100%" stop-color="${t.hair2}"/></linearGradient>
             <linearGradient id="d_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${t.dress1}"/><stop offset="100%" stop-color="${t.dress2}"/></linearGradient>
-            <linearGradient id="w_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="100%" stop-color="${t.hair1}" stop-opacity="0.72"/></linearGradient>
-            <linearGradient id="gold_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff4a8"/><stop offset="100%" stop-color="#ffb72b"/></linearGradient>
+            <linearGradient id="w_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/><stop offset="100%" stop-color="${t.hair1}" stop-opacity="0.72"/></linearGradient>
+            <linearGradient id="sk_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff6f0"/><stop offset="100%" stop-color="#ffe7db"/></linearGradient>
+            <linearGradient id="ey_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${t.eye}"/><stop offset="100%" stop-color="${t.hair1}"/></linearGradient>
+            <linearGradient id="gold_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff5b0"/><stop offset="100%" stop-color="#ffb82e"/></linearGradient>
             <linearGradient id="rb_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff85bf"/><stop offset="35%" stop-color="#ffe47a"/><stop offset="70%" stop-color="#7ee8d2"/><stop offset="100%" stop-color="#8cc8ff"/></linearGradient>
           </defs>
+          <!-- Soft grounded shadow -->
+          <ellipse cx="110" cy="208" rx="46" ry="7.5" fill="rgba(166, 56, 114, 0.14)"/>
           ${auraSVG}
           ${wingsSVG}
           ${hairExtras}
           <g>
             ${dressSVG}
-            <ellipse cx="74" cy="154" rx="11" ry="8" transform="rotate(-25 74 154)" fill="#ffe9df" stroke="${t.hair2}" stroke-width="2"/>
-            <ellipse cx="146" cy="154" rx="11" ry="8" transform="rotate(25 146 154)" fill="#ffe9df" stroke="${t.hair2}" stroke-width="2"/>
+            <ellipse cx="73" cy="155" rx="11" ry="7.5" transform="rotate(-24 73 155)" fill="url(#sk_${uid})" stroke="${ink}" stroke-width="2"/>
+            <ellipse cx="147" cy="155" rx="11" ry="7.5" transform="rotate(24 147 155)" fill="url(#sk_${uid})" stroke="${ink}" stroke-width="2"/>
           </g>
-          <ellipse cx="110" cy="96" rx="58" ry="52" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/>
-          <ellipse cx="110" cy="105" rx="48" ry="41" fill="#fff0e8" stroke="${t.hair1}" stroke-width="2"/>
-          <path d="M60 96 C64 56 156 56 160 96 C146 78 132 74 122 86 C115 72 104 72 97 86 C86 74 72 78 60 96 Z" fill="url(#h_${uid})"/>
-          <ellipse cx="88" cy="68" rx="11" ry="4" transform="rotate(-14 88 68)" fill="#fff" opacity="0.55"/>
-          <ellipse cx="132" cy="68" rx="11" ry="4" transform="rotate(14 132 68)" fill="#fff" opacity="0.55"/>
-          <ellipse cx="75" cy="117" rx="9" ry="5.5" fill="#ff8ec2" opacity="0.62"/>
-          <ellipse cx="145" cy="117" rx="9" ry="5.5" fill="#ff8ec2" opacity="0.62"/>
+          <!-- Head & Silky Bangs -->
+          <ellipse cx="110" cy="96" rx="58" ry="52" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2.6"/>
+          <ellipse cx="110" cy="107" rx="47" ry="40" fill="url(#sk_${uid})" stroke="${ink}" stroke-width="2"/>
+          <!-- Layered anime front bangs -->
+          <path d="M60 97 C62 54 158 54 160 97 C148 79 135 74 126 88 C119 72 108 71 101 87 C92 73 76 77 60 97 Z" fill="url(#h_${uid})" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Glossy anime halo hair shine -->
+          <path d="M78 70 Q92 62 103 68" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" opacity="0.68"/>
+          <path d="M117 68 Q128 62 142 70" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" opacity="0.68"/>
+          <!-- Airbrushed soft rosy cheeks + cute white shine dots -->
+          <ellipse cx="73" cy="118" rx="9.5" ry="5.5" fill="#ff88be" opacity="0.55"/>
+          <ellipse cx="147" cy="118" rx="9.5" ry="5.5" fill="#ff88be" opacity="0.55"/>
+          <circle cx="70" cy="116" r="1.8" fill="#fff" opacity="0.8"/>
+          <circle cx="144" cy="116" r="1.8" fill="#fff" opacity="0.8"/>
           ${eyesSVG}${mouthSVG}${faceSVG}${hatSVG}${wandSVG}${petSVG}
         </svg>`;
+    }
+
+    // Bespoke Storybook SVG Emblems for the 5 Learning Islands (Khan Kids / Duolingo ABC style!)
+    function renderIslandArtSVG(sec) {
+      const ink = '#782b52';
+      if (sec === 'hangul') {
+        return `<svg viewBox="0 0 84 84" class="island-art-svg" aria-hidden="true">
+          <rect x="12" y="16" width="60" height="54" rx="14" fill="#fff" stroke="${ink}" stroke-width="2.6"/>
+          <path d="M42 18 L42 68" stroke="#ffc0df" stroke-width="2.5"/>
+          <path d="M14 20 Q28 14 42 20 Q56 14 70 20 L70 64 Q56 58 42 64 Q28 58 14 64 Z" fill="#fff5fa" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>
+          <text x="27" y="47" text-anchor="middle" font-size="22" font-weight="900" fill="#f64293">가</text>
+          <text x="57" y="47" text-anchor="middle" font-size="22" font-weight="900" fill="#ff85bf">나</text>
+          <path d="M62 12 L62 27 L67 23 L72 27 L72 12 Z" fill="#ffd859" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      if (sec === 'math') {
+        return `<svg viewBox="0 0 84 84" class="island-art-svg" aria-hidden="true">
+          <rect x="10" y="14" width="32" height="32" rx="10" fill="#ffe680" stroke="${ink}" stroke-width="2.4"/>
+          <text x="26" y="38" text-anchor="middle" font-size="22" font-weight="900" fill="${ink}">1</text>
+          <rect x="42" y="24" width="32" height="32" rx="10" fill="#ff9ed0" stroke="${ink}" stroke-width="2.4"/>
+          <text x="58" y="48" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">2</text>
+          <rect x="20" y="44" width="34" height="30" rx="10" fill="#7ee8d2" stroke="${ink}" stroke-width="2.4"/>
+          <text x="37" y="66" text-anchor="middle" font-size="21" font-weight="900" fill="${ink}">+</text>
+        </svg>`;
+      }
+      if (sec === 'clock') {
+        return `<svg viewBox="0 0 84 84" class="island-art-svg" aria-hidden="true">
+          <circle cx="22" cy="20" r="10" fill="#ffd859" stroke="${ink}" stroke-width="2.4"/>
+          <circle cx="62" cy="20" r="10" fill="#ffd859" stroke="${ink}" stroke-width="2.4"/>
+          <circle cx="42" cy="46" r="28" fill="#fff" stroke="${ink}" stroke-width="2.8"/>
+          <circle cx="42" cy="46" r="22" fill="#f6efff"/>
+          <line x1="42" y1="46" x2="42" y2="30" stroke="#8b52eb" stroke-width="4" stroke-linecap="round"/>
+          <line x1="42" y1="46" x2="54" y2="50" stroke="#f64293" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="42" cy="46" r="4" fill="${ink}"/>
+        </svg>`;
+      }
+      if (sec === 'life') {
+        return `<svg viewBox="0 0 84 84" class="island-art-svg" aria-hidden="true">
+          <path d="M14 54 A28 28 0 0 1 70 54" fill="none" stroke="#ff85bf" stroke-width="7" stroke-linecap="round"/>
+          <path d="M21 54 A21 21 0 0 1 63 54" fill="none" stroke="#ffe169" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M28 54 A14 14 0 0 1 56 54" fill="none" stroke="#68e3bf" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="24" cy="56" r="12" fill="#fff" stroke="${ink}" stroke-width="2.2"/>
+          <circle cx="42" cy="54" r="14" fill="#fff" stroke="${ink}" stroke-width="2.2"/>
+          <circle cx="60" cy="56" r="12" fill="#fff" stroke="${ink}" stroke-width="2.2"/>
+          <rect x="20" y="54" width="44" height="14" fill="#fff"/>
+          <circle cx="37" cy="55" r="2.2" fill="${ink}"/><circle cx="47" cy="55" r="2.2" fill="${ink}"/>
+          <path d="M39 60 Q42 63 45 60" fill="none" stroke="#f64293" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`;
+      }
+      // play (magic paintbrush & palette)
+      return `<svg viewBox="0 0 84 84" class="island-art-svg" aria-hidden="true">
+        <path d="M44 16 C22 16 12 32 14 48 C16 64 34 72 52 68 C66 65 72 54 64 46 C59 41 64 34 68 30 C72 24 60 16 44 16 Z" fill="#fff6eb" stroke="${ink}" stroke-width="2.6"/>
+        <circle cx="30" cy="34" r="6" fill="#ff5ca8"/>
+        <circle cx="46" cy="28" r="6" fill="#ffd859"/>
+        <circle cx="26" cy="50" r="6" fill="#5be0b5"/>
+        <circle cx="44" cy="56" r="6" fill="#70b8ff"/>
+        <circle cx="56" cy="54" r="5" fill="#fff" stroke="${ink}" stroke-width="2"/>
+      </svg>`;
     }
 
     const DRESSUP_CATS = [
@@ -2554,78 +2973,897 @@
 
     const DRESSUP_ITEMS = [
       // 머리 (9)
-      { id:'hat_none', cat:'hat', name:'기본 머리', icon:'✨', cost:0 },
-      { id:'hat_ribbon', cat:'hat', name:'핑크 리본', icon:'🎀', cost:0 },
-      { id:'hat_tiara', cat:'hat', name:'로열 티아라', icon:'👑', cost:10 },
-      { id:'hat_flower', cat:'hat', name:'벚꽃 화관', icon:'🌸', cost:12 },
-      { id:'hat_bunny', cat:'hat', name:'토끼 귀', icon:'🐰', cost:14 },
-      { id:'hat_cat', cat:'hat', name:'핑크 고양이귀', icon:'🐱', cost:14 },
-      { id:'hat_beret', cat:'hat', name:'딸기 베레모', icon:'🍓', cost:15 },
-      { id:'hat_unicorn', cat:'hat', name:'유니콘 뿔', icon:'🦄', cost:18 },
-      { id:'hat_halo', cat:'hat', name:'천사 링', icon:'😇', cost:20 },
+      { id:'hat_none', cat:'hat', name:'기본 머리', icon:'✨', swatch:'#ffc0df', cost:0 },
+      { id:'hat_ribbon', cat:'hat', name:'핑크 리본', icon:'🎀', swatch:'#ff479b', cost:0 },
+      { id:'hat_tiara', cat:'hat', name:'황금 티아라', icon:'👑', swatch:'#ffd859', cost:10 },
+      { id:'hat_flower', cat:'hat', name:'벚꽃 화관', icon:'🌸', swatch:'#ff9ed0', cost:12 },
+      { id:'hat_bunny', cat:'hat', name:'하얀 토끼귀', icon:'🐰', swatch:'#ffffff', cost:14 },
+      { id:'hat_cat', cat:'hat', name:'치즈 고양이귀', icon:'🐱', swatch:'#ffb85c', cost:14 },
+      { id:'hat_beret', cat:'hat', name:'빨간 딸기베레', icon:'🍓', swatch:'#ff456e', cost:15 },
+      { id:'hat_unicorn', cat:'hat', name:'유니콘 뿔', icon:'🦄', swatch:'#c78cff', cost:18 },
+      { id:'hat_halo', cat:'hat', name:'황금 천사링', icon:'😇', swatch:'#ffe169', cost:20 },
 
-      // 드레스 (8)
-      { id:'dress_none', cat:'dress', name:'기본 원피스', icon:'👚', cost:0 },
-      { id:'dress_ballgown', cat:'dress', name:'로열 볼가운', icon:'👗', cost:12 },
-      { id:'dress_tutu', cat:'dress', name:'발레 튜튜', icon:'🩰', cost:14 },
-      { id:'dress_cake', cat:'dress', name:'딸기케이크 옷', icon:'🍰', cost:16 },
-      { id:'dress_starlight', cat:'dress', name:'별빛 드레스', icon:'🌌', cost:18 },
-      { id:'dress_rainbow', cat:'dress', name:'무지개 드레스', icon:'🌈', cost:18 },
-      { id:'dress_sailor', cat:'dress', name:'핑크 세일러', icon:'⛵', cost:15 },
-      { id:'dress_hanbok', cat:'dress', name:'벚꽃 한복', icon:'🎎', cost:20 },
+      // 드레스 (8) — 아이콘·이름·실제 3D 색감 100% 일치!
+      { id:'dress_none', cat:'dress', name:'기본 원피스', icon:'👚', swatch:'#ff94c8', cost:0 },
+      { id:'dress_ballgown', cat:'dress', name:'스카이 볼가운', icon:'👗', swatch:'#42b8ff', cost:12 },
+      { id:'dress_tutu', cat:'dress', name:'핑크 발레튜튜', icon:'🩰', swatch:'#ff85bf', cost:14 },
+      { id:'dress_cake', cat:'dress', name:'딸기케이크 옷', icon:'🍰', swatch:'#ff6b8b', cost:16 },
+      { id:'dress_starlight', cat:'dress', name:'은하 보라드레스', icon:'🌌', swatch:'#7346d9', cost:18 },
+      { id:'dress_rainbow', cat:'dress', name:'무지개 드레스', icon:'🌈', swatch:'linear-gradient(135deg,#ff7eb9,#ffe159,#4de0c0,#5bc2ff)', cost:18 },
+      { id:'dress_sailor', cat:'dress', name:'마린 세일러', icon:'⛵', swatch:'#2f78e6', cost:15 },
+      { id:'dress_hanbok', cat:'dress', name:'노랑·분홍 한복', icon:'🎎', swatch:'#ffe885', cost:20 },
 
-      // 날개 (7)
-      { id:'wing_none', cat:'wing', name:'기본 요정날개', icon:'🫧', cost:0 },
-      { id:'wing_butterfly', cat:'wing', name:'보석 나비날개', icon:'🦋', cost:12 },
-      { id:'wing_angel', cat:'wing', name:'천사 깃털', icon:'🕊️', cost:14 },
-      { id:'wing_crystal', cat:'wing', name:'수정 하트날개', icon:'💎', cost:16 },
-      { id:'wing_rainbow', cat:'wing', name:'무지개 날개', icon:'🌈', cost:18 },
-      { id:'wing_star', cat:'wing', name:'별빛 날개', icon:'⭐', cost:18 },
-      { id:'wing_royal', cat:'wing', name:'황금 로열날개', icon:'👑', cost:24 },
+      // 날개 (7) — 파란 나비, 하얀 천사, 아쿠아 수정, 무지개, 별빛, 황금!
+      { id:'wing_none', cat:'wing', name:'기본 요정날개', icon:'🫧', swatch:'#ffd8ec', cost:0 },
+      { id:'wing_butterfly', cat:'wing', name:'블루 나비날개', icon:'🦋', swatch:'#2db3ff', cost:12 },
+      { id:'wing_angel', cat:'wing', name:'순백 천사날개', icon:'🕊️', swatch:'#ffffff', cost:14 },
+      { id:'wing_crystal', cat:'wing', name:'아쿠아 수정날개', icon:'💎', swatch:'#7eeeff', cost:16 },
+      { id:'wing_rainbow', cat:'wing', name:'무지개 날개', icon:'🌈', swatch:'linear-gradient(135deg,#ff7eb9,#ffe159,#4de0c0,#5bc2ff)', cost:18 },
+      { id:'wing_star', cat:'wing', name:'골드 별빛날개', icon:'⭐', swatch:'#ffe45e', cost:18 },
+      { id:'wing_royal', cat:'wing', name:'황금 로열날개', icon:'👑', swatch:'#f5b82e', cost:24 },
 
       // 얼굴 (7)
-      { id:'face_none', cat:'face', name:'깨끗한 얼굴', icon:'😊', cost:0 },
-      { id:'face_hearts', cat:'face', name:'하트 볼터치', icon:'💕', cost:8 },
-      { id:'face_glasses', cat:'face', name:'별빛 안경', icon:'👓', cost:10 },
-      { id:'face_shades', cat:'face', name:'핑크 선글라스', icon:'🕶️', cost:12 },
-      { id:'face_stars', cat:'face', name:'반짝 별스티커', icon:'⭐', cost:10 },
-      { id:'face_mask', cat:'face', name:'나비 무도회면', icon:'🎭', cost:16 },
-      { id:'face_pearls', cat:'face', name:'진주 티어드롭', icon:'🫧', cost:14 },
+      { id:'face_none', cat:'face', name:'깨끗한 얼굴', icon:'😊', swatch:'#fff0e8', cost:0 },
+      { id:'face_hearts', cat:'face', name:'하트 볼터치', icon:'💕', swatch:'#ff479b', cost:8 },
+      { id:'face_glasses', cat:'face', name:'골드 둥근안경', icon:'👓', swatch:'#f0ae22', cost:10 },
+      { id:'face_shades', cat:'face', name:'선글라스', icon:'🕶️', swatch:'#3d2c4a', cost:12 },
+      { id:'face_stars', cat:'face', name:'반짝 별스티커', icon:'⭐', swatch:'#ffd84d', cost:10 },
+      { id:'face_mask', cat:'face', name:'라벤더 무도면', icon:'🎭', swatch:'#a86df2', cost:16 },
+      { id:'face_pearls', cat:'face', name:'진주 티어드롭', icon:'🫧', swatch:'#ffffff', cost:14 },
 
       // 요술봉·소품 (8)
-      { id:'wand_none', cat:'wand', name:'빈 손', icon:'👋', cost:0 },
-      { id:'wand_heart', cat:'wand', name:'하트 요술봉', icon:'💖', cost:0 },
-      { id:'wand_berry', cat:'wand', name:'딸기 지팡이', icon:'🍓', cost:10 },
-      { id:'wand_rainbow', cat:'wand', name:'별빛 마법봉', icon:'🌟', cost:12 },
-      { id:'wand_harp', cat:'wand', name:'황금 하프', icon:'🎵', cost:16 },
-      { id:'wand_parasol', cat:'wand', name:'핑크 양산', icon:'☂️', cost:16 },
-      { id:'wand_candy', cat:'wand', name:'무지개 솜사탕', icon:'🍭', cost:14 },
-      { id:'wand_mic', cat:'wand', name:'하트 마이크', icon:'🎤', cost:18 },
+      { id:'wand_none', cat:'wand', name:'빈 손', icon:'👋', swatch:'#ffe7db', cost:0 },
+      { id:'wand_heart', cat:'wand', name:'하트 요술봉', icon:'💖', swatch:'#ff479b', cost:0 },
+      { id:'wand_berry', cat:'wand', name:'딸기 지팡이', icon:'🍓', swatch:'#ff3b6b', cost:10 },
+      { id:'wand_rainbow', cat:'wand', name:'별빛 마법봉', icon:'🌟', swatch:'#ffd84d', cost:12 },
+      { id:'wand_harp', cat:'wand', name:'황금 하프', icon:'🎵', swatch:'#f5b82e', cost:16 },
+      { id:'wand_parasol', cat:'wand', name:'보라 레이스양산', icon:'☂️', swatch:'#a36df5', cost:16 },
+      { id:'wand_candy', cat:'wand', name:'솜사탕 스틱', icon:'🍭', swatch:'#82e0ff', cost:14 },
+      { id:'wand_mic', cat:'wand', name:'스타 마이크', icon:'🎤', swatch:'#4a3f6b', cost:18 },
 
       // 마법 오라 (6)
-      { id:'aura_none', cat:'aura', name:'오라 없음', icon:'☁️', cost:0 },
-      { id:'aura_sparkles', cat:'aura', name:'반짝 별가루', icon:'✨', cost:12 },
-      { id:'aura_rainbow', cat:'aura', name:'무지개 후광', icon:'🌈', cost:15 },
-      { id:'aura_cape', cat:'aura', name:'로열 망토', icon:'🦸‍♀️', cost:18 },
-      { id:'aura_sakura', cat:'aura', name:'흩날리는 벚꽃', icon:'🌸', cost:16 },
-      { id:'aura_hearts', cat:'aura', name:'하트 오로라링', icon:'💞', cost:20 },
+      { id:'aura_none', cat:'aura', name:'오라 없음', icon:'☁️', swatch:'#ffeef7', cost:0 },
+      { id:'aura_sparkles', cat:'aura', name:'반짝 별가루', icon:'✨', swatch:'#ffe159', cost:12 },
+      { id:'aura_rainbow', cat:'aura', name:'무지개 후광', icon:'🌈', swatch:'linear-gradient(135deg,#ff7eb9,#ffe159,#4de0c0,#5bc2ff)', cost:15 },
+      { id:'aura_cape', cat:'aura', name:'로열 루비망토', icon:'🦸‍♀️', swatch:'#e63268', cost:18 },
+      { id:'aura_sakura', cat:'aura', name:'흩날리는 벚꽃', icon:'🌸', swatch:'#ffb5da', cost:16 },
+      { id:'aura_hearts', cat:'aura', name:'하트 오로라링', icon:'💞', swatch:'#ff69b4', cost:20 },
 
       // 미니 펫친구 (6)
-      { id:'pet_none', cat:'pet', name:'혼자 놀기', icon:'🌷', cost:0 },
-      { id:'pet_bunny', cat:'pet', name:'핑크 아기토끼', icon:'🐰', cost:14 },
-      { id:'pet_puppy', cat:'pet', name:'구름 강아지', icon:'🐶', cost:14 },
-      { id:'pet_cat', cat:'pet', name:'딸기 고양이', icon:'🐱', cost:16 },
-      { id:'pet_unicorn', cat:'pet', name:'아기 유니콘', icon:'🦄', cost:20 },
-      { id:'pet_fairy', cat:'pet', name:'미니 하트요정', icon:'💖', cost:22 },
+      { id:'pet_none', cat:'pet', name:'혼자 놀기', icon:'🌷', swatch:'#ffeef7', cost:0 },
+      { id:'pet_bunny', cat:'pet', name:'하얀 아기토끼', icon:'🐰', swatch:'#ffffff', cost:14 },
+      { id:'pet_puppy', cat:'pet', name:'크림 강아지', icon:'🐶', swatch:'#ffd699', cost:14 },
+      { id:'pet_cat', cat:'pet', name:'치즈 고양이', icon:'🐱', swatch:'#ffc273', cost:16 },
+      { id:'pet_unicorn', cat:'pet', name:'라벤더 유니콘', icon:'🦄', swatch:'#dcc2ff', cost:20 },
+      { id:'pet_fairy', cat:'pet', name:'미니 하트요정', icon:'💖', swatch:'#ff5ca8', cost:22 },
 
       // 무대·지도 배경 (6)
-      { id:'bg_pinkcloud', cat:'bg', name:'핑크 구름하늘', icon:'☁️', cost:0 },
-      { id:'bg_castle', cat:'bg', name:'로열 하트성', icon:'🏰', cost:14 },
-      { id:'bg_cafe', cat:'bg', name:'딸기 케이크방', icon:'🍰', cost:14 },
-      { id:'bg_starlight', cat:'bg', name:'별빛 은하수', icon:'🌌', cost:18 },
-      { id:'bg_sakura', cat:'bg', name:'벚꽃잎 정원', icon:'🌸', cost:16 },
-      { id:'bg_rainbow', cat:'bg', name:'무지개 하늘성', icon:'🌈', cost:20 }
+      { id:'bg_pinkcloud', cat:'bg', name:'핑크 구름하늘', icon:'☁️', swatch:'#ffd8ec', cost:0 },
+      { id:'bg_castle', cat:'bg', name:'로열 하트성', icon:'🏰', swatch:'#e3b8ff', cost:14 },
+      { id:'bg_cafe', cat:'bg', name:'딸기 케이크방', icon:'🍰', swatch:'#ffb8c8', cost:14 },
+      { id:'bg_starlight', cat:'bg', name:'별빛 은하수', icon:'🌌', swatch:'#4a2682', cost:18 },
+      { id:'bg_sakura', cat:'bg', name:'벚꽃잎 정원', icon:'🌸', swatch:'#ffcce6', cost:16 },
+      { id:'bg_rainbow', cat:'bg', name:'무지개 하늘성', icon:'🌈', swatch:'linear-gradient(135deg,#ffd1e8,#fff0b3,#c5f7e6,#c7e5ff)', cost:20 }
     ];
+
+    /* =====================================================================
+       4B. INTERACTIVE 3D TEENIEPING FIGURINE ENGINE (360° ROTATE + ZOOM!)
+       ===================================================================== */
+    const active3DStages = {};
+    const t3dPrefs = { yaw: -0.22, pitch: 0.08, zoom: 1.0, autoSpin: false };
+
+    function destroyAll3DStages() {
+      Object.keys(active3DStages).forEach(id => {
+        const inst = active3DStages[id];
+        if (inst && inst.rafId) cancelAnimationFrame(inst.rafId);
+        delete active3DStages[id];
+      });
+    }
+
+    function hexShade(hex, amt) {
+      if (!hex || hex[0] !== '#' || hex.length !== 7) return hex || '#ff85bf';
+      const n = parseInt(hex.slice(1), 16);
+      const r = Math.max(0, Math.min(255, ((n >> 16) & 255) + amt));
+      const g = Math.max(0, Math.min(255, ((n >> 8) & 255) + amt));
+      const b = Math.max(0, Math.min(255, (n & 255) + amt));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function t3dCmd(canvasId, cmd) {
+      const inst = active3DStages[canvasId];
+      if (!inst) return;
+      SFX.pop();
+      if (cmd === 'zoomIn') { inst.targetZoom = Math.min(1.85, inst.targetZoom + 0.22); t3dPrefs.zoom = inst.targetZoom; }
+      else if (cmd === 'zoomOut') { inst.targetZoom = Math.max(0.72, inst.targetZoom - 0.22); t3dPrefs.zoom = inst.targetZoom; }
+      else if (cmd === 'autoSpin') {
+        inst.autoSpin = !inst.autoSpin;
+        t3dPrefs.autoSpin = inst.autoSpin;
+        const btn = document.getElementById('btnSpin_' + canvasId);
+        if (btn) btn.classList.toggle('active', inst.autoSpin);
+      }
+      else if (cmd === 'backView') {
+        inst.autoSpin = false;
+        t3dPrefs.autoSpin = false;
+        const norm = ((inst.yaw % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        inst.targetYaw = (Math.abs(norm - Math.PI) < 0.8) ? 0 : Math.PI;
+        inst.useTargetYaw = true;
+      }
+      else if (cmd === 'reset') {
+        inst.autoSpin = false; t3dPrefs.autoSpin = false;
+        inst.targetYaw = -0.18; inst.useTargetYaw = true;
+        inst.pitch = 0.08; inst.targetZoom = 1.0; t3dPrefs.zoom = 1.0;
+      }
+      else if (cmd === 'pose') {
+        inst.bounceVel = 1.0;
+        inst.moodUntil = performance.now() + 2200;
+      }
+    }
+
+    function mountTeenie3D(canvasId, teenieId, opts = {}) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      if (active3DStages[canvasId] && active3DStages[canvasId].rafId) {
+        cancelAnimationFrame(active3DStages[canvasId].rafId);
+      }
+
+      const inst = {
+        canvas,
+        ctx: canvas.getContext('2d'),
+        teenieId: teenieId || state.activePartner,
+        withDressup: opts.withDressup !== false,
+        showPedestal: opts.showPedestal !== false,
+        yaw: opts.initialYaw !== undefined ? opts.initialYaw : t3dPrefs.yaw,
+        pitch: opts.initialPitch !== undefined ? opts.initialPitch : t3dPrefs.pitch,
+        zoom: opts.initialZoom !== undefined ? opts.initialZoom : t3dPrefs.zoom,
+        targetZoom: opts.initialZoom !== undefined ? opts.initialZoom : t3dPrefs.zoom,
+        autoSpin: opts.autoSpin !== undefined ? opts.autoSpin : t3dPrefs.autoSpin,
+        velYaw: 0,
+        useTargetYaw: false,
+        targetYaw: 0,
+        bounceT: 0,
+        bounceVel: 0,
+        moodUntil: opts.excited ? performance.now() + 2000 : 0,
+        onTap: opts.onTap || null,
+        pointers: new Map(),
+        pinchDist0: 0,
+        pinchZoom0: 1,
+        dragMoved: false,
+        lastX: 0,
+        lastY: 0,
+        rafId: 0
+      };
+      active3DStages[canvasId] = inst;
+
+      // Pointer / Touch 360° Drag + 2-Finger Pinch Zoom + Tap Cheer
+      canvas.onpointerdown = (e) => {
+        canvas.setPointerCapture(e.pointerId);
+        inst.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        inst.useTargetYaw = false;
+        if (inst.pointers.size === 1) {
+          inst.dragMoved = false;
+          inst.lastX = e.clientX;
+          inst.lastY = e.clientY;
+          inst.velYaw = 0;
+        } else if (inst.pointers.size === 2) {
+          const pts = [...inst.pointers.values()];
+          inst.pinchDist0 = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+          inst.pinchZoom0 = inst.targetZoom;
+          inst.dragMoved = true;
+        }
+      };
+      canvas.onpointermove = (e) => {
+        if (!inst.pointers.has(e.pointerId)) return;
+        inst.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (inst.pointers.size === 2) {
+          const pts = [...inst.pointers.values()];
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          inst.targetZoom = Math.max(0.72, Math.min(1.85, inst.pinchZoom0 * (dist / inst.pinchDist0)));
+          t3dPrefs.zoom = inst.targetZoom;
+          return;
+        }
+        const dx = e.clientX - inst.lastX;
+        const dy = e.clientY - inst.lastY;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) inst.dragMoved = true;
+        inst.yaw += dx * 0.014;
+        inst.pitch = Math.max(-0.48, Math.min(0.52, inst.pitch + dy * 0.009));
+        inst.velYaw = dx * 0.008;
+        t3dPrefs.yaw = inst.yaw;
+        t3dPrefs.pitch = inst.pitch;
+        inst.lastX = e.clientX;
+        inst.lastY = e.clientY;
+      };
+      const endPtr = (e) => {
+        const wasSingle = inst.pointers.size === 1;
+        inst.pointers.delete(e.pointerId);
+        if (wasSingle && !inst.dragMoved) {
+          inst.bounceVel = 1.0;
+          inst.moodUntil = performance.now() + 1800;
+          if (inst.onTap) inst.onTap();
+          else {
+            SFX.sparkle();
+            launchConfetti(8);
+            const t = getTeenie(inst.teenieId);
+            speak(`${t.name}! ${t.catchphrase}`);
+          }
+        }
+      };
+      canvas.onpointerup = endPtr;
+      canvas.onpointercancel = endPtr;
+      canvas.onwheel = (e) => {
+        e.preventDefault();
+        inst.targetZoom = Math.max(0.72, Math.min(1.85, inst.targetZoom + (e.deltaY < 0 ? 0.12 : -0.12)));
+        t3dPrefs.zoom = inst.targetZoom;
+      };
+
+      const renderFrame = (now) => {
+        if (active3DStages[canvasId] !== inst || !document.body.contains(canvas)) return;
+
+        const rect = canvas.getBoundingClientRect();
+        const cssW = Math.max(180, Math.floor(rect.width));
+        const cssH = Math.max(180, Math.floor(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== cssW * dpr || canvas.height !== cssH * dpr) {
+          canvas.width = cssW * dpr;
+          canvas.height = cssH * dpr;
+        }
+        const ctx = inst.ctx;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, cssW, cssH);
+
+        // Smooth motion physics
+        if (inst.useTargetYaw) {
+          let diff = inst.targetYaw - inst.yaw;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          inst.yaw += diff * 0.14;
+          if (Math.abs(diff) < 0.01) inst.useTargetYaw = false;
+        } else if (inst.pointers.size === 0) {
+          if (inst.autoSpin) inst.yaw += 0.015;
+          else if (Math.abs(inst.velYaw) > 0.0008) { inst.yaw += inst.velYaw; inst.velYaw *= 0.92; }
+        }
+        inst.zoom += (inst.targetZoom - inst.zoom) * 0.16;
+        if (inst.bounceVel > 0.01) { inst.bounceT += 0.24; inst.bounceVel *= 0.9; } else { inst.bounceT = 0; }
+
+        const tSec = now * 0.001;
+        const bobY = Math.sin(tSec * 2.8) * 3.0 - Math.abs(Math.sin(inst.bounceT)) * 16 * inst.bounceVel;
+        const flap = Math.sin(tSec * 4.8) * 0.30;
+        const blink = (tSec % 4.1) > 3.92;
+        const isExcited = now < inst.moodUntil;
+
+        const teenie = getTeenie(inst.teenieId);
+        const eq = inst.withDressup
+          ? state.equipped
+          : { hat:'hat_none', dress:'dress_none', wing:'wing_none', face:'face_none', wand:'wand_none', aura:'aura_none', pet:'pet_none' };
+
+        const cx = cssW * 0.5;
+        const cy = cssH * 0.54;
+        const baseScale = Math.min(cssW, cssH) / 235 * inst.zoom;
+        const fov = 560;
+        const cosY = Math.cos(inst.yaw), sinY = Math.sin(inst.yaw);
+        const cosX = Math.cos(inst.pitch), sinX = Math.sin(inst.pitch);
+
+        // 3D Rotate & Perspective Project helper
+        const proj = (x, y, z) => {
+          const yBob = y + bobY;
+          const x1 = x * cosY + z * sinY;
+          const z1 = -x * sinY + z * cosY;
+          const y2 = yBob * cosX - z1 * sinX;
+          const z2 = yBob * sinX + z1 * cosX;
+          const p = fov / Math.max(140, fov - z2);
+          return { x: cx + x1 * p * baseScale, y: cy + y2 * p * baseScale, z: z2, s: p * baseScale };
+        };
+        const projFixed = (x, y, z) => {
+          const x1 = x * cosY + z * sinY;
+          const z1 = -x * sinY + z * cosY;
+          const y2 = y * cosX - z1 * sinX;
+          const z2 = y * sinX + z1 * cosX;
+          const p = fov / Math.max(140, fov - z2);
+          return { x: cx + x1 * p * baseScale, y: cy + y2 * p * baseScale, z: z2, s: p * baseScale };
+        };
+
+        // Draw 3D Turntable Pedestal underneath
+        if (inst.showPedestal) {
+          const ped = projFixed(0, 86, 0);
+          const pedTop = projFixed(0, 80, 0);
+          const rx = 58 * ped.s, ry = Math.max(8, 18 * Math.abs(Math.sin(inst.pitch) * 0.8 + 0.38) * ped.s);
+          ctx.save();
+          // Ground soft shadow
+          ctx.beginPath();
+          ctx.ellipse(ped.x, ped.y + 8 * ped.s, rx * 1.12, ry * 1.15, 0, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(130, 35, 92, 0.14)';
+          ctx.fill();
+          // Pedestal cylinder rim
+          ctx.beginPath();
+          ctx.ellipse(ped.x, ped.y + 4 * ped.s, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#f2a2cc';
+          ctx.fill();
+          // Glossy pastel top disc
+          const pg = ctx.createRadialGradient(pedTop.x - rx * 0.25, pedTop.y - ry * 0.3, rx * 0.08, pedTop.x, pedTop.y, rx);
+          pg.addColorStop(0, '#ffffff');
+          pg.addColorStop(0.65, '#ffe3f2');
+          pg.addColorStop(1, '#ffb5da');
+          ctx.beginPath();
+          ctx.ellipse(pedTop.x, pedTop.y, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fillStyle = pg;
+          ctx.fill();
+          ctx.lineWidth = Math.max(1.5, 2.2 * ped.s);
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+          // Rotating 360° degree markers on pedestal rim
+          for (let k = 0; k < 8; k++) {
+            const ang = (k / 8) * Math.PI * 2;
+            const mp = projFixed(Math.cos(ang) * 51, 80, Math.sin(ang) * 51);
+            ctx.beginPath();
+            ctx.arc(mp.x, mp.y, Math.max(1.8, 2.6 * mp.s), 0, Math.PI * 2);
+            ctx.fillStyle = k === 0 ? '#f64293' : '#ffd447';
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Depth-sorted 3D Draw Queue
+        const queue = [];
+        const addSphere = (x, y, z, r, cTop, cBase, cDark, strokeCol = '#7a2b52', zBias = 0) => {
+          const p = proj(x, y, z);
+          queue.push({
+            z: p.z + zBias,
+            draw: () => {
+              const rad = Math.max(1.5, r * p.s);
+              const g = ctx.createRadialGradient(p.x - rad * 0.34, p.y - rad * 0.36, rad * 0.08, p.x, p.y, rad);
+              g.addColorStop(0, cTop);
+              g.addColorStop(0.55, cBase);
+              g.addColorStop(1, cDark);
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+              ctx.fillStyle = g;
+              ctx.fill();
+              if (strokeCol) {
+                ctx.lineWidth = Math.max(1, 1.5 * p.s);
+                ctx.strokeStyle = strokeCol;
+                ctx.stroke();
+              }
+            }
+          });
+        };
+
+        const addEllipsoid = (x, y, z, rx, ry, rot2d, cTop, cBase, cDark, strokeCol = '#7a2b52', zBias = 0) => {
+          const p = proj(x, y, z);
+          queue.push({
+            z: p.z + zBias,
+            draw: () => {
+              const wr = Math.max(1.5, rx * p.s), hr = Math.max(1.5, ry * p.s);
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(rot2d);
+              const g = ctx.createRadialGradient(-wr * 0.3, -hr * 0.32, Math.min(wr, hr) * 0.1, 0, 0, Math.max(wr, hr));
+              g.addColorStop(0, cTop);
+              g.addColorStop(0.55, cBase);
+              g.addColorStop(1, cDark);
+              ctx.beginPath();
+              ctx.ellipse(0, 0, wr, hr, 0, 0, Math.PI * 2);
+              ctx.fillStyle = g;
+              ctx.fill();
+              if (strokeCol) {
+                ctx.lineWidth = Math.max(1, 1.4 * p.s);
+                ctx.strokeStyle = strokeCol;
+                ctx.stroke();
+              }
+              ctx.restore();
+            }
+          });
+        };
+
+        const addPoly3D = (pts3d, fillStyle, strokeStyle, lineW = 1.8, alpha = 1, zBias = 0) => {
+          const pts = pts3d.map(pt => proj(pt[0], pt[1], pt[2]));
+          const avgZ = pts.reduce((a, b) => a + b.z, 0) / pts.length;
+          queue.push({
+            z: avgZ + zBias,
+            draw: () => {
+              ctx.save();
+              ctx.globalAlpha = alpha;
+              ctx.beginPath();
+              pts.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+              ctx.closePath();
+              ctx.fillStyle = fillStyle;
+              ctx.fill();
+              if (strokeStyle) {
+                ctx.lineWidth = Math.max(1, lineW * pts[0].s);
+                ctx.strokeStyle = strokeStyle;
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+              }
+              ctx.restore();
+            }
+          });
+        };
+
+        const addLine3D = (p1, p2, col, w = 3, zBias = 0) => {
+          const a = proj(p1[0], p1[1], p1[2]), b = proj(p2[0], p2[1], p2[2]);
+          queue.push({
+            z: (a.z + b.z) * 0.5 + zBias,
+            draw: () => {
+              ctx.save();
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = col;
+              ctx.lineWidth = Math.max(1.2, w * ((a.s + b.s) * 0.5));
+              ctx.lineCap = 'round';
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+        };
+
+        // --- A. 3D SHOES & LEGS ---
+        const shoeCol = eq.dress === 'dress_ballgown' ? '#2482e0'
+          : eq.dress === 'dress_sailor' ? '#2563c9'
+          : eq.dress === 'dress_starlight' ? '#522ea8'
+          : teenie.dress2;
+        addEllipsoid(-13, 72, 4, 10, 7, 0, hexShade(shoeCol, 45), shoeCol, hexShade(shoeCol, -35));
+        addEllipsoid(13, 72, 4, 10, 7, 0, hexShade(shoeCol, 45), shoeCol, hexShade(shoeCol, -35));
+        addSphere(-12, 62, 1, 6.5, '#fff6f0', '#ffe7db', '#f2ccb8', null);
+        addSphere(12, 62, 1, 6.5, '#fff6f0', '#ffe7db', '#f2ccb8', null);
+
+        // --- B. 3D VOLUMETRIC LAYERED DRESS (8 color-accurate 3D dresses!) ---
+        let dTop = teenie.dress1, dMid = teenie.dress2, dHem = hexShade(teenie.dress2, -18), dStroke = '#7a2b52';
+        let skirtW = 36, frillCount = 12, frillCol = '#ffffff';
+        if (eq.dress === 'dress_ballgown') { dTop = '#8be0ff'; dMid = '#3ab0ff'; dHem = '#1b76db'; dStroke = '#155499'; skirtW = 48; frillCol = '#e6f8ff'; }
+        else if (eq.dress === 'dress_tutu') { dTop = '#ff94c8'; dMid = '#ff5ca8'; dHem = '#ffeef7'; skirtW = 47; frillCount = 16; frillCol = '#fff0f8'; }
+        else if (eq.dress === 'dress_cake') { dTop = '#fffcf5'; dMid = '#ff85b3'; dHem = '#ff5c93'; skirtW = 44; frillCol = '#fffdf7'; }
+        else if (eq.dress === 'dress_starlight') { dTop = '#8a5ef0'; dMid = '#5830b8'; dHem = '#381a80'; dStroke = '#2b1263'; skirtW = 46; frillCol = '#ffe47a'; }
+        else if (eq.dress === 'dress_rainbow') { dTop = '#ff85bf'; dMid = '#ffe159'; dHem = '#5be0b5'; skirtW = 45; frillCol = '#85d6ff'; }
+        else if (eq.dress === 'dress_sailor') { dTop = '#ffffff'; dMid = '#2f78e6'; dHem = '#1f5bbf'; dStroke = '#16418a'; skirtW = 38; frillCol = '#ffffff'; }
+        else if (eq.dress === 'dress_hanbok') { dTop = '#fff5b8'; dMid = '#ff7eb9'; dHem = '#e84c96'; skirtW = 48; frillCol = '#ffc7e3'; }
+
+        // Torso bodice 3D
+        addSphere(0, 14, 0, 19, hexShade(dTop, 28), dTop, hexShade(dTop, -22), dStroke);
+        addSphere(0, 26, 0, 22, hexShade(dMid, 30), dMid, hexShade(dMid, -22), dStroke);
+        // 3D flared bell skirt rings
+        const ringYs = [36, 46, 56];
+        ringYs.forEach((ry, idx) => {
+          const rad = 22 + (idx + 1) * ((skirtW - 22) / 3);
+          const col = eq.dress === 'dress_rainbow'
+            ? ['#ff7eb9', '#ffe159', '#4de0c0'][idx]
+            : (idx === 0 ? dTop : idx === 1 ? dMid : dHem);
+          addEllipsoid(0, ry, 0, rad, 13, 0, hexShade(col, 36), col, hexShade(col, -25), dStroke);
+          // 3D scalloped frills / details around all 360 degrees!
+          if (idx === 2 || (eq.dress === 'dress_tutu' && idx === 1)) {
+            for (let k = 0; k < frillCount; k++) {
+              const a = (k / frillCount) * Math.PI * 2;
+              const fx = Math.cos(a) * (rad - 3), fz = Math.sin(a) * (rad - 3);
+              const fc = eq.dress === 'dress_rainbow'
+                ? ['#ff7eb9','#ffad5c','#ffe159','#5be0b5','#5bc2ff','#b58cff'][k % 6]
+                : frillCol;
+              addSphere(fx, ry + 5, fz, 7.5, '#ffffff', fc, hexShade(fc, -20), dStroke, 1);
+            }
+          }
+          // Cake Dress: 3D strawberries all around!
+          if (eq.dress === 'dress_cake' && idx === 1) {
+            for (let k = 0; k < 8; k++) {
+              const a = (k / 8) * Math.PI * 2;
+              addSphere(Math.cos(a) * (rad + 2), ry + 4, Math.sin(a) * (rad + 2), 5.5, '#ff85a2', '#ff2e63', '#b8143d', '#7a102a', 3);
+            }
+          }
+          // Starlight Dress: 3D golden stars orbiting the skirt!
+          if (eq.dress === 'dress_starlight' && idx === 1) {
+            for (let k = 0; k < 8; k++) {
+              const a = (k / 8) * Math.PI * 2 + 0.2;
+              addSphere(Math.cos(a) * (rad + 2), ry + 3, Math.sin(a) * (rad + 2), 4.2, '#ffffff', '#ffe45e', '#d48c00', null, 3);
+            }
+          }
+        });
+
+        // Front brooch & Back satin bow on waist (visible when rotated!)
+        addSphere(0, 18, 19, 6.2, '#fff5b0', eq.dress === 'dress_sailor' ? '#ff3b5c' : teenie.accent, '#c97a00', dStroke, 2);
+        // Back dress bow (cute detail when spinning 180°!)
+        addEllipsoid(-9, 25, -20, 9, 6, -0.25, '#ffffff', dTop, dMid, dStroke, 2);
+        addEllipsoid(9, 25, -20, 9, 6, 0.25, '#ffffff', dTop, dMid, dStroke, 2);
+        addSphere(0, 25, -21, 5.5, '#fff5b0', teenie.accent, '#c97a00', dStroke, 3);
+        // Sailor square back flap!
+        if (eq.dress === 'dress_sailor') {
+          addPoly3D([[-15, 6, -15],[15, 6, -15],[16, 24, -20],[-16, 24, -20]], '#2f78e6', '#ffffff', 2.2, 1, 2);
+        }
+
+        // --- C. 3D ARMS & HANDS ---
+        addEllipsoid(-24, 20, 6, 9, 6.5, -0.45, '#fff7f2', '#ffe7db', '#efc2ab');
+        addEllipsoid(24, 20, 6, 9, 6.5, 0.45, '#fff7f2', '#ffe7db', '#efc2ab');
+
+        // --- D. 3D DOUBLE-SIDED FLAPPING WINGS (TRUE COLORS + FULL BACK VIEW!) ---
+        const pushWingPair = (cfg) => {
+          [-1, 1].forEach(side => {
+            const fl = flap;
+            const cF = Math.cos(fl), sF = Math.sin(fl);
+            const rotWing = (lx, ly, lz) => {
+              const rx = lx * cF - lz * sF;
+              const rz = lx * sF + lz * cF;
+              return [side * (12 + rx), 16 + ly, -18 - rz];
+            };
+            // Upper wing lobe
+            const upPts = [
+              rotWing(0, -2, 0), rotWing(18, -28, 10), rotWing(46, -24, 18),
+              rotWing(54, -2, 20), rotWing(36, 12, 12), rotWing(4, 8, 2)
+            ];
+            addPoly3D(upPts, cfg.main, cfg.edge, 2.2, cfg.alpha || 0.94, 0);
+            if (cfg.inner) {
+              const inPts = [
+                rotWing(6, -1, 1), rotWing(20, -18, 9), rotWing(38, -14, 15),
+                rotWing(40, 0, 15), rotWing(22, 7, 8)
+              ];
+              addPoly3D(inPts, cfg.inner, null, 0, 0.78, 1);
+            }
+            // Lower wing lobe
+            const loPts = [
+              rotWing(2, 6, 1), rotWing(34, 12, 12), rotWing(42, 30, 16),
+              rotWing(24, 40, 11), rotWing(6, 26, 4)
+            ];
+            addPoly3D(loPts, cfg.sub || cfg.main, cfg.edge, 2.0, cfg.alpha || 0.92, 0);
+            // Jewel accents on wings
+            if (cfg.gem1) {
+              const g1 = rotWing(32, -11, 14);
+              addSphere(g1[0], g1[1], g1[2], 5.2, '#ffffff', cfg.gem1, hexShade(cfg.gem1, -35), cfg.edge, 2);
+            }
+            if (cfg.gem2) {
+              const g2 = rotWing(24, 24, 10);
+              addSphere(g2[0], g2[1], g2[2], 3.8, '#ffffff', cfg.gem2, hexShade(cfg.gem2, -30), cfg.edge, 2);
+            }
+          });
+        };
+
+        if (eq.wing === 'wing_butterfly') {
+          // TRUE VIVID SAPPHIRE-SKY BLUE BUTTERFLY WINGS!
+          pushWingPair({ main: '#25a8ff', inner: '#8ff0ff', sub: '#1888e8', edge: '#0f4c94', gem1: '#ffe66d', gem2: '#ffffff', alpha: 0.95 });
+        } else if (eq.wing === 'wing_angel') {
+          pushWingPair({ main: '#ffffff', inner: '#e8f4ff', sub: '#f5faff', edge: '#8ab8e6', gem1: '#d9ecff', alpha: 0.98 });
+        } else if (eq.wing === 'wing_crystal') {
+          pushWingPair({ main: '#82eeff', inner: '#e0fbff', sub: '#52c8f5', edge: '#1d82c4', gem1: '#ffffff', gem2: '#c9f7ff', alpha: 0.88 });
+        } else if (eq.wing === 'wing_rainbow') {
+          pushWingPair({ main: '#ff7eb9', inner: '#ffe159', sub: '#4de0c0', edge: '#782b52', gem1: '#5bc2ff', gem2: '#c58cff', alpha: 0.95 });
+        } else if (eq.wing === 'wing_star') {
+          pushWingPair({ main: '#ffe45e', inner: '#fff8c2', sub: '#ffb82e', edge: '#b86b00', gem1: '#ffffff', gem2: '#ff7eb9', alpha: 0.96 });
+        } else if (eq.wing === 'wing_royal') {
+          pushWingPair({ main: '#ffd452', inner: '#fff3b8', sub: '#e6a21c', edge: '#995c00', gem1: '#ff2e63', gem2: '#ffffff', alpha: 0.97 });
+        } else {
+          // Default fairy translucent wings matching character palette
+          pushWingPair({ main: '#ffffff', inner: teenie.hair1, sub: '#fff5fa', edge: teenie.hair2, alpha: 0.85 });
+        }
+
+        // --- E. 3D ROYAL CAPE (flows cleanly behind back when equipped!) ---
+        if (eq.aura === 'aura_cape') {
+          const capeSway = Math.sin(tSec * 3.2) * 3;
+          addPoly3D([[-18, 8, -14],[18, 8, -14],[34 + capeSway, 72, -30],[-34 + capeSway, 72, -30]], '#e62c68', '#ffd859', 2.8, 0.96, -2);
+        }
+
+        // --- F. 3D HEAD & GLOSSY HAIR SPHERE + 10 3D HAIRSTYLES ---
+        // Face skin sphere
+        addSphere(0, -34, 4, 38, '#fffaf7', '#ffe8dc', '#f0c6b0', '#782b52', 0);
+        // Back glossy hair dome (slightly behind head so full hair shows from sides & back!)
+        addSphere(0, -40, -5, 43, hexShade(teenie.hair1, 35), teenie.hair1, teenie.hair2, '#782b52', -1);
+        // Top hair cap + front 3D bang locks
+        addSphere(0, -61, 6, 28, hexShade(teenie.hair1, 45), teenie.hair1, teenie.hair2, null, 2);
+        [-22, -10, 0, 10, 22].forEach((bx, idx) => {
+          const by = -56 + Math.abs(bx) * 0.25;
+          const bz = 32 - Math.abs(bx) * 0.42;
+          addEllipsoid(bx, by, bz, idx === 2 ? 10 : 12, 13, bx * 0.012, hexShade(teenie.hair1, 45), teenie.hair1, teenie.hair2, '#782b52', 4);
+        });
+        // Back hair cute jewel bow (rewards spinning 180°!)
+        addSphere(0, -24, -46, 6.5, '#ffffff', teenie.accent, hexShade(teenie.accent, -35), '#782b52', 3);
+
+        // 10 Distinct 3D Hairstyles!
+        if (teenie.hairStyle === 'heartBuns') {
+          [-1, 1].forEach(s => {
+            addSphere(s * 44, -50, -4, 17, hexShade(teenie.hair1, 42), teenie.hair1, teenie.hair2);
+            addSphere(s * 50, -38, -6, 13, hexShade(teenie.hair1, 30), teenie.hair1, teenie.hair2);
+            addSphere(s * 35, -52, 8, 6.5, '#fff', teenie.accent, hexShade(teenie.accent, -35), '#782b52', 2);
+          });
+        } else if (teenie.hairStyle === 'fluffyEars') {
+          [-1, 1].forEach(s => {
+            addSphere(s * 46, -38, -2, 19, hexShade(teenie.hair1, 42), teenie.hair1, teenie.hair2);
+            addSphere(s * 52, -24, -4, 12, hexShade(teenie.hair1, 32), teenie.hair1, teenie.hair2);
+            addSphere(s * 34, -52, 8, 6, '#fff', teenie.accent, hexShade(teenie.accent, -35), '#782b52', 2);
+          });
+        } else if (teenie.hairStyle === 'bunnyTwin') {
+          [-1, 1].forEach(s => {
+            addEllipsoid(s * 38, -66, -4, 13, 28, s * 0.4, hexShade(teenie.hair1, 42), teenie.hair1, teenie.hair2);
+            addEllipsoid(s * 38, -65, 2, 6, 16, s * 0.4, '#fff', teenie.accent, teenie.accent, null, 2);
+          });
+        } else if (teenie.hairStyle === 'swirlCone') {
+          addSphere(0, -82, -2, 16, hexShade(teenie.hair1, 48), teenie.hair1, teenie.hair2);
+          addSphere(0, -96, -2, 10, '#fff', teenie.accent, hexShade(teenie.accent, -30));
+          [-1, 1].forEach(s => addSphere(s * 44, -26, -6, 17, hexShade(teenie.hair1, 38), teenie.hair1, teenie.hair2));
+        } else if (teenie.hairStyle === 'cloudPuff') {
+          [-26, 0, 26].forEach((cx2, i) => addSphere(cx2, -74 - (i === 1 ? 6 : 0), -4, 17, hexShade(teenie.hair1, 48), teenie.hair1, teenie.hair2));
+          [-1, 1].forEach(s => addSphere(s * 44, -42, -4, 18, hexShade(teenie.hair1, 40), teenie.hair1, teenie.hair2));
+        } else if (teenie.hairStyle === 'starTwin') {
+          [-1, 1].forEach(s => {
+            addSphere(s * 45, -48, -4, 16, hexShade(teenie.hair1, 42), teenie.hair1, teenie.hair2);
+            addSphere(s * 54, -28, -8, 12, hexShade(teenie.hair1, 30), teenie.hair1, teenie.hair2);
+            addSphere(s * 45, -48, 10, 6.5, '#fff', teenie.accent, '#c97a00', '#782b52', 2);
+          });
+        } else if (teenie.hairStyle === 'twinTails') {
+          [-1, 1].forEach(s => {
+            addSphere(s * 43, -44, -8, 14, hexShade(teenie.hair1, 40), teenie.hair1, teenie.hair2);
+            addSphere(s * 49, -24, -12, 14, hexShade(teenie.hair1, 32), teenie.hair1, teenie.hair2);
+            addSphere(s * 48, -6, -14, 12, hexShade(teenie.hair1, 25), teenie.hair1, teenie.hair2);
+          });
+        } else if (teenie.hairStyle === 'bobWave') {
+          [-1, 1].forEach(s => {
+            addSphere(s * 40, -28, -4, 16, hexShade(teenie.hair1, 38), teenie.hair1, teenie.hair2);
+            addSphere(s * 34, -56, 8, 7, '#fff', teenie.accent, hexShade(teenie.accent, -30), '#782b52', 2);
+          });
+        } else if (teenie.hairStyle === 'crownBraids') {
+          [-24, 0, 24].forEach((cx2, i) => addSphere(cx2, -74 - (i === 1 ? 4 : 0), -2, 13, hexShade(teenie.hair1, 46), teenie.hair1, teenie.hair2));
+          [-1, 1].forEach(s => {
+            addSphere(s * 44, -36, -6, 15, hexShade(teenie.hair1, 38), teenie.hair1, teenie.hair2);
+            addSphere(s * 44, -18, -8, 12, hexShade(teenie.hair1, 30), teenie.hair1, teenie.hair2);
+          });
+        } else {
+          // royalCurl
+          addSphere(0, -78, -4, 16, hexShade(teenie.hair1, 45), teenie.hair1, teenie.hair2);
+          [-1, 1].forEach(s => {
+            addSphere(s * 44, -38, -8, 16, hexShade(teenie.hair1, 38), teenie.hair1, teenie.hair2);
+            addSphere(s * 48, -16, -10, 15, hexShade(teenie.hair1, 30), teenie.hair1, teenie.hair2);
+          });
+        }
+
+        // --- G. 3D CURVED ANIME FACE ON FRONT HEMISPHERE ---
+        const faceNormZ = cosY * cosX; // > 0 when facing camera
+        if (faceNormZ > 0.08) {
+          const fCenter = proj(0, -30, 42);
+          queue.push({
+            z: fCenter.z + 10,
+            draw: () => {
+              ctx.save();
+              const squashX = Math.max(0.25, Math.cos(inst.yaw));
+              // Sparkling Eyes projected individually onto the 3D sphere surface!
+              [-1, 1].forEach(side => {
+                const ep = proj(side * 16.5, -31, 37.5);
+                if (ep.z < proj(0, -34, 4).z + 4) return;
+                const ew = 8.6 * ep.s * squashX, eh = 10.6 * ep.s;
+                ctx.save();
+                ctx.translate(ep.x, ep.y);
+                if (isExcited) {
+                  ctx.beginPath();
+                  ctx.moveTo(-ew, 2 * ep.s);
+                  ctx.quadraticCurveTo(0, -eh * 1.15, ew, 2 * ep.s);
+                  ctx.strokeStyle = '#631d42';
+                  ctx.lineWidth = Math.max(2, 3.2 * ep.s);
+                  ctx.lineCap = 'round';
+                  ctx.stroke();
+                } else if (blink) {
+                  ctx.beginPath();
+                  ctx.moveTo(-ew, 0);
+                  ctx.quadraticCurveTo(0, 4 * ep.s, ew, 0);
+                  ctx.strokeStyle = '#631d42';
+                  ctx.lineWidth = Math.max(2, 2.8 * ep.s);
+                  ctx.lineCap = 'round';
+                  ctx.stroke();
+                } else {
+                  // Outer dark eye
+                  ctx.beginPath(); ctx.ellipse(0, 0, ew, eh, 0, 0, Math.PI * 2);
+                  ctx.fillStyle = '#380c24'; ctx.fill();
+                  // Luminous iris gradient
+                  const ig = ctx.createLinearGradient(0, -eh * 0.6, 0, eh);
+                  ig.addColorStop(0, teenie.eye); ig.addColorStop(1, teenie.hair1);
+                  ctx.beginPath(); ctx.ellipse(0, eh * 0.16, ew * 0.8, eh * 0.74, 0, 0, Math.PI * 2);
+                  ctx.fillStyle = ig; ctx.fill();
+                  // Pupil
+                  ctx.beginPath(); ctx.ellipse(0, -eh * 0.04, ew * 0.45, eh * 0.45, 0, 0, Math.PI * 2);
+                  ctx.fillStyle = '#29071a'; ctx.fill();
+                  // Specular anime catchlights
+                  ctx.beginPath(); ctx.arc(-ew * 0.32, -eh * 0.34, Math.max(1.5, 3.3 * ep.s), 0, Math.PI * 2);
+                  ctx.fillStyle = '#ffffff'; ctx.fill();
+                  ctx.beginPath(); ctx.arc(ew * 0.3, eh * 0.36, Math.max(1, 1.7 * ep.s), 0, Math.PI * 2);
+                  ctx.fillStyle = '#ffffff'; ctx.fill();
+                  // Curved upper eyelash
+                  ctx.beginPath();
+                  ctx.moveTo(-ew * 1.1, -eh * 0.4);
+                  ctx.quadraticCurveTo(0, -eh * 1.25, ew * 1.1, -eh * 0.4);
+                  ctx.strokeStyle = '#631d42';
+                  ctx.lineWidth = Math.max(1.8, 2.7 * ep.s);
+                  ctx.lineCap = 'round';
+                  ctx.stroke();
+                }
+                ctx.restore();
+
+                // Soft Rosy 3D Blush
+                const bp = proj(side * 25, -21, 33);
+                ctx.beginPath();
+                ctx.ellipse(bp.x, bp.y, Math.max(2, 7 * bp.s * squashX), Math.max(1.5, 4.2 * bp.s), 0, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 118, 178, 0.52)';
+                ctx.fill();
+              });
+
+              // Cute smiling 3D mouth
+              const mp = proj(0, -17, 40.5);
+              ctx.save();
+              ctx.translate(mp.x, mp.y);
+              ctx.beginPath();
+              if (isExcited) {
+                ctx.moveTo(-8 * mp.s * squashX, -1 * mp.s);
+                ctx.quadraticCurveTo(0, 12 * mp.s, 8 * mp.s * squashX, -1 * mp.s);
+                ctx.closePath();
+                ctx.fillStyle = '#ff5498';
+                ctx.fill();
+                ctx.strokeStyle = '#782b52';
+                ctx.lineWidth = Math.max(1.5, 2 * mp.s);
+                ctx.stroke();
+              } else {
+                ctx.moveTo(-6.5 * mp.s * squashX, 0);
+                ctx.quadraticCurveTo(0, 7 * mp.s, 6.5 * mp.s * squashX, 0);
+                ctx.strokeStyle = '#b82568';
+                ctx.lineWidth = Math.max(1.8, 2.5 * mp.s);
+                ctx.lineCap = 'round';
+                ctx.stroke();
+              }
+              ctx.restore();
+
+              // 3D Face Accessories projected onto face!
+              if (eq.face === 'face_glasses' || eq.face === 'face_shades') {
+                const isShades = eq.face === 'face_shades';
+                const lp = proj(-16.5, -31, 41), rp = proj(16.5, -31, 41);
+                ctx.strokeStyle = isShades ? '#2b1e36' : '#e59a12';
+                ctx.lineWidth = Math.max(2, 2.8 * lp.s);
+                [lp, rp].forEach(gp => {
+                  ctx.beginPath();
+                  ctx.ellipse(gp.x, gp.y, 12 * gp.s * squashX, 11 * gp.s, 0, 0, Math.PI * 2);
+                  ctx.fillStyle = isShades ? 'rgba(42, 26, 58, 0.84)' : 'rgba(255, 255, 255, 0.24)';
+                  ctx.fill();
+                  ctx.stroke();
+                });
+                ctx.beginPath(); ctx.moveTo(lp.x + 11 * lp.s * squashX, lp.y); ctx.lineTo(rp.x - 11 * rp.s * squashX, rp.y); ctx.stroke();
+              } else if (eq.face === 'face_mask') {
+                const lp = proj(-16, -31, 41), rp = proj(16, -31, 41), cp = proj(0, -32, 43);
+                ctx.beginPath();
+                ctx.ellipse(lp.x, lp.y, 14 * lp.s * squashX, 11 * lp.s, -0.15, 0, Math.PI * 2);
+                ctx.ellipse(rp.x, rp.y, 14 * rp.s * squashX, 11 * rp.s, 0.15, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(163, 102, 245, 0.56)';
+                ctx.fill();
+                ctx.strokeStyle = '#ffd859';
+                ctx.lineWidth = Math.max(1.8, 2.4 * cp.s);
+                ctx.stroke();
+              } else if (eq.face === 'face_hearts' || eq.face === 'face_stars' || eq.face === 'face_pearls') {
+                [-1, 1].forEach(side => {
+                  const ap = proj(side * 25, -20, 36);
+                  ctx.fillStyle = eq.face === 'face_hearts' ? '#ff3385' : eq.face === 'face_stars' ? '#ffd43b' : '#ffffff';
+                  ctx.beginPath(); ctx.arc(ap.x, ap.y, Math.max(2, 3.6 * ap.s), 0, Math.PI * 2); ctx.fill();
+                });
+              }
+              ctx.restore();
+            }
+          });
+        }
+
+        // --- H. 3D HATS & HEADPIECES (9 detailed 3D styles!) ---
+        if (eq.hat === 'hat_ribbon') {
+          addEllipsoid(-14, -76, 16, 13, 9, -0.35, '#ff94c8', '#ff3b93', '#bd1c66', '#782b52', 6);
+          addEllipsoid(14, -76, 16, 13, 9, 0.35, '#ff94c8', '#ff3b93', '#bd1c66', '#782b52', 6);
+          addSphere(0, -76, 18, 6.5, '#fff5b0', '#ffd447', '#c97f00', '#782b52', 7);
+        } else if (eq.hat === 'hat_tiara') {
+          addPoly3D([[-22,-74,16],[-15,-92,16],[-6,-80,18],[0,-98,19],[6,-80,18],[15,-92,16],[22,-74,16]], '#ffd859', '#b87600', 2.2, 1, 8);
+          addSphere(0, -82, 20, 4.5, '#ff9ed0', '#ff2e7a', '#a81048', null, 9);
+        } else if (eq.hat === 'hat_flower') {
+          for (let k = 0; k < 7; k++) {
+            const a = (k / 7) * Math.PI * 2;
+            addSphere(Math.cos(a) * 28, -74, Math.sin(a) * 24, 7.5, '#ffffff', k % 2 ? '#ff85bf' : '#ffc2e2', '#e04f9a', '#782b52', 6);
+            addSphere(Math.cos(a) * 28, -74, Math.sin(a) * 24 + 2, 3, '#fff', '#ffe169', '#d48c00', null, 7);
+          }
+        } else if (eq.hat === 'hat_bunny') {
+          [-1, 1].forEach(s => {
+            addEllipsoid(s * 18, -94, 4, 9, 22, s * 0.22, '#ffffff', '#fff7fb', '#e6cedb', '#782b52', 6);
+            addEllipsoid(s * 18, -93, 9, 4.5, 14, s * 0.22, '#ffd6eb', '#ff94c8', '#e05a9d', null, 7);
+          });
+        } else if (eq.hat === 'hat_cat') {
+          // True cheese-amber cat ears matching 🐱!
+          [-1, 1].forEach(s => {
+            addPoly3D([[s * 10, -74, 8],[s * 24, -100, 4],[s * 32, -72, 2]], '#ffb85c', '#8c4c0a', 2.2, 1, 6);
+            addPoly3D([[s * 15, -75, 10],[s * 23, -92, 6],[s * 27, -74, 5]], '#ffe8c2', null, 0, 1, 7);
+          });
+        } else if (eq.hat === 'hat_beret') {
+          addEllipsoid(0, -80, 0, 34, 14, -0.08, '#ff85a2', '#ff3b6b', '#b81441', '#782b52', 6);
+          addLine3D([0, -94, 0], [5, -104, 0], '#3aa865', 4.5, 7);
+        } else if (eq.hat === 'hat_unicorn') {
+          addPoly3D([[-9,-72,18],[0,-112,24],[9,-72,18]], '#ffe680', '#b87600', 2.2, 1, 8);
+          addSphere(-12, -74, 16, 7, '#ffffff', '#c78cff', '#864cd9', '#782b52', 7);
+          addSphere(12, -74, 16, 7, '#ffffff', '#7ceeff', '#2b94d6', '#782b52', 7);
+        } else if (eq.hat === 'hat_halo') {
+          for (let k = 0; k < 14; k++) {
+            const a = (k / 14) * Math.PI * 2;
+            addSphere(Math.cos(a) * 26, -98, Math.sin(a) * 18, 4.2, '#ffffff', '#ffe45e', '#d48c00', null, 6);
+          }
+        }
+
+        // --- I. 3D WANDS & HANDHELD PROPS (attached to 3D right hand!) ---
+        if (eq.wand && eq.wand !== 'wand_none') {
+          const hx = 34, hy = 18, hz = 16;
+          if (eq.wand === 'wand_heart') {
+            addLine3D([hx, hy + 24, hz], [hx + 6, hy - 14, hz + 4], '#f5b82e', 4.5, 4);
+            addSphere(hx + 7, hy - 20, hz + 5, 10, '#ff9ed0', '#ff3b93', '#b8145d', '#782b52', 5);
+          } else if (eq.wand === 'wand_berry') {
+            addLine3D([hx, hy + 24, hz], [hx + 6, hy - 12, hz + 4], '#ff94c8', 4.5, 4);
+            addSphere(hx + 7, hy - 18, hz + 5, 10.5, '#ff85a2', '#ff2e63', '#b8143d', '#782b52', 5);
+            addSphere(hx + 7, hy - 27, hz + 5, 5, '#82f0aa', '#38b86a', '#1d7a42', null, 6);
+          } else if (eq.wand === 'wand_rainbow') {
+            addLine3D([hx, hy + 24, hz], [hx + 6, hy - 14, hz + 4], '#63c8ff', 4.5, 4);
+            addSphere(hx + 7, hy - 20, hz + 5, 11, '#ffffff', '#ffe45e', '#d48c00', '#9c6200', 5);
+          } else if (eq.wand === 'wand_harp') {
+            addLine3D([hx - 2, hy + 16, hz], [hx + 2, hy - 16, hz + 6], '#f5b82e', 5, 4);
+            addLine3D([hx + 2, hy - 16, hz + 6], [hx + 18, hy - 4, hz + 8], '#ffd859', 4.5, 4);
+            addLine3D([hx + 18, hy - 4, hz + 8], [hx - 2, hy + 16, hz], '#f5b82e', 4.5, 4);
+          } else if (eq.wand === 'wand_parasol') {
+            addLine3D([hx, hy + 24, hz], [hx + 6, hy - 26, hz + 4], '#8f5500', 3.5, 4);
+            addEllipsoid(hx + 6, hy - 28, hz + 4, 24, 11, 0.15, '#e2c4ff', '#a36df5', '#6732c4', '#4e2099', 5);
+          } else if (eq.wand === 'wand_candy') {
+            addLine3D([hx, hy + 24, hz], [hx + 6, hy - 12, hz + 4], '#ffffff', 4, 4);
+            addSphere(hx + 6, hy - 20, hz + 5, 12, '#ffffff', '#ffb5e8', '#e678c4', '#782b52', 5);
+            addSphere(hx + 13, hy - 24, hz + 8, 8, '#ffffff', '#82e6ff', '#38a8d9', null, 6);
+          } else if (eq.wand === 'wand_mic') {
+            addLine3D([hx, hy + 18, hz], [hx + 5, hy - 8, hz + 5], '#4a3f6b', 6.5, 4);
+            addSphere(hx + 6, hy - 15, hz + 6, 9, '#ffffff', '#d8d4e8', '#7a7299', '#382f54', 5);
+          }
+        }
+
+        // --- J. 3D ORBITING MINI PETS (6 adorable 3D companions!) ---
+        if (eq.pet && eq.pet !== 'pet_none') {
+          const orbitA = tSec * 1.15;
+          const px = -56 + Math.cos(orbitA) * 10;
+          const py = 24 + Math.sin(tSec * 3.4) * 7;
+          const pz = 18 + Math.sin(orbitA) * 16;
+          if (eq.pet === 'pet_bunny') {
+            addEllipsoid(px - 6, py - 16, pz, 4.5, 10, -0.15, '#fff', '#fff5fa', '#e6cedb');
+            addEllipsoid(px + 6, py - 16, pz, 4.5, 10, 0.15, '#fff', '#fff5fa', '#e6cedb');
+            addSphere(px, py, pz, 13.5, '#ffffff', '#fff7fb', '#e6cedb');
+          } else if (eq.pet === 'pet_puppy') {
+            addEllipsoid(px - 12, py + 2, pz, 5, 9, 0.15, '#ffe0b3', '#f2b866', '#b87628');
+            addEllipsoid(px + 12, py + 2, pz, 5, 9, -0.15, '#ffe0b3', '#f2b866', '#b87628');
+            addSphere(px, py, pz, 13.5, '#ffffff', '#fff2df', '#e0be92');
+          } else if (eq.pet === 'pet_cat') {
+            addPoly3D([[px-11,py-6,pz],[px-7,py-19,pz],[px-1,py-10,pz]], '#ffb85c', '#8c4c0a', 1.8);
+            addPoly3D([[px+11,py-6,pz],[px+7,py-19,pz],[px+1,py-10,pz]], '#ffb85c', '#8c4c0a', 1.8);
+            addSphere(px, py, pz, 13.5, '#fff4de', '#ffd18a', '#d9933b');
+          } else if (eq.pet === 'pet_unicorn') {
+            addPoly3D([[px-4,py-11,pz+2],[px,py-25,pz+4],[px+4,py-11,pz+2]], '#ffe680', '#b87600', 1.6, 1, 2);
+            addSphere(px, py, pz, 13.5, '#ffffff', '#e8d4ff', '#b58cff');
+          } else if (eq.pet === 'pet_fairy') {
+            addEllipsoid(px - 13, py, pz - 4, 7.5, 4.5, -0.2, '#fff', '#ffe0f2', '#ff94c8');
+            addEllipsoid(px + 13, py, pz - 4, 7.5, 4.5, 0.2, '#fff', '#ffe0f2', '#ff94c8');
+            addSphere(px, py, pz, 11.5, '#ff9ed0', '#ff479b', '#b8145d');
+          }
+          // Cute pet eyes on front side
+          addSphere(px - 4.5, py - 1, pz + 12, 2.2, '#fff', '#4a1030', '#2b081d', null, 3);
+          addSphere(px + 4.5, py - 1, pz + 12, 2.2, '#fff', '#4a1030', '#2b081d', null, 3);
+        }
+
+        // --- K. 3D ORBITING AURA PARTICLES ---
+        if (eq.aura === 'aura_sparkles' || eq.aura === 'aura_sakura' || eq.aura === 'aura_hearts') {
+          const pCol = eq.aura === 'aura_sparkles' ? '#ffe45e' : eq.aura === 'aura_sakura' ? '#ffb5da' : '#ff479b';
+          for (let k = 0; k < 7; k++) {
+            const ang = tSec * 1.4 + (k / 7) * Math.PI * 2;
+            const ax = Math.cos(ang) * 68;
+            const ay = -25 + Math.sin(ang * 2 + k) * 34;
+            const az = Math.sin(ang) * 56;
+            addSphere(ax, ay, az, k % 2 ? 4.5 : 3.2, '#ffffff', pCol, hexShade(pCol, -28), null, 0);
+          }
+        } else if (eq.aura === 'aura_rainbow') {
+          const cols = ['#ff7eb9','#ffe159','#4de0c0','#5bc2ff'];
+          for (let rIdx = 0; rIdx < 4; rIdx++) {
+            const rr = 76 - rIdx * 6;
+            for (let s = 0; s <= 12; s++) {
+              const a = Math.PI + (s / 12) * Math.PI;
+              addSphere(Math.cos(a) * rr, 22 + Math.sin(a) * rr, -36, 3.6, '#ffffff', cols[rIdx], cols[rIdx], null, -4);
+            }
+          }
+        }
+
+        // Depth-sort back-to-front & draw!
+        queue.sort((a, b) => a.z - b.z);
+        for (let i = 0; i < queue.length; i++) queue[i].draw();
+
+        inst.rafId = requestAnimationFrame(renderFrame);
+      };
+
+      inst.rafId = requestAnimationFrame(renderFrame);
+    }
 
     /* =====================================================================
        5. 5-AGE (5·6·7·8·9세) INFINITE PROCEDURAL GENERATORS (ALL 5 SECTIONS!)
@@ -3657,6 +4895,7 @@
     }
 
     function render() {
+      destroyAll3DStages();
       saveState();
       const view = document.getElementById('mainView');
       if (currentTab === 'map') renderMapView(view);
@@ -3665,30 +4904,56 @@
       else if (currentTab === 'game') renderGameView(view);
     }
 
+    const CLEAN_ISLAND_TITLES = {
+      hangul: '한글 놀이',
+      math: '숫자 놀이',
+      clock: '시계·규칙',
+      life: '생활 상식',
+      play: '그림 놀이터'
+    };
+
+    function openAgePickerModal(sec) {
+      SFX.pop();
+      const m = SECTION_META[sec];
+      const cur = state.sectionAges[sec] || 6;
+      showModal(`
+        <div class="modal-card">
+          <div style="font-size:19px; font-weight:900; color:var(--pink-600); margin-bottom:4px;">${m.icon} ${CLEAN_ISLAND_TITLES[sec]} 난이도</div>
+          <p style="font-size:13.5px; font-weight:800; color:var(--berry-soft); margin:0 0 12px;">아이 나이에 맞는 단계를 골라주세요!</p>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+            ${AGES.map(a => `
+              <button class="jelly-btn ${cur === a ? 'jelly-pink' : 'jelly-white'}" id="agePick-${sec}-${a}" style="width:100%; min-height:48px; justify-content:space-between; padding:8px 16px; font-size:15px;" onclick="closeModal(); setSectionAge('${sec}', ${a});">
+                <span>${a}세 ${cur === a ? '✓' : ''}</span>
+                <span style="font-size:12px; opacity:0.9; font-weight:800;">${m.subs[a].slice(0, 22)}${m.subs[a].length > 22 ? '…' : ''}</span>
+              </button>
+            `).join('')}
+          </div>
+          <button class="back-btn" style="width:100%;" onclick="closeModal()">닫기</button>
+        </div>
+      `);
+    }
+
     function renderKingdomWorldSVG(prog) {
       const s = prog.stageIdx; // 1..6
       const hearts = Math.min(prog.totalStars, 9);
       const heartPos = [[105,64],[126,52],[147,64],[94,82],[126,76],[158,82],[106,96],[146,96],[126,92]];
       const isNight = s >= 5;
       return `
-        <svg viewBox="0 0 260 144" style="width:100%; max-width:255px; height:122px; border-radius:16px; display:block;" aria-label="성장하는 핑크 왕국">
+        <svg viewBox="0 0 260 144" style="width:100%; max-width:265px; height:126px; border-radius:18px; display:block;" aria-label="성장하는 핑크 왕국">
           <defs>
             <linearGradient id="kSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="${isNight ? '#583596' : '#ffe4f4'}"/>
-              <stop offset="100%" stop-color="${isNight ? '#b078e6' : '#fff8fc'}"/>
+              <stop offset="0%" stop-color="${isNight ? '#583596' : '#ffe8f5'}"/>
+              <stop offset="100%" stop-color="${isNight ? '#b078e6' : '#fffafc'}"/>
             </linearGradient>
             <linearGradient id="kHill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffb8dc"/>
-              <stop offset="100%" stop-color="#ff8ac6"/>
+              <stop offset="0%" stop-color="#ffc2e2"/>
+              <stop offset="100%" stop-color="#ff99cc"/>
             </linearGradient>
           </defs>
-          <rect x="0" y="0" width="260" height="144" rx="16" fill="url(#kSky)"/>
-          <!-- Sky decorations by level -->
+          <rect x="0" y="0" width="260" height="144" rx="18" fill="url(#kSky)"/>
           ${isNight
             ? `<text x="20" y="26" font-size="14">🌟</text><text x="224" y="24" font-size="15">🌙</text><text x="190" y="34" font-size="11">✨</text><text x="64" y="22" font-size="11">✦</text>`
-            : `<circle cx="30" cy="24" r="13" fill="#ffe169" opacity="0.9"/><ellipse cx="76" cy="24" rx="18" ry="8" fill="#fff" opacity="0.88"/><ellipse cx="208" cy="26" rx="22" ry="9" fill="#fff" opacity="0.88"/>`}
-
-          <!-- Stage 2+: Rainbow Arch -->
+            : `<circle cx="30" cy="24" r="13" fill="#ffe169" opacity="0.9"/><ellipse cx="76" cy="24" rx="18" ry="8" fill="#fff" opacity="0.92"/><ellipse cx="208" cy="26" rx="22" ry="9" fill="#fff" opacity="0.92"/>`}
           ${s >= 2 ? `
             <g fill="none" stroke-linecap="round" opacity="0.72">
               <path d="M40 124 A90 88 0 0 1 220 124" stroke="#ff85bf" stroke-width="6"/>
@@ -3696,27 +4961,16 @@
               <path d="M52 124 A78 76 0 0 1 208 124" stroke="#7ee8d2" stroke-width="5"/>
               <path d="M58 124 A72 70 0 0 1 202 124" stroke="#99d4ff" stroke-width="4.5"/>
             </g>` : ''}
-
-          <!-- Rolling Pink Meadow Hills -->
-          <ellipse cx="64" cy="136" rx="92" ry="30" fill="#ffd1e8"/>
-          <ellipse cx="196" cy="138" rx="98" ry="32" fill="#ffc2e2"/>
+          <ellipse cx="64" cy="136" rx="92" ry="30" fill="#ffd9ec"/>
+          <ellipse cx="196" cy="138" rx="98" ry="32" fill="#ffcce6"/>
           <ellipse cx="130" cy="142" rx="135" ry="26" fill="url(#kHill)"/>
-
-          <!-- Stage 3+: Left Strawberry Cake House -->
           ${s >= 3 ? `
             <g transform="translate(22,82)">
               <rect x="4" y="18" width="38" height="26" rx="6" fill="#fff5f9" stroke="#ff7eb9" stroke-width="2.2"/>
               <path d="M0 20 Q23 -2 46 20 Z" fill="#ff5ca8" stroke="#fff" stroke-width="2"/>
               <path d="M6 20 Q12 26 18 20 Q24 26 30 20 Q36 26 42 20" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
               <rect x="18" y="29" width="10" height="15" rx="5" fill="#ff94c8"/>
-              <text x="16" y="10" font-size="12">🍓</text>
-            </g>` : `
-            <g opacity="0.55">
-              <circle cx="42" cy="116" r="6" fill="#fff"/>
-              <text x="36" y="120" font-size="11">🌱</text>
-            </g>`}
-
-          <!-- Stage 4+: Right Royal Heart Castle -->
+            </g>` : `<circle cx="42" cy="116" r="6" fill="#fff" opacity="0.7"/>`}
           ${s >= 4 ? `
             <g transform="translate(184,56)">
               <rect x="10" y="30" width="44" height="38" rx="5" fill="#fff0f8" stroke="#ff7eb9" stroke-width="2.2"/>
@@ -3726,42 +4980,25 @@
               <polygon points="44,24 53,6 62,24" fill="#ff479b" stroke="#fff" stroke-width="1.8"/>
               <polygon points="20,32 32,8 44,32" fill="#ffd859" stroke="#fff" stroke-width="2"/>
               <path d="M26 68 L26 52 A6 6 0 0 1 38 52 L38 68 Z" fill="#f64293"/>
-              <text x="25" y="10" font-size="12">💖</text>
-            </g>` : `
-            <g opacity="0.6">
-              <text x="204" y="114" font-size="15">🌷</text>
-              <text x="222" y="122" font-size="13">🌸</text>
-            </g>`}
-
-          <!-- Center Evolving Heart Tree -->
+            </g>` : ''}
           <path d="M118 128 Q121 102 120 88 L132 88 Q131 102 134 128 Z" fill="#c77d63" stroke="#9e5a44" stroke-width="1.8"/>
           <circle cx="126" cy="68" r="${s >= 2 ? 32 : 25}" fill="#ff94c8"/>
           <circle cx="100" cy="80" r="${s >= 2 ? 23 : 17}" fill="#ffadd6"/>
           <circle cx="152" cy="80" r="${s >= 2 ? 23 : 17}" fill="#ffadd6"/>
           <circle cx="126" cy="82" r="${s >= 2 ? 26 : 20}" fill="#ffc2e2"/>
           ${heartPos.map(([x,y],i) => i < hearts ? `<text x="${x}" y="${y}" text-anchor="middle" font-size="13">💖</text>` : `<circle cx="${x}" cy="${y-4}" r="3.5" fill="#fff" opacity="0.5"/>`).join('')}
-
-          <!-- Stage 2+ Flowers & Butterflies -->
-          ${s >= 2 ? `<text x="74" y="126" font-size="14">🌸</text><text x="164" y="126" font-size="14">🌺</text><text x="84" y="44" font-size="13">🦋</text>` : ''}
-
-          <!-- Stage 5+ Floating Starlight Clouds -->
-          ${s >= 5 ? `<text x="152" y="30" font-size="15">🌠</text><text x="48" y="54" font-size="14">✨</text>` : ''}
-
-          <!-- Stage 6 Legend Royal Crown Halo -->
-          ${s >= 6 ? `<text x="116" y="28" font-size="22">👑</text><text x="150" y="50" font-size="14">🎆</text><text x="86" y="50" font-size="14">🎆</text>` : ''}
-
-          <!-- Winding Pink Path in Foreground -->
-          <path d="M126 144 Q112 134 134 128 Q154 124 142 118" fill="none" stroke="#fff4fa" stroke-width="8" stroke-linecap="round" opacity="0.75"/>
+          ${s >= 6 ? `<text x="116" y="28" font-size="22">👑</text>` : ''}
+          <path d="M126 144 Q112 134 134 128 Q154 124 142 118" fill="none" stroke="#fff4fa" stroke-width="8" stroke-linecap="round" opacity="0.78"/>
         </svg>`;
     }
 
     function getNextStageHint(prog) {
-      if (prog.stageIdx === 1) return '다음 진화: Lv.3 🌸 꽃잎 정원·무지개!';
-      if (prog.stageIdx === 2) return '다음 진화: Lv.5 🍓 딸기 케이크 타운!';
-      if (prog.stageIdx === 3) return '다음 진화: Lv.7 🏰 로열 하트 마법성!';
-      if (prog.stageIdx === 4) return '다음 진화: Lv.10 🌌 별빛 구름 궁전!';
-      if (prog.stageIdx === 5) return '다음 진화: Lv.15 👑 이모션 킹덤 레전드!';
-      return '👑 최고 단계 이모션 킹덤 완성!';
+      if (prog.stageIdx === 1) return 'Lv.3에 꽃잎 정원·무지개 완성!';
+      if (prog.stageIdx === 2) return 'Lv.5에 딸기 케이크 타운 등장!';
+      if (prog.stageIdx === 3) return 'Lv.7에 로열 하트 마법성 완성!';
+      if (prog.stageIdx === 4) return 'Lv.10에 별빛 구름 궁전 등장!';
+      if (prog.stageIdx === 5) return 'Lv.15에 이모션 킹덤 레전드!';
+      return '👑 최고 단계 핑크 왕국 완성!';
     }
 
     function tapRoadFriend(id) {
@@ -3774,23 +5011,22 @@
         speak(`${t.name}을 만났어! 이제 ${t.name}이랑 함께 모험하자! ${t.cheer}`);
         render();
       } else {
-        speak(`${t.name}! ${t.cheer}`);
+        openTeenie3DModal(id);
       }
     }
 
     function tapNextRoadTarget(id) {
       const t = getTeenie(id);
       SFX.pop();
-      speak(`다음에 만날 친구는 ${t.name}이야! 섬에서 5문제를 풀거나 하트 큐브 캐치로 바로 만나보자!`);
+      speak(`다음에 만날 친구는 ${t.name}이야! 섬에서 5문제를 풀거나 하트 큐브로 만나보자!`);
     }
 
     function renderAdventureRoadHTML(prog) {
       const metIds = state.unlockedTeeniepings || ['hatchuping'];
-      // Show recent met friends (all if <= 10, else first + last 9 so trail stays snappy)
       const shownMet = metIds.length <= 10 ? metIds : [metIds[0], ...metIds.slice(-9)];
       const unowned = TEENIEPINGS.filter(t => !metIds.includes(t.id));
       const nextTarget = unowned[0] || null;
-      const upcoming = unowned.slice(1, 4);
+      const upcoming = unowned.slice(1, 3);
 
       const parts = [];
       shownMet.forEach((id, i) => {
@@ -3801,7 +5037,7 @@
         parts.push(`
           <button class="road-node met ${isPartner ? 'current-partner' : ''}" onclick="tapRoadFriend('${t.id}')" title="${t.name}">
             <div class="road-stone">
-              <div style="width:62px; height:62px;">${renderTeenieSVG(t.id, isPartner ? 'excited' : 'happy', '', isPartner)}</div>
+              <div style="width:60px; height:60px;">${renderTeenieSVG(t.id, isPartner ? 'excited' : 'happy', '', isPartner)}</div>
             </div>
             <span class="road-node-name">${orderNum}. ${t.name}</span>
             <span class="road-node-sub">${isPartner ? '💖 함께중' : '✨ 만났어!'}</span>
@@ -3813,7 +5049,7 @@
         parts.push(`
           <button class="road-node next-target" id="roadNextTarget" onclick="tapNextRoadTarget('${nextTarget.id}')">
             <div class="road-stone">
-              <div style="width:58px; height:58px;">${renderTeenieSVG(nextTarget.id, 'happy', '', false)}</div>
+              <div style="width:56px; height:56px;">${renderTeenieSVG(nextTarget.id, 'happy', '', false)}</div>
               <span style="position:absolute; font-size:24px; font-weight:900; color:#fff; text-shadow:0 2px 6px rgba(140,14,72,0.7);">?</span>
             </div>
             <span class="road-node-name" style="color:var(--pink-600);">다음: ${nextTarget.name}</span>
@@ -3826,7 +5062,7 @@
         parts.push(`
           <button class="road-node locked" onclick="tapNextRoadTarget('${u.id}')">
             <div class="road-stone">
-              <div style="width:56px; height:56px;">${renderTeenieSVG(u.id, 'happy', '', false)}</div>
+              <div style="width:54px; height:54px;">${renderTeenieSVG(u.id, 'happy', '', false)}</div>
             </div>
             <span class="road-node-name" style="color:#9e7b8e;">#${u.num} ???</span>
             <span class="road-node-sub" style="color:#9e7b8e;">🔒 비밀친구</span>
@@ -3837,7 +5073,7 @@
       parts.push(`
         <button class="road-node" onclick="goTab('binder')">
           <div class="road-stone" style="background:linear-gradient(135deg,#fff,#ffd4eb);">
-            <span style="font-size:28px;">🧚‍♀️</span>
+            <span style="font-size:26px;">🧚‍♀️</span>
           </div>
           <span class="road-node-name" style="color:var(--pink-600);">102명 도감</span>
           <span class="road-node-sub">전체 보기 →</span>
@@ -3847,10 +5083,10 @@
         <section class="adventure-road-card" id="adventureRoadCard">
           <div class="road-head">
             <div class="road-title">
-              <span>🗺️ 나의 티니핑 만남 모험길</span>
-              <span class="star-mini-tag" style="background:#ffe4f2; color:var(--pink-600);">${prog.metCount} / ${TEENIEPINGS.length}명 만남</span>
+              <span>🗺️ 티니핑 만남 모험길</span>
+              <span class="star-mini-tag" style="background:#ffe4f2; color:var(--pink-600);">${prog.metCount} / ${TEENIEPINGS.length}명</span>
             </div>
-            <button class="cat-pill active" id="btnMapGacha" style="padding:6px 12px; font-size:12.5px;" onclick="openGachaCatch()">🎁 하트 큐브 캐치 (💖15)</button>
+            <button class="cat-pill active" id="btnMapGacha" style="padding:6px 12px; font-size:12.5px;" onclick="openGachaCatch()">🎁 친구 뽑기 (💖15)</button>
           </div>
           <div class="road-scroller" id="roadScroller">${parts.join('')}</div>
         </section>`;
@@ -3862,10 +5098,9 @@
       const prog = getKingdomProgress();
       const nextT = TEENIEPINGS.find(t => !state.unlockedTeeniepings.includes(t.id));
       const lines = [
-        p.cheer,
-        nextT ? `우리 왕국이 Lv.${prog.level}이 되었어! 조금만 더 놀면 "${nextT.name}" 친구를 만날 수 있어!` : `102명 티니핑 친구를 모두 만났어! 정말 대단해!`,
-        `각 섬마다 5세부터 9세까지 골라 무한으로 놀고, 어제까지 복습도 해보자, ${p.catchphrase}`,
-        `꾸미기 방에서 드레스·날개·펫친구까지 57종으로 예쁘게 꾸며줘!`
+        `안녕! 나는 ${p.name}이야! 오늘도 같이 놀자, ${p.catchphrase}`,
+        nextT ? `Lv.${prog.level} 왕국이 자라고 있어! 곧 ${nextT.name}을 만날 수 있어!` : `102명 티니핑 친구를 모두 만났어! 최고야!`,
+        `손가락으로 나를 빙글빙글 돌려보고 확대해 봐, ${p.catchphrase}`
       ];
       return lines[currentCheerIdx % lines.length];
     }
@@ -3876,8 +5111,7 @@
       const msg = getPartnerGreeting();
       const txt = document.getElementById('heroSpeechText');
       if (txt) txt.textContent = msg;
-      const svg = document.querySelector('#heroMascotBtn svg');
-      if (svg) { svg.classList.remove('bounce'); void svg.offsetWidth; svg.classList.add('bounce'); }
+      t3dCmd('hero3DCanvas', 'pose');
       speak(msg);
     }
 
@@ -3886,44 +5120,26 @@
       const prog = getKingdomProgress();
       const bgCls = getEquippedBgClass();
 
-      const cardsHTML = SECTIONS.map(sec => {
-        const m = SECTION_META[sec];
+      // Ultra-clean 5 big 1-tap picture-book tiles (Khan Academy Kids / Duolingo ABC style!)
+      const cardsHTML = SECTIONS.map((sec, idx) => {
         const age = state.sectionAges[sec] || 6;
         const yCount = getYesterdayHistory(sec).length;
+        const launchCode = sec === 'play' ? `startPlayZone('trace', false)` : `startEndlessSection('${sec}', false)`;
         return `
-          <div class="island-box ${m.cls}" id="section-${sec}">
-            <div class="island-top-row">
-              <div class="island-icon-box">${m.icon}</div>
-              <div class="island-info">
-                <div class="island-title-line">
-                  <h3 class="island-title">${m.title}</h3>
-                  <span class="star-mini-tag">⭐ ${state.stars[sec] || 0}</span>
-                </div>
-                <p class="island-sub">${m.subs[age]}</p>
-              </div>
-            </div>
-
-            <div class="sec-age-bar" role="group" aria-label="${m.title} 난이도 선택">
-              ${AGES.map(a => `
-                <button class="sec-age-btn ${age === a ? 'active' : ''}" id="age-${sec}-${a}" onclick="setSectionAge('${sec}', ${a})">${a}세</button>
-              `).join('')}
-            </div>
-
-            <div class="sec-actions">
-              <button class="sec-act-btn sec-act-start" id="start-${sec}" onclick="${sec === 'play' ? `startPlayZone('trace', false)` : `startEndlessSection('${sec}', false)`}">
-                <span>🚀 무한 시작</span>
-              </button>
-              <button class="sec-act-btn sec-act-review" id="review-${sec}" onclick="openSectionReview('${sec}')">
-                <span>🔁 복습하기</span>
-                <span class="rev-count-pill">${yCount}</span>
-              </button>
+          <div class="clean-island-card ci-${sec} ${idx === 4 ? 'span-wide' : ''}" id="section-${sec}" onclick="${launchCode}" role="button" tabindex="0">
+            <span class="ci-star-pill">⭐ ${state.stars[sec] || 0}</span>
+            ${renderIslandArtSVG(sec)}
+            <h3 class="ci-title">${CLEAN_ISLAND_TITLES[sec]}</h3>
+            <div class="ci-pill-row" onclick="event.stopPropagation()">
+              <button class="ci-mini-btn" id="ageBtn-${sec}" onclick="openAgePickerModal('${sec}')">${age}세 ▾</button>
+              <button class="ci-mini-btn ${yCount > 0 ? 'has-rev' : ''}" id="review-${sec}" onclick="openSectionReview('${sec}')">🔁 복습${yCount > 0 ? ` ${yCount}` : ''}</button>
             </div>
           </div>`;
       }).join('');
 
       const installBannerHTML = (deferredInstallPrompt && !installBannerDismissed && !isStandalonePWA()) ? `
         <div class="pwa-banner" id="pwaInstallBanner">
-          <span>📲 태블릿·폰에 <b>어플로 설치</b>하면 전체화면으로 편해요!</span>
+          <span>📲 홈 화면에 <b>앱 설치</b>하면 전체화면으로 편해요!</span>
           <div style="display:flex; gap:6px; flex-shrink:0;">
             <button class="cat-pill active" style="padding:6px 12px; font-size:12.5px;" onclick="triggerPwaInstall()">📲 설치</button>
             <button class="cat-pill" style="padding:6px 9px; font-size:12px;" onclick="installBannerDismissed=true; render();" aria-label="닫기">✕</button>
@@ -3937,47 +5153,49 @@
             <span class="lv-badge">👑 Lv.${prog.level} · ${prog.rankTitle}</span>
             <div class="xp-wrap">
               <div class="xp-label">
-                <span>✨ 왕국 성장 경험치</span>
-                <span>${prog.xpInLevel} / 100 XP (레벨업까지 ${prog.xpNeed})</span>
+                <span>✨ 왕국 성장</span>
+                <span>${prog.xpInLevel} / 100 XP</span>
               </div>
-              <div class="xp-track"><div class="xp-fill" style="width:${Math.max(6, prog.xpInLevel)}%;"></div></div>
+              <div class="xp-track"><div class="xp-fill" style="width:${Math.max(8, prog.xpInLevel)}%;"></div></div>
             </div>
           </div>
 
           <div class="hero-grid">
             <div class="mascot-stage">
-              <div class="speech-bubble" style="color:var(--berry-text);">
-                <p class="speech-text" id="heroSpeechText">${getPartnerGreeting()}</p>
-                <button class="speak-mini-btn" onclick="speak(document.getElementById('heroSpeechText').textContent)" aria-label="다시 듣기">🔊</button>
+              <div class="speech-bubble" style="color:var(--berry-text); padding:8px 12px;">
+                <p class="speech-text" id="heroSpeechText" style="font-size:14.5px;">${getPartnerGreeting()}</p>
+                <button class="speak-mini-btn" style="width:36px; height:36px; font-size:16px;" onclick="speak(document.getElementById('heroSpeechText').textContent)" aria-label="다시 듣기">🔊</button>
               </div>
-              <button class="mascot-btn" id="heroMascotBtn" onclick="tapMascot()" aria-label="파트너 인사하기">
-                ${renderTeenieSVG(p.id, 'happy')}
-              </button>
-              <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">
-                <span class="partner-name-tag">${p.icon} 파트너: ${p.name}</span>
-                <button class="partner-name-tag" style="background:#fff; color:var(--pink-600); border:2px solid #ffb5d8; cursor:pointer;" onclick="goTab('dressup')">🎀 꾸미기</button>
+
+              <div class="t3d-stage-wrap" id="hero3DWrap">
+                <span class="t3d-hint-badge">👆 360° 돌려봐요!</span>
+                <canvas id="hero3DCanvas" class="t3d-canvas" aria-label="${p.name} 3D 캐릭터"></canvas>
+              </div>
+
+              <div class="t3d-ctrl-bar">
+                <button class="t3d-ctrl-btn" onclick="t3dCmd('hero3DCanvas','zoomIn')" aria-label="확대">🔍+</button>
+                <button class="t3d-ctrl-btn" onclick="t3dCmd('hero3DCanvas','zoomOut')" aria-label="축소">🔍-</button>
+                <button class="t3d-ctrl-btn" onclick="t3dCmd('hero3DCanvas','backView')">↩️ 뒷모습</button>
+                <button class="t3d-ctrl-btn active" onclick="goTab('dressup')">🎀 3D 꾸미기</button>
               </div>
             </div>
+
             <div class="heart-tree-card" style="color:var(--berry-text);">
-              <div class="tree-title">🏰 내 핑크 왕국 (단계 ${prog.stageIdx}/6)</div>
+              <div class="tree-title">🏰 내 핑크 왕국 (${prog.stageIdx}/6단계)</div>
               ${renderKingdomWorldSVG(prog)}
               <div style="font-size:11.5px; font-weight:900; color:var(--pink-600); text-align:center;">${getNextStageHint(prog)}</div>
-              <div class="age-chip-row">
-                <span class="age-badge">⭐ 별 ${prog.totalStars}개</span>
-                <span class="age-badge">🔥 총 ${state.totalSolved}문제</span>
-              </div>
             </div>
           </div>
         </section>
 
+        <section class="clean-island-grid" aria-label="놀이 선택">${cardsHTML}</section>
+
         ${renderAdventureRoadHTML(prog)}
-
-        <div class="section-heading">
-          <h2>✨ 섬마다 5세~9세 선택 · 무한 학습 & 복습!</h2>
-        </div>
-
-        <section class="island-grid">${cardsHTML}</section>
       `;
+
+      requestAnimationFrame(() => {
+        mountTeenie3D('hero3DCanvas', p.id, { withDressup: true, showPedestal: true, onTap: tapMascot });
+      });
     }
 
     /* =====================================================================
@@ -4075,25 +5293,18 @@
       view.innerHTML = `
         <section class="game-container">
           <div class="game-header">
-            <button class="back-btn" id="btnStopQuiz" onclick="stopEndlessQuiz()">⏹️ 그만하기</button>
+            <button class="back-btn" id="btnStopQuiz" onclick="stopEndlessQuiz()">← 나가기</button>
             <div class="endless-status">
-              <span class="streak-pill ${g.isReview ? 'review-mode' : ''}">
-                ${g.isReview ? `🔁 복습(${g.reviewPool.length}개) · ${g.sessionSolved}성공` : `🔥 ${g.age}세 무한 · ${g.sessionSolved}성공`}
-              </span>
               <div class="heart-progress">${heartsHTML}</div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                ${!g.isReview
+                  ? `<button class="ci-mini-btn" style="height:26px; font-size:11.5px;" onclick="openAgePickerModal('${g.kind}')">${g.age}세 ▾</button>`
+                  : `<span class="streak-pill review-mode">🔁 ${q.reviewDate} 복습</span>`}
+                <span class="streak-pill">✨ ${g.sessionSolved}성공</span>
+              </div>
             </div>
             <button class="speak-mini-btn" onclick="speak(activeGame.question.speakText)" aria-label="문제 다시 듣기">🔊</button>
           </div>
-
-          ${!g.isReview ? `
-            <div class="ingame-age-row">
-              ${AGES.map(a => `<button class="ingame-age-chip ${g.age === a ? 'active' : ''}" onclick="setSectionAge('${g.kind}', ${a})">${a}세</button>`).join('')}
-            </div>
-          ` : `
-            <div style="text-align:center; font-size:12.5px; font-weight:900; color:#6a32c9;">
-              📅 ${q.reviewDate} (${q.age}세 단계)에 배웠던 내용 랜덤 복습 중!
-            </div>
-          `}
 
           <div class="quiz-body">
             <div class="quiz-left">
@@ -4114,7 +5325,7 @@
               </div>
 
               <div class="feedback-bar ${g.feedback ? g.feedback.type : ''}" id="feedbackBar">
-                ${g.feedback ? g.feedback.msg : '✨ 알맞은 카드를 톡! 눌러봐! (5개 맞히면 보너스 선물 💖)'}
+                ${g.feedback ? g.feedback.msg : '✨ 알맞은 카드를 톡! 눌러봐!'}
               </div>
             </div>
           </div>
@@ -4742,10 +5953,44 @@
       }, 900);
     }
 
+    function openTeenie3DModal(id) {
+      const t = getTeenie(id);
+      const isPartner = state.activePartner === id;
+      const rm = RARITY_META[t.rarity] || RARITY_META.common;
+      SFX.sparkle();
+      speak(`${t.name}! ${t.cheer}`);
+      showModal(`
+        <div class="modal-card">
+          <div style="display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:4px;">
+            <span class="rarity-tag ${rm.cls}">${rm.label}</span>
+            <span style="font-size:15px; font-weight:900; color:var(--pink-600);">#${t.num} ${t.icon} ${t.name}</span>
+          </div>
+          <div style="font-size:12.5px; font-weight:800; color:var(--berry-soft); margin-bottom:6px;">${t.title}</div>
+          <div class="t3d-stage-wrap" style="max-width:100%; height:245px; margin:0 auto 10px;">
+            <span class="t3d-hint-badge">👆 360° 돌려보고 확대해 봐요!</span>
+            <canvas id="modal3DCanvas" class="t3d-canvas" aria-label="${t.name} 3D 보기"></canvas>
+          </div>
+          <div class="t3d-ctrl-bar" style="margin-bottom:12px;">
+            <button class="t3d-ctrl-btn" onclick="t3dCmd('modal3DCanvas','zoomIn')">🔍+ 확대</button>
+            <button class="t3d-ctrl-btn" onclick="t3dCmd('modal3DCanvas','zoomOut')">🔍- 축소</button>
+            <button class="t3d-ctrl-btn" onclick="t3dCmd('modal3DCanvas','backView')">↩️ 뒷모습</button>
+            <button class="t3d-ctrl-btn" id="btnSpin_modal3DCanvas" onclick="t3dCmd('modal3DCanvas','autoSpin')">🔄 회전</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            ${!isPartner ? `<button class="jelly-btn jelly-pink" style="flex:1; font-size:15px;" onclick="setPartner('${t.id}', true)">💖 파트너로 함께 놀기</button>` : `<button class="jelly-btn jelly-pink" style="flex:1; font-size:15px;" onclick="closeModal(); goTab('dressup');">🎀 3D 꾸미러 가기</button>`}
+            <button class="back-btn" style="height:52px;" onclick="closeModal(); render();">닫기</button>
+          </div>
+        </div>
+      `);
+      requestAnimationFrame(() => {
+        mountTeenie3D('modal3DCanvas', t.id, { withDressup: isPartner, showPedestal: true, initialYaw: -0.2, initialZoom: 1.05, autoSpin: true, excited: true });
+      });
+    }
+
     function tapTeenieAvatar(id) {
       const t = getTeenie(id);
       if (!state.unlockedTeeniepings.includes(id)) { SFX.oops(); speak(`${t.name}을 만나려면 5문제를 풀거나 하트 보석 ${t.cost}개를 모아보자!`); return; }
-      SFX.sparkle(); speak(`${t.name}! ${t.cheer}`);
+      openTeenie3DModal(id);
     }
 
     function setPartner(id, fromModal = false) {
@@ -4789,10 +6034,10 @@
 
     function poseDressUp() {
       dressupMood = 'excited';
+      t3dCmd('dressup3DCanvas', 'pose');
       SFX.sparkle();
       launchConfetti(24);
       speak(`찰칵! ${getActivePartner().name} 반짝 포즈! 너무 예쁘지? ${getActivePartner().catchphrase}`);
-      render();
     }
 
     function renderDressupView(view) {
@@ -4804,21 +6049,30 @@
 
       view.innerHTML = `
         <div class="section-heading" style="flex-wrap:wrap; gap:8px;">
-          <h2>🎀 ${p.name} 마법 꾸미기 방</h2>
-          <span class="star-mini-tag" style="background:#fff; color:var(--pink-600); border:2px solid #ffb5d8;">✨ 보유 ${ownedCount}/${totalItems}종</span>
+          <h2>🎀 ${p.name} 3D 마법 꾸미기 방</h2>
+          <span class="star-mini-tag" style="background:#fff; color:var(--pink-600); border:2px solid #f6cde2;">✨ 보유 ${ownedCount}/${totalItems}종</span>
         </div>
         <section class="dressup-layout">
-          <div class="dressup-stage ${bgCls}" id="dressupStage">
-            <div style="width:212px; height:212px;">${renderTeenieSVG(p.id, dressupMood, 'bounce', true)}</div>
-            <div style="background:rgba(255,255,255,0.92); color:var(--pink-600); padding:5px 14px; border-radius:999px; font-size:14.5px; font-weight:900; box-shadow:0 3px 8px rgba(0,0,0,0.08);">
+          <div class="dressup-stage ${bgCls}" id="dressupStage" style="padding:12px 12px 14px; gap:8px;">
+            <div class="t3d-stage-wrap studio-lg">
+              <span class="t3d-hint-badge">👆 360° 드래그 회전 · 두 손가락 확대</span>
+              <canvas id="dressup3DCanvas" class="t3d-canvas" aria-label="${p.name} 3D 꾸미기 무대"></canvas>
+            </div>
+
+            <div style="background:rgba(255,255,255,0.94); color:var(--pink-600); padding:4px 13px; border-radius:999px; font-size:13.5px; font-weight:900; box-shadow:0 3px 8px rgba(0,0,0,0.07);">
               ${p.icon} ${p.name} · 💖 하트 보석 ${state.gems}개
             </div>
-            <div class="dressup-stage-tools">
-              <button class="cat-pill active" id="btnRandomDress" style="padding:7px 12px; font-size:12.5px;" onclick="randomDressUp()">🎲 랜덤 코디</button>
-              <button class="cat-pill" id="btnPoseDress" style="padding:7px 12px; font-size:12.5px;" onclick="poseDressUp()">📸 반짝 포즈!</button>
-              <button class="cat-pill" style="padding:7px 12px; font-size:12.5px;" onclick="goTab('binder')">🧚‍♀️ 친구 바꾸기</button>
+
+            <div class="t3d-ctrl-bar">
+              <button class="t3d-ctrl-btn" id="btn3dZoomIn" onclick="t3dCmd('dressup3DCanvas','zoomIn')">🔍+ 확대</button>
+              <button class="t3d-ctrl-btn" id="btn3dZoomOut" onclick="t3dCmd('dressup3DCanvas','zoomOut')">🔍- 축소</button>
+              <button class="t3d-ctrl-btn" id="btn3dBack" onclick="t3dCmd('dressup3DCanvas','backView')">↩️ 뒷모습</button>
+              <button class="t3d-ctrl-btn ${t3dPrefs.autoSpin ? 'active' : ''}" id="btnSpin_dressup3DCanvas" onclick="t3dCmd('dressup3DCanvas','autoSpin')">🔄 자동회전</button>
+              <button class="t3d-ctrl-btn active" id="btnRandomDress" onclick="randomDressUp()">🎲 랜덤</button>
+              <button class="t3d-ctrl-btn" id="btnPoseDress" onclick="poseDressUp()">📸 포즈</button>
             </div>
           </div>
+
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div class="dressup-cats" role="tablist" aria-label="꾸미기 카테고리">
               ${DRESSUP_CATS.map(c => `<button class="cat-pill ${dressupCategory === c.k ? 'active' : ''}" id="dcat-${c.k}" onclick="dressupCategory='${c.k}'; dressupMood='happy'; SFX.pop(); render();">${c.label}</button>`).join('')}
@@ -4827,10 +6081,11 @@
               ${items.map(item => {
                 const owned = state.ownedItems.includes(item.id);
                 const equipped = state.equipped[item.cat] === item.id;
+                const swBg = item.swatch || '#ffd8ec';
                 return `
                   <button class="dress-item ${equipped ? 'equipped' : ''}" id="ditem-${item.id}" onclick="tapDressItem('${item.id}')">
-                    <span style="font-size:34px;">${item.icon}</span>
-                    <span style="font-size:14px; font-weight:900;">${item.name}</span>
+                    <div class="item-swatch-badge" style="background:${swBg};">${item.icon}</div>
+                    <span style="font-size:14px; font-weight:900; color:var(--berry-text);">${item.name}</span>
                     <span style="font-size:12px; font-weight:900; padding:3px 10px; border-radius:999px; background:${equipped ? '#f64293' : owned ? '#ffe4f2' : '#fff3c4'}; color:${equipped ? '#fff' : owned ? '#d92374' : '#9c6200'};">
                       ${equipped ? '✨ 착용 중' : owned ? '착용하기' : `💖 ${item.cost}개`}
                     </span>
@@ -4839,6 +6094,14 @@
             </div>
           </div>
         </section>`;
+
+      requestAnimationFrame(() => {
+        mountTeenie3D('dressup3DCanvas', p.id, {
+          withDressup: true,
+          showPedestal: true,
+          excited: dressupMood === 'excited'
+        });
+      });
     }
 
     function tapDressItem(itemId) {
@@ -5400,7 +6663,7 @@
     /* =====================================================================
        12. PWA APP INSTALL & ZERO-REINSTALL OTA AUTO-UPDATE ENGINE
        ===================================================================== */
-    const APP_VERSION = '4.1.0';
+    const APP_VERSION = '4.2.0';
     let deferredInstallPrompt = null;
     let installBannerDismissed = false;
     let pwaStatusText = '';
