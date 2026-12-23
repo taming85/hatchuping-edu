@@ -1281,11 +1281,11 @@
 
       /* Compact Hero so Islands are immediately visible on 1280x800 */
       .hero-kingdom { padding: 12px 18px; border-radius: 26px; }
-      .hero-grid { grid-template-columns: 1.25fr 0.75fr; gap: 16px; }
+      .hero-grid { grid-template-columns: 1.12fr 0.88fr; gap: 16px; }
       .mascot-stage { flex-direction: row; justify-content: center; gap: 14px; }
       .mascot-btn { width: 132px; height: 132px; flex-shrink: 0; }
       .speech-bubble::after { display: none; }
-      .heart-tree-card { flex-direction: row; justify-content: space-around; padding: 10px 14px; }
+      .heart-tree-card { flex-direction: column; justify-content: center; padding: 10px 14px; gap: 5px; }
 
       /* Balanced 3+2 Landscape Island Grid */
       .island-grid { grid-template-columns: repeat(3, 1fr); gap: 13px; }
@@ -1317,6 +1317,229 @@
       .canvas-wrap { max-width: 100%; aspect-ratio: 4 / 3; max-height: 430px; }
       .memory-grid { max-width: 680px; gap: 12px; }
       .mem-card { aspect-ratio: 1 / 0.88; }
+    }
+
+    /* === Visual Kingdom Adventure Progression Map & XP Level Bar === */
+    .kingdom-level-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2.5px solid #fff;
+      border-radius: 20px;
+      padding: 8px 13px;
+      box-shadow: 0 4px 12px rgba(246, 66, 147, 0.14);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .lv-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #ff7eb9, #f64293);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 #be1c66;
+    }
+    .xp-wrap {
+      flex: 1;
+      min-width: 140px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .xp-track {
+      width: 100%;
+      height: 13px;
+      border-radius: 999px;
+      background: #ffe0f0;
+      border: 2px solid #fff;
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(217, 35, 116, 0.14);
+    }
+    .xp-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff85bf 0%, #ffd859 55%, #5be0b5 100%);
+      transition: width 0.5s cubic-bezier(.34,1.56,.64,1);
+    }
+    .xp-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--berry-soft);
+    }
+
+    /* Illustrated Winding Adventure Road (Encounter Trail) */
+    .adventure-road-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 3px solid #fff;
+      border-radius: 26px;
+      padding: 12px 14px 14px;
+      box-shadow: 0 8px 20px rgba(246, 66, 147, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .road-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .road-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--pink-600);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .road-scroller {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 12px 8px 10px;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      scrollbar-width: thin;
+      background:
+        radial-gradient(circle at 20% 20%, #fff7fb 0%, transparent 45%),
+        linear-gradient(180deg, #ffeef7 0%, #ffd8ec 100%);
+      border-radius: 20px;
+      border: 2.5px dashed #ffb5d8;
+    }
+    .road-node {
+      flex-shrink: 0;
+      width: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      position: relative;
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      font-family: inherit;
+    }
+    .road-node:nth-child(4n+1) { transform: translateY(-4px); }
+    .road-node:nth-child(4n+3) { transform: translateY(4px); }
+    .road-stone {
+      width: 66px;
+      height: 66px;
+      margin-bottom: 3px;
+      border-radius: 50%;
+      border: 3.5px solid #fff;
+      background: linear-gradient(180deg, #fff 0%, #ffe0f0 100%);
+      box-shadow: 0 5px 0 #f09ac6, 0 6px 12px rgba(246, 66, 147, 0.2);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .road-node.met .road-stone {
+      background: linear-gradient(180deg, #fffdf4 0%, #ffe699 100%);
+      box-shadow: 0 5px 0 #e0a319, 0 6px 14px rgba(255, 183, 43, 0.28);
+    }
+    .road-node.current-partner .road-stone {
+      border-color: #ff479b;
+      box-shadow: 0 0 0 4px rgba(255, 111, 181, 0.35), 0 5px 0 #d92374;
+    }
+    @keyframes pulseStone {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+    .road-node.next-target .road-stone {
+      background: linear-gradient(180deg, #ff99cc 0%, #f64293 100%);
+      animation: pulseStone 1.3s ease-in-out infinite;
+      box-shadow: 0 5px 0 #be1c66;
+    }
+    .road-node.next-target .road-stone svg { filter: brightness(0.16) opacity(0.5); }
+    .road-node.locked .road-stone {
+      background: #f0dfe8;
+      box-shadow: 0 4px 0 #ccb3c1;
+    }
+    .road-node.locked .road-stone svg { filter: brightness(0.18) opacity(0.28); }
+    .road-connector {
+      flex-shrink: 0;
+      width: 22px;
+      height: 6px;
+      border-radius: 999px;
+      background: #ffc0df;
+    }
+    .road-connector.lit {
+      background: linear-gradient(90deg, #ff85bf, #ffd447);
+    }
+    .road-node-name {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--berry-text);
+      white-space: nowrap;
+      max-width: 86px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .road-node-sub {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--pink-600);
+      white-space: nowrap;
+    }
+
+    /* Rarity & Region Pills for 102 Teenieping Binder */
+    .region-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 2px 6px;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+    }
+    .rarity-tag {
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .rarity-royal { background: linear-gradient(135deg, #ffe270, #ff99cc); color: #6b1d3d; }
+    .rarity-rare { background: #e8dcff; color: #6732c4; }
+    .rarity-common { background: #fff; color: var(--pink-600); }
+
+    /* Powerful Dress-Up Studio Backdrops */
+    .stage-bg-pinkcloud { background: radial-gradient(circle at 50% 42%, #fff 0%, #ffd8ec 68%, #ffb7dc 100%) !important; }
+    .stage-bg-castle { background: radial-gradient(circle at 50% 25%, #fff5cc 0%, #ffc8e6 52%, #d8a6ff 100%) !important; }
+    .stage-bg-cafe { background: radial-gradient(circle at 50% 35%, #fffaf2 0%, #ffd4dd 58%, #ff9eb5 100%) !important; }
+    .stage-bg-starlight { background: radial-gradient(circle at 50% 32%, #59338c 0%, #371c63 62%, #231042 100%) !important; color: #fff !important; }
+    .stage-bg-sakura { background: linear-gradient(180deg, #ffe3f1 0%, #fff4f9 55%, #ffc0df 100%) !important; }
+    .stage-bg-rainbow { background: linear-gradient(135deg, #ffd1e8 0%, #fff0b3 35%, #c5f7e6 68%, #c7e5ff 100%) !important; }
+
+    .dressup-stage-tools {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+    .gacha-cube-anim {
+      font-size: 74px;
+      display: inline-block;
+      animation: cubeShake 0.55s ease-in-out infinite;
+    }
+    @keyframes cubeShake {
+      0%, 100% { transform: rotate(-8deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.12); }
     }
   </style>
 </head>
@@ -1413,8 +1636,8 @@
       history: { hangul: [], math: [], clock: [], life: [], play: [] },
       unlockedTeeniepings: ['hatchuping'],
       activePartner: 'hatchuping',
-      ownedItems: ['hat_none', 'hat_ribbon', 'face_none', 'wand_none', 'wand_heart', 'aura_none'],
-      equipped: { hat: 'hat_ribbon', face: 'face_none', wand: 'wand_heart', aura: 'aura_none' },
+      ownedItems: ['hat_none', 'hat_ribbon', 'dress_none', 'wing_none', 'face_none', 'wand_none', 'wand_heart', 'aura_none', 'pet_none', 'bg_pinkcloud'],
+      equipped: { hat: 'hat_ribbon', dress: 'dress_none', wing: 'wing_none', face: 'face_none', wand: 'wand_heart', aura: 'aura_none', pet: 'pet_none', bg: 'bg_pinkcloud' },
       totalSolved: 0
     };
 
@@ -1423,9 +1646,11 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
         const p = JSON.parse(raw);
+        const mergedOwned = Array.from(new Set([...DEFAULT_STATE.ownedItems, ...(p.ownedItems || [])]));
         return {
           ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
           ...p,
+          ownedItems: mergedOwned,
           sectionAges: { ...DEFAULT_STATE.sectionAges, ...(p.sectionAges || {}) },
           stars: { ...DEFAULT_STATE.stars, ...(p.stars || {}) },
           stats: { ...DEFAULT_STATE.stats, ...(p.stats || {}) },
@@ -1482,62 +1707,188 @@
     let currentTab = 'map';
     let activeGame = null;
     let dressupCategory = 'hat';
+    let binderRegion = 'r1';
 
     /* =====================================================================
-       2. 16 COLLECTIBLE TEENIEPING CHARACTERS
+       2. 102 COLLECTIBLE TEENIEPING CHARACTERS (6 MAGICAL REGIONS x 17 = 102!)
        ===================================================================== */
-    const TEENIEPINGS = [
-      { id:'hatchuping', name:'하츄핑', title:'사랑의 핑크 요정', catchphrase:'츄~', icon:'💖', cost:0,
-        hair1:'#ff99cc', hair2:'#ff5ca8', dress1:'#ff88c2', dress2:'#f64293', eye:'#d92678', accent:'#ffd966',
-        hairStyle:'heartBuns', cheer:'안녕! 오늘도 사랑 가득하게 놀아보자, 츄!' },
-      { id:'mallangping', name:'말랑핑', title:'폭신한 젤리 요정', catchphrase:'말랑~', icon:'☁️', cost:12,
-        hair1:'#ffb8df', hair2:'#ff85c8', dress1:'#fff1f8', dress2:'#ff9ed4', eye:'#e04f9a', accent:'#99f0d4',
-        hairStyle:'fluffyEars', cheer:'말랑말랑 기분 좋아! 함께 한글 놀이 하자, 말랑!' },
-      { id:'tosilping', name:'토실핑', title:'복숭아 토끼 요정', catchphrase:'토실~', icon:'🍑', cost:14,
-        hair1:'#ffc4b8', hair2:'#ff8a80', dress1:'#ffe0d6', dress2:'#ff7d8a', eye:'#d84a62', accent:'#ffe169',
-        hairStyle:'bunnyTwin', cheer:'토실토실 귀여운 내가 응원할게, 토실!' },
-      { id:'shashaping', name:'샤샤핑', title:'달콤 아이스크림 요정', catchphrase:'샤샤~', icon:'🍦', cost:16,
-        hair1:'#ffe0ef', hair2:'#ff99c8', dress1:'#9bf0da', dress2:'#4cd3b2', eye:'#29a385', accent:'#ff7eb9',
-        hairStyle:'swirlCone', cheer:'아이스크림처럼 달콤하고 시원하게 맞혀봐, 샤샤!' },
-      { id:'posilping', name:'포실핑', title:'솜사탕 구름 요정', catchphrase:'포실~', icon:'🧁', cost:18,
-        hair1:'#e4c7ff', hair2:'#be8cff', dress1:'#f4e6ff', dress2:'#c58cff', eye:'#864cd9', accent:'#ff94c8',
-        hairStyle:'cloudPuff', cheer:'솜사탕처럼 포실포실 즐거운 마법이야, 포실!' },
-      { id:'chorongping', name:'초롱핑', title:'반짝 별빛 요정', catchphrase:'초롱~', icon:'⭐', cost:18,
-        hair1:'#fff099', hair2:'#ffc93c', dress1:'#ffe88a', dress2:'#ff9e44', eye:'#d67800', accent:'#ff69b4',
-        hairStyle:'starTwin', cheer:'눈을 초롱초롱 반짝이며 찾아보자, 초롱!' },
-      { id:'bitnaping', name:'빛나핑', title:'보석 티아라 요정', catchphrase:'빛나~', icon:'✨', cost:20,
-        hair1:'#ffd4eb', hair2:'#f66bb1', dress1:'#ffe680', dress2:'#f64293', eye:'#c42b7c', accent:'#fff4a3',
-        hairStyle:'royalCurl', cheer:'보석처럼 반짝반짝 빛나는 정답이야, 빛나!' },
-      { id:'banggeulping', name:'방글핑', title:'행복 미소 요정', catchphrase:'방글~', icon:'😊', cost:20,
-        hair1:'#ffb399', hair2:'#ff6f61', dress1:'#ffd6c2', dress2:'#ff708d', eye:'#cf3c4f', accent:'#ffe169',
-        hairStyle:'heartBuns', cheer:'방글방글 웃으면 모든 문제가 쉬워져, 방글!' },
-      { id:'mideoping', name:'믿어핑', title:'파란 하늘 요정', catchphrase:'믿어~', icon:'🩵', cost:22,
-        hair1:'#a8e0ff', hair2:'#56b4f5', dress1:'#d9f2ff', dress2:'#4aa3eb', eye:'#1e76c2', accent:'#ffd966',
-        hairStyle:'cloudPuff', cheer:'난 네가 척척 해낼 거라고 믿어, 믿어!' },
-      { id:'joaping', name:'조아핑', title:'딸기 리본 요정', catchphrase:'조아~', icon:'🍓', cost:22,
-        hair1:'#ff9eb5', hair2:'#f24c7c', dress1:'#ffd1de', dress2:'#e8386b', eye:'#b81d4d', accent:'#7ce8c4',
-        hairStyle:'bunnyTwin', cheer:'너랑 함께 공부하는 게 제일 좋아, 조아!' },
-      { id:'kkuraeping', name:'꾸래핑', title:'눈꽃 얼음 요정', catchphrase:'꾸래~', icon:'❄️', cost:24,
-        hair1:'#d6f5ff', hair2:'#80d4f7', dress1:'#eefbff', dress2:'#6dc4f0', eye:'#2b88ba', accent:'#ff94c8',
-        hairStyle:'royalCurl', cheer:'그래그래, 정말 잘하고 있어! 꾸래!' },
-      { id:'nanaping', name:'나나핑', title:'햇살 자신감 요정', catchphrase:'나나~', icon:'☀️', cost:24,
-        hair1:'#ffd080', hair2:'#ff9944', dress1:'#ffebc2', dress2:'#ff7a59', eye:'#cc5200', accent:'#ff69b4',
-        hairStyle:'starTwin', cheer:'나나! 오늘의 최고 주인공은 바로 너야, 나나!' },
-      { id:'soljjiping', name:'솔찌핑', title:'네잎클로버 요정', catchphrase:'솔찌~', icon:'🍀', cost:26,
-        hair1:'#a8f0cf', hair2:'#45cfa0', dress1:'#dffcf0', dress2:'#2eb88a', eye:'#15825d', accent:'#ffd966',
-        hairStyle:'fluffyEars', cheer:'솔직히 말해서 넌 정말 천재야, 솔찌!' },
-      { id:'saekomping', name:'새콤핑', title:'레몬 셔벗 요정', catchphrase:'새콤~', icon:'🍋', cost:26,
-        hair1:'#fff399', hair2:'#f7c931', dress1:'#fff8cc', dress2:'#ff85b3', eye:'#c48f00', accent:'#ff5ca8',
-        hairStyle:'swirlCone', cheer:'새콤상큼하게 머리가 맑아지는 기분, 새콤!' },
-      { id:'dalkomping', name:'달콤핑', title:'롤리팝 캔디 요정', catchphrase:'달콤~', icon:'🍭', cost:28,
-        hair1:'#ffa8d8', hair2:'#ff5eb5', dress1:'#ffe0f2', dress2:'#ff70be', eye:'#cc2988', accent:'#80e8d0',
-        hairStyle:'heartBuns', cheer:'사탕처럼 달콤한 칭찬을 듬뿍 줄게, 달콤!' },
-      { id:'haengunping', name:'행운핑', title:'로열 벚꽃 여왕', catchphrase:'행운~', icon:'🌸', cost:32,
-        hair1:'#ffc2e2', hair2:'#ff4f9d', dress1:'#fff0f8', dress2:'#d92374', eye:'#b2165c', accent:'#ffd859',
-        hairStyle:'royalCurl', cheer:'언제나 반짝이는 행운이 너와 함께할 거야, 행운!' }
+    const TEENIEPING_REGIONS = [
+      { id: 'owned', label: '✨ 만난 친구', icon: '💖' },
+      { id: 'r1', label: '1. 로열 하트', icon: '👑' },
+      { id: 'r2', label: '2. 디저트 마을', icon: '🍓' },
+      { id: 'r3', label: '3. 보석 궁전', icon: '💎' },
+      { id: 'r4', label: '4. 꽃요정 정원', icon: '🌸' },
+      { id: 'r5', label: '5. 별빛 하늘성', icon: '🌟' },
+      { id: 'r6', label: '6. 음악·놀이숲', icon: '🎵' }
     ];
+
+    const TP_PALETTES = [
+      ['#ff99cc','#ff5ca8','#ff88c2','#f64293','#d92678','#ffd966'], // 0 하츄 핑크
+      ['#ffb8df','#ff85c8','#fff1f8','#ff9ed4','#e04f9a','#99f0d4'], // 1 말랑 젤리핑크
+      ['#ffc4b8','#ff8a80','#ffe0d6','#ff7d8a','#d84a62','#ffe169'], // 2 토실 복숭아
+      ['#ffe0ef','#ff99c8','#9bf0da','#4cd3b2','#29a385','#ff7eb9'], // 3 샤샤 민트핑크
+      ['#e4c7ff','#be8cff','#f4e6ff','#c58cff','#864cd9','#ff94c8'], // 4 포실 라벤더
+      ['#fff099','#ffc93c','#ffe88a','#ff9e44','#d67800','#ff69b4'], // 5 초롱 레몬골드
+      ['#ffd4eb','#f66bb1','#ffe680','#f64293','#c42b7c','#fff4a3'], // 6 빛나 로열골드
+      ['#ffb399','#ff6f61','#ffd6c2','#ff708d','#cf3c4f','#ffe169'], // 7 방글 코랄
+      ['#a8e0ff','#56b4f5','#d9f2ff','#4aa3eb','#1e76c2','#ffd966'], // 8 믿어 스카이블루
+      ['#ff9eb5','#f24c7c','#ffd1de','#e8386b','#b81d4d','#7ce8c4'], // 9 조아 베리레드
+      ['#d6f5ff','#80d4f7','#eefbff','#6dc4f0','#2b88ba','#ff94c8'], // 10 꾸래 눈꽃아이스
+      ['#ffd080','#ff9944','#ffebc2','#ff7a59','#cc5200','#ff69b4'], // 11 나나 선샤인
+      ['#a8f0cf','#45cfa0','#dffcf0','#2eb88a','#15825d','#ffd966'], // 12 솔찌 클로버민트
+      ['#ffa8d8','#ff5eb5','#ffe0f2','#ff70be','#cc2988','#80e8d0'], // 13 달콤 캔디핑크
+      ['#ffc2e2','#ff4f9d','#fff0f8','#d92374','#b2165c','#ffd859'], // 14 행운 로열벚꽃
+      ['#c9b8ff','#8a6bf2','#ede8ff','#7d5be8','#5634bd','#ff94c8']  // 15 별빛 바이올렛
+    ];
+
+    const TP_HAIR_STYLES = ['heartBuns','fluffyEars','bunnyTwin','swirlCone','cloudPuff','starTwin','royalCurl','twinTails','bobWave','crownBraids'];
+
+    // [id, name, title, catchphrase, icon, region, paletteIdx, hairStyle, rarity, cost]
+    const TEENIEPING_SPECS = [
+      // === Region 1: 로열 하트 왕국 (1~17) ===
+      ['hatchuping','하츄핑','사랑의 핑크 요정','츄~','💖','r1',0,'heartBuns','royal',0],
+      ['mallangping','말랑핑','폭신한 젤리 요정','말랑~','☁️','r1',1,'fluffyEars','royal',12],
+      ['tosilping','토실핑','복숭아 토끼 요정','토실~','🍑','r1',2,'bunnyTwin','rare',14],
+      ['shashaping','샤샤핑','달콤 아이스크림 요정','샤샤~','🍦','r1',3,'swirlCone','royal',15],
+      ['posilping','포실핑','솜사탕 구름 요정','포실~','🧁','r1',4,'cloudPuff','royal',15],
+      ['baroping','바로핑','올바른 책 요정','바로~','📘','r1',8,'bobWave','royal',16],
+      ['ajaping','아자핑','용기 씩씩 요정','아자~','🔥','r1',11,'starTwin','royal',16],
+      ['chachaping','차차핑','희망 꽃물 요정','차차~','🌷','r1',12,'twinTails','royal',16],
+      ['laraping','라라핑','즐거움 노래 요정','라라~','🎤','r1',15,'royalCurl','royal',16],
+      ['haeping','해핑','행복 비눗방울 요정','해핑~','🫧','r1',5,'cloudPuff','royal',18],
+      ['joaping','조아핑','딸기 친절 요정','조아~','🍓','r1',9,'bunnyTwin','royal',18],
+      ['banggeulping','방글핑','행복 미소 요정','방글~','😊','r1',7,'heartBuns','royal',18],
+      ['mideoping','믿어핑','파란 믿음 요정','믿어~','🩵','r1',8,'cloudPuff','royal',18],
+      ['nanaping','나나핑','햇살 자신감 요정','나나~','☀️','r1',11,'starTwin','royal',20],
+      ['soljjiping','솔찌핑','네잎클로버 요정','솔찌~','🍀','r1',12,'fluffyEars','royal',20],
+      ['kkuraeping','꾸래핑','눈꽃 평화 요정','꾸래~','❄️','r1',10,'royalCurl','royal',20],
+      ['haengunping','행운핑','로열 벚꽃 여왕','행운~','🌸','r1',14,'crownBraids','royal',28],
+
+      // === Region 2: 달콤 디저트 마을 (18~34) ===
+      ['saekomping','새콤핑','레몬 셔벗 요정','새콤~','🍋','r2',5,'swirlCone','rare',16],
+      ['dalkomping','달콤핑','롤리팝 캔디 요정','달콤~','🍭','r2',13,'heartBuns','rare',16],
+      ['candyping','캔디핑','알록달록 사탕 요정','캔디~','🍬','r2',1,'twinTails','common',14],
+      ['muffinping','머핀핑','초코칩 머핀 요정','머핀~','🧁','r2',7,'cloudPuff','common',14],
+      ['puddingping','푸딩핑','탱글 카라멜 요정','푸딩~','🍮','r2',5,'fluffyEars','common',14],
+      ['macaronping','마카롱핑','프랑스 마카롱 요정','마카~','🎀','r2',13,'bobWave','rare',18],
+      ['waffleping','와플핑','바삭 꿀와플 요정','와플~','🧇','r2',11,'swirlCone','common',14],
+      ['lolliping','롤리핑','빙글 막대사탕 요정','롤리~','🍥','r2',0,'bunnyTwin','common',14],
+      ['jellyping','젤리핑','말캉 곰젤리 요정','젤리~','🧸','r2',2,'fluffyEars','common',14],
+      ['yogurtping','요거핑','상큼 요거트 요정','요거~','🥛','r2',10,'cloudPuff','common',14],
+      ['chouxping','슈크림핑','달달 슈크림 요정','슈크~','🥐','r2',5,'royalCurl','rare',18],
+      ['donutping','도넛핑','딸기 글레이즈 요정','도넛~','🍩','r2',9,'heartBuns','common',15],
+      ['berryping','베리핑','산딸기 생크림 요정','베리~','🫐','r2',15,'twinTails','rare',18],
+      ['peachping','피치핑','말랑 백도 요정','피치~','🍑','r2',2,'bobWave','common',15],
+      ['melonping','멜론핑','달콤 멜론빵 요정','멜론~','🍈','r2',12,'cloudPuff','common',15],
+      ['chocoping','초코핑','따뜻 코코아 요정','초코~','🍫','r2',7,'crownBraids','rare',18],
+      ['cottonping','솜사탕핑','구름 솜사탕 공주','솜사~','🍧','r2',1,'cloudPuff','royal',24],
+
+      // === Region 3: 반짝 보석 궁전 (35~51) ===
+      ['bitnaping','빛나핑','보석 티아라 요정','빛나~','✨','r3',6,'royalCurl','royal',20],
+      ['chorongping','초롱핑','반짝 눈빛 요정','초롱~','⭐','r3',5,'starTwin','royal',20],
+      ['ppanjjakping','빤짝핑','미러볼 스파클 요정','빤짝~','💫','r3',10,'crownBraids','royal',20],
+      ['rubyping','루비핑','붉은 루비 보석 요정','루비~','❤️','r3',9,'heartBuns','rare',18],
+      ['sapphiping','사파핑','푸른 사파이어 요정','사파~','💙','r3',8,'royalCurl','rare',18],
+      ['emeping','에메핑','초록 에메랄드 요정','에메~','💚','r3',12,'twinTails','rare',18],
+      ['pearlping','진주핑','바다 진주 목걸이 요정','진주~','🫧','r3',10,'bobWave','rare',18],
+      ['crystalping','크리스핑','투명 수정 궁전 요정','크리~','🔮','r3',4,'crownBraids','rare',20],
+      ['diaping','다이아핑','무지개 다이아몬드 요정','다이아~','💎','r3',10,'starTwin','royal',26],
+      ['goldping','골드핑','황금빛 열쇠 요정','골드~','🔑','r3',5,'royalCurl','rare',20],
+      ['silverping','실버핑','은빛 달거울 요정','실버~','🪞','r3',10,'bobWave','common',16],
+      ['opalping','오팔핑','일곱빛깔 오팔 요정','오팔~','🌈','r3',3,'cloudPuff','rare',20],
+      ['amethystping','자수핑','보라 자수정 요정','자수~','💜','r3',15,'twinTails','rare',18],
+      ['pinkgemping','핑크젬핑','분홍 보석함 요정','핑크~','🩷','r3',0,'heartBuns','royal',24],
+      ['heartgemping','하트젬핑','사랑 보석 마법사','하트~','💝','r3',14,'crownBraids','royal',26],
+      ['tiaraping','티아라핑','반짝 왕관 수호자','티아~','👑','r3',6,'royalCurl','royal',26],
+      ['princessping','왕관핑','로열 보석 여왕','왕관~','👸','r3',14,'crownBraids','royal',30],
+
+      // === Region 4: 숲속 꽃요정 정원 (52~68) ===
+      ['sakuraping','벚꽃핑','분홍 벚꽃잎 요정','벚꽃~','🌸','r4',0,'twinTails','royal',22],
+      ['roseping','장미핑','향기 장미 공주','장미~','🌹','r4',9,'royalCurl','rare',18],
+      ['tulipping','튤립핑','알록달록 튤립 요정','튤립~','🌷','r4',2,'bobWave','common',14],
+      ['sunflowerping','해바핑','해바라기 웃음 요정','해바~','🌻','r4',5,'starTwin','common',14],
+      ['cloverping','클로버핑','행운 네잎풀 요정','클로~','🍀','r4',12,'fluffyEars','rare',18],
+      ['butterflyping','나비핑','팔랑 나비날개 요정','나비~','🦋','r4',4,'twinTails','rare',18],
+      ['beeping','꿀벌핑','달콤 꿀단지 요정','꿀벌~','🐝','r4',5,'bunnyTwin','common',14],
+      ['forestping','숲속핑','초록 나뭇잎 요정','숲속~','🌿','r4',12,'cloudPuff','common',14],
+      ['dewping','이슬핑','아침 풀잎 이슬 요정','이슬~','💧','r4',8,'bobWave','common',14],
+      ['sproutping','새싹핑','무럭무럭 새싹 요정','새싹~','🌱','r4',12,'swirlCone','common',14],
+      ['petalping','꽃잎핑','바람 꽃비 요정','꽃잎~','🌺','r4',13,'heartBuns','rare',18],
+      ['scentping','향기핑','꽃향기 퍼퓸 요정','향기~','💐','r4',1,'royalCurl','rare',18],
+      ['breezeping','바람핑','산들 봄바람 요정','바람~','🍃','r4',3,'twinTails','common',15],
+      ['sunlightping','햇살핑','따스한 아침햇살 요정','햇살~','🌤️','r4',11,'starTwin','rare',18],
+      ['ladybugping','무당핑','빨간 점박이 요정','무당~','🐞','r4',7,'bobWave','common',14],
+      ['squirrelping','다람핑','도토리 숲속 요정','다람~','🐿️','r4',11,'fluffyEars','common',14],
+      ['bunnyping','토끼핑','깡충 핑크토끼 요정','토끼~','🐰','r4',1,'bunnyTwin','royal',24],
+
+      // === Region 5: 별빛 하늘 성 (69~85) ===
+      ['starlightping','별빛핑','반짝 은하별 요정','별빛~','🌟','r5',5,'starTwin','royal',24],
+      ['moonlightping','달빛핑','초승달 자장가 요정','달빛~','🌙','r5',15,'royalCurl','royal',24],
+      ['galaxyping','은하핑','보랏빛 은하수 요정','은하~','🌌','r5',15,'crownBraids','royal',26],
+      ['cometping','혜성핑','꼬리별 스피드 요정','혜성~','☄️','r5',8,'twinTails','rare',18],
+      ['cloudping','구름핑','뭉게 하늘구름 요정','구름~','☁️','r5',10,'cloudPuff','common',14],
+      ['rainbowping','무지개핑','일곱빛 다리 요정','무지~','🌈','r5',3,'heartBuns','royal',24],
+      ['auroraping','오로라핑','신비 오로라 커튼 요정','오로~','🌠','r5',4,'royalCurl','royal',26],
+      ['angelping','천사핑','하얀 날개 수호천사','천사~','👼','r5',1,'crownBraids','royal',26],
+      ['dreamping','꿈빛핑','예쁜 꿈나라 요정','꿈빛~','💤','r5',4,'cloudPuff','rare',18],
+      ['wishping','소원핑','별똥별 소원 요정','소원~','🪄','r5',6,'starTwin','royal',24],
+      ['meteorping','유성핑','반짝 별비 요정','유성~','✨','r5',5,'twinTails','rare',18],
+      ['solping','태양핑','찬란한 해님 요정','태양~','🌞','r5',11,'starTwin','rare',20],
+      ['sunsetping','노을핑','분홍 저녁노을 요정','노을~','🌅','r5',2,'bobWave','rare',18],
+      ['snowflakeping','눈꽃핑','하얀 겨울눈꽃 요정','눈꽃~','❄️','r5',10,'royalCurl','rare',20],
+      ['sparkping','번개핑','짜릿 반짝번개 요정','번개~','⚡','r5',5,'swirlCone','common',16],
+      ['raindropping','빗방울핑','톡톡 핑크우산 요정','빗방~','☔','r5',8,'fluffyEars','common',15],
+      ['dawnping','새벽핑','여명 핑크하늘 요정','새벽~','🌸','r5',13,'crownBraids','royal',24],
+
+      // === Region 6: 신나는 놀이·음악 숲 (86~102) ===
+      ['balletping','발레핑','빙글 발레리나 요정','발레~','🩰','r6',0,'heartBuns','royal',22],
+      ['songping','노래핑','맑은 멜로디 요정','노래~','🎶','r6',13,'twinTails','rare',18],
+      ['pianoping','피아노핑','도레미 건반 요정','피아~','🎹','r6',4,'bobWave','rare',18],
+      ['harpping','하프핑','황금 하프 연주 요정','하프~','🎵','r6',5,'royalCurl','rare',20],
+      ['danceping','춤춰핑','신나는 댄스 요정','춤춰~','💃','r6',7,'starTwin','common',15],
+      ['artping','그림핑','무지개 물감 화가 요정','그림~','🎨','r6',3,'fluffyEars','rare',18],
+      ['storyping','동화핑','신비 동화책 요정','동화~','📖','r6',8,'bobWave','rare',18],
+      ['magicping','마술핑','깜짝 마술모자 요정','마술~','🎩','r6',15,'swirlCone','rare',20],
+      ['ribbonping','리본핑','왕리본 패션 요정','리본~','🎀','r6',0,'bunnyTwin','royal',22],
+      ['balloonping','풍선핑','둥실 하트풍선 요정','풍선~','🎈','r6',9,'cloudPuff','common',14],
+      ['bubbleping','버블핑','방울 비눗방울 요정','버블~','🫧','r6',10,'fluffyEars','common',14],
+      ['giftping','선물핑','깜짝 선물상자 요정','선물~','🎁','r6',7,'heartBuns','rare',18],
+      ['partyping','파티핑','폭죽 생일파티 요정','파티~','🎉','r6',11,'starTwin','rare',18],
+      ['smileping','웃음핑','하하호호 웃음 요정','웃음~','😄','r6',2,'bunnyTwin','common',15],
+      ['braveping','용기핑','씩씩한 기사 요정','용기~','🛡️','r6',8,'crownBraids','rare',20],
+      ['wiseping','지혜핑','똑똑한 박사 요정','지혜~','🦉','r6',4,'bobWave','rare',20],
+      ['queenping','여왕핑','102번째 전설의 여왕','여왕~','👑','r6',14,'crownBraids','royal',35]
+    ];
+
+    const TEENIEPINGS = TEENIEPING_SPECS.map((s, idx) => {
+      const [id, name, title, catchphrase, icon, region, palIdx, hairStyle, rarity, cost] = s;
+      const pal = TP_PALETTES[palIdx % TP_PALETTES.length];
+      return {
+        num: idx + 1, id, name, title, catchphrase, icon, region, rarity, cost,
+        hair1: pal[0], hair2: pal[1], dress1: pal[2], dress2: pal[3], eye: pal[4], accent: pal[5],
+        hairStyle,
+        cheer: `안녕! 나는 ${title} ${name}이야! 오늘도 재미있게 놀아보자, ${catchphrase}`
+      };
+    });
+
     function getTeenie(id) { return TEENIEPINGS.find(t => t.id === id) || TEENIEPINGS[0]; }
     function getActivePartner() { return getTeenie(state.activePartner); }
+
+    // === Kingdom Level & Visual Evolution Calculator ===
+    function getKingdomProgress() {
+      const totalStars = Object.values(state.stars || {}).reduce((a, b) => a + b, 0);
+      const metCount = (state.unlockedTeeniepings || []).length;
+      const xp = (state.totalSolved || 0) * 12 + totalStars * 25 + Math.max(0, metCount - 1) * 35;
+      const level = Math.floor(xp / 100) + 1;
+      const xpInLevel = xp % 100;
+      let rankTitle = '🌱 핑크 새싹 마을', stageIdx = 1;
+      if (level >= 15) { rankTitle = '👑 이모션 킹덤 레전드'; stageIdx = 6; }
+      else if (level >= 10) { rankTitle = '🌌 별빛 구름 궁전'; stageIdx = 5; }
+      else if (level >= 7) { rankTitle = '🏰 로열 하트 마법성'; stageIdx = 4; }
+      else if (level >= 5) { rankTitle = '🍓 달콤 케이크 타운'; stageIdx = 3; }
+      else if (level >= 3) { rankTitle = '🌸 꽃잎 리본 정원'; stageIdx = 2; }
+      return { xp, level, xpInLevel, xpNeed: 100 - xpInLevel, rankTitle, stageIdx, totalStars, metCount };
+    }
 
     /* =====================================================================
        3. SFX & 3-TIER NATURAL AI VOICE ENGINE
@@ -1993,11 +2344,19 @@
        4. DYNAMIC TEENIEPING SVG RENDERER
        ===================================================================== */
     let svgUidCounter = 0;
+    function getEquippedBgClass() {
+      const id = (state.equipped && state.equipped.bg) || 'bg_pinkcloud';
+      return 'stage-' + id.replace('_', '-');
+    }
+
     function renderTeenieSVG(teenieId = state.activePartner, mood = 'happy', extraClass = '', withDressup = true) {
       const t = getTeenie(teenieId);
-      const eq = withDressup ? state.equipped : { hat: 'hat_none', face: 'face_none', wand: 'wand_none', aura: 'aura_none' };
+      const eq = withDressup
+        ? state.equipped
+        : { hat: 'hat_none', dress: 'dress_none', wing: 'wing_none', face: 'face_none', wand: 'wand_none', aura: 'aura_none', pet: 'pet_none', bg: 'bg_pinkcloud' };
       const uid = 'tp' + (++svgUidCounter);
 
+      // 1. 10 Distinct Teenieping Hair Silhouettes
       let hairExtras = '';
       if (t.hairStyle === 'heartBuns') {
         hairExtras = `<path d="M52 80 C24 56 18 96 42 114 C56 124 66 106 60 88 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><path d="M168 80 C196 56 202 96 178 114 C164 124 154 106 160 88 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="57" cy="83" r="7" fill="${t.accent}" stroke="#fff" stroke-width="2"/><circle cx="163" cy="83" r="7" fill="${t.accent}" stroke="#fff" stroke-width="2"/>`;
@@ -2011,15 +2370,103 @@
         hairExtras = `<circle cx="48" cy="84" r="22" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="172" cy="84" r="22" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="72" cy="48" r="20" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/><circle cx="148" cy="48" r="20" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/><circle cx="110" cy="40" r="22" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/>`;
       } else if (t.hairStyle === 'starTwin') {
         hairExtras = `<polygon points="44,62 56,82 28,96 52,106 38,130 68,108 62,80" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><polygon points="176,62 164,82 192,96 168,106 182,130 152,108 158,80" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><text x="48" y="88" font-size="16" fill="${t.accent}">★</text><text x="158" y="88" font-size="16" fill="${t.accent}">★</text>`;
+      } else if (t.hairStyle === 'twinTails') {
+        hairExtras = `<path d="M58 84 C32 82 22 120 34 148 C48 152 54 128 60 112 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><path d="M162 84 C188 82 198 120 186 148 C172 152 166 128 160 112 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><path d="M56 80 L45 70 L53 86 Z" fill="${t.accent}" stroke="#fff" stroke-width="1.8"/><path d="M164 80 L175 70 L167 86 Z" fill="${t.accent}" stroke="#fff" stroke-width="1.8"/>`;
+      } else if (t.hairStyle === 'bobWave') {
+        hairExtras = `<path d="M52 78 C34 102 36 132 58 136 C68 138 72 122 68 104 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><path d="M168 78 C186 102 184 132 162 136 C152 138 148 122 152 104 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="62" cy="70" r="8" fill="${t.accent}" stroke="#fff" stroke-width="2"/><circle cx="158" cy="70" r="8" fill="${t.accent}" stroke="#fff" stroke-width="2"/>`;
+      } else if (t.hairStyle === 'crownBraids') {
+        hairExtras = `<circle cx="48" cy="96" r="19" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="46" cy="120" r="15" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/><circle cx="172" cy="96" r="19" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="174" cy="120" r="15" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/><circle cx="78" cy="46" r="14" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/><circle cx="110" cy="41" r="16" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/><circle cx="142" cy="46" r="14" fill="url(#h_${uid})" stroke="#fff" stroke-width="2.5"/><circle cx="110" cy="41" r="6" fill="${t.accent}" stroke="#fff" stroke-width="1.8"/>`;
       } else {
+        // royalCurl
         hairExtras = `<path d="M52 72 C20 84 20 132 48 144 C64 148 68 122 58 106 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><path d="M168 72 C200 84 200 132 172 144 C156 148 152 122 162 106 Z" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="110" cy="40" r="18" fill="url(#h_${uid})" stroke="#fff" stroke-width="3"/><circle cx="110" cy="40" r="7" fill="${t.accent}" stroke="#fff" stroke-width="2"/>`;
       }
 
+      // 2. Magical Aura / Effects
       let auraSVG = '';
-      if (eq.aura === 'aura_sparkles') auraSVG = `<g fill="#ffd447" opacity="0.92"><text x="16" y="46" font-size="22">✦</text><text x="180" y="54" font-size="18">★</text><text x="20" y="168" font-size="18">✧</text><text x="176" y="166" font-size="22">✦</text></g>`;
-      else if (eq.aura === 'aura_rainbow') auraSVG = `<g fill="none" stroke-linecap="round" opacity="0.72"><path d="M24 148 A86 86 0 0 1 196 148" stroke="#ff8cc6" stroke-width="9"/><path d="M33 148 A77 77 0 0 1 187 148" stroke="#ffd86b" stroke-width="8"/><path d="M42 148 A68 68 0 0 1 178 148" stroke="#7fe6c8" stroke-width="8"/><path d="M51 148 A59 59 0 0 1 169 148" stroke="#99d4ff" stroke-width="7"/></g>`;
-      else if (eq.aura === 'aura_cape') auraSVG = `<path d="M70 132 Q110 124 150 132 L172 198 Q110 212 48 198 Z" fill="#ff3e8d" stroke="#ffd966" stroke-width="3.5"/>`;
+      if (eq.aura === 'aura_sparkles') auraSVG = `<g fill="#ffd447" opacity="0.95"><text x="14" y="44" font-size="22">✦</text><text x="182" y="52" font-size="18">★</text><text x="18" y="168" font-size="18">✧</text><text x="178" y="166" font-size="22">✦</text><text x="104" y="22" font-size="16">✨</text></g>`;
+      else if (eq.aura === 'aura_rainbow') auraSVG = `<g fill="none" stroke-linecap="round" opacity="0.78"><path d="M20 150 A90 90 0 0 1 200 150" stroke="#ff8cc6" stroke-width="9"/><path d="M29 150 A81 81 0 0 1 191 150" stroke="#ffd86b" stroke-width="8"/><path d="M38 150 A72 72 0 0 1 182 150" stroke="#7fe6c8" stroke-width="8"/><path d="M47 150 A63 63 0 0 1 173 150" stroke="#99d4ff" stroke-width="7"/></g>`;
+      else if (eq.aura === 'aura_cape') auraSVG = `<path d="M68 130 Q110 122 152 130 L176 200 Q110 214 44 200 Z" fill="#ff3e8d" stroke="#ffd966" stroke-width="3.5"/>`;
+      else if (eq.aura === 'aura_sakura') auraSVG = `<g opacity="0.92"><text x="14" y="46" font-size="20">🌸</text><text x="178" y="48" font-size="18">🌸</text><text x="18" y="132" font-size="16">🌺</text><text x="184" y="128" font-size="17">🌸</text><text x="170" y="196" font-size="18">🌸</text></g>`;
+      else if (eq.aura === 'aura_hearts') auraSVG = `<g><ellipse cx="110" cy="112" rx="92" ry="86" fill="none" stroke="#ff85bf" stroke-width="4" stroke-dasharray="10 8" opacity="0.65"/><text x="16" y="66" font-size="18">💖</text><text x="182" y="68" font-size="18">💕</text><text x="180" y="182" font-size="18">💗</text><text x="18" y="180" font-size="16">💖</text></g>`;
 
+      // 3. Wings (7 styles!)
+      let wingsSVG = `<g class="wing-l"><ellipse cx="64" cy="144" rx="28" ry="16" transform="rotate(-24 64 144)" fill="url(#w_${uid})" stroke="${t.hair2}" stroke-width="2.2"/><ellipse cx="70" cy="162" rx="18" ry="11" transform="rotate(14 70 162)" fill="url(#w_${uid})" stroke="${t.hair2}" stroke-width="1.8"/></g><g class="wing-r"><ellipse cx="156" cy="144" rx="28" ry="16" transform="rotate(24 156 144)" fill="url(#w_${uid})" stroke="${t.hair2}" stroke-width="2.2"/><ellipse cx="150" cy="162" rx="18" ry="11" transform="rotate(-14 150 162)" fill="url(#w_${uid})" stroke="${t.hair2}" stroke-width="1.8"/></g>`;
+      if (eq.wing === 'wing_butterfly') {
+        wingsSVG = `<g class="wing-l"><path d="M84 148 C42 104 12 126 30 156 C18 174 44 192 84 166 Z" fill="#ffb8f0" stroke="#e84ca8" stroke-width="3"/><circle cx="44" cy="144" r="9" fill="#ffe47a"/><circle cx="48" cy="168" r="6" fill="#82e8ff"/></g><g class="wing-r"><path d="M136 148 C178 104 208 126 190 156 C202 174 176 192 136 166 Z" fill="#ffb8f0" stroke="#e84ca8" stroke-width="3"/><circle cx="176" cy="144" r="9" fill="#ffe47a"/><circle cx="172" cy="168" r="6" fill="#82e8ff"/></g>`;
+      } else if (eq.wing === 'wing_angel') {
+        wingsSVG = `<g class="wing-l"><path d="M82 146 C50 108 16 116 24 142 C14 156 32 168 48 164 C38 178 60 184 82 168 Z" fill="#ffffff" stroke="#b5d8ff" stroke-width="2.8"/></g><g class="wing-r"><path d="M138 146 C170 108 204 116 196 142 C206 156 188 168 172 164 C182 178 160 184 138 168 Z" fill="#ffffff" stroke="#b5d8ff" stroke-width="2.8"/></g>`;
+      } else if (eq.wing === 'wing_crystal') {
+        wingsSVG = `<g class="wing-l"><path d="M82 148 C48 112 20 132 42 162 C26 176 54 190 82 166 Z" fill="#d9f4ff" opacity="0.92" stroke="#5cc4ff" stroke-width="2.8"/><path d="M58 148 L44 156 L58 164 L70 156 Z" fill="#fff"/></g><g class="wing-r"><path d="M138 148 C172 112 200 132 178 162 C194 176 166 190 138 166 Z" fill="#d9f4ff" opacity="0.92" stroke="#5cc4ff" stroke-width="2.8"/><path d="M162 148 L176 156 L162 164 L150 156 Z" fill="#fff"/></g>`;
+      } else if (eq.wing === 'wing_rainbow') {
+        wingsSVG = `<g class="wing-l"><ellipse cx="52" cy="138" rx="34" ry="16" transform="rotate(-24 52 138)" fill="#ff9ed0" stroke="#fff" stroke-width="2.5"/><ellipse cx="58" cy="156" rx="28" ry="13" transform="rotate(-6 58 156)" fill="#ffe47a" stroke="#fff" stroke-width="2"/><ellipse cx="64" cy="172" rx="22" ry="11" transform="rotate(14 64 172)" fill="#7ee8d2" stroke="#fff" stroke-width="2"/></g><g class="wing-r"><ellipse cx="168" cy="138" rx="34" ry="16" transform="rotate(24 168 138)" fill="#ff9ed0" stroke="#fff" stroke-width="2.5"/><ellipse cx="162" cy="156" rx="28" ry="13" transform="rotate(6 162 156)" fill="#ffe47a" stroke="#fff" stroke-width="2"/><ellipse cx="156" cy="172" rx="22" ry="11" transform="rotate(-14 156 172)" fill="#7ee8d2" stroke="#fff" stroke-width="2"/></g>`;
+      } else if (eq.wing === 'wing_star') {
+        wingsSVG = `<g class="wing-l"><polygon points="82,150 38,116 48,148 22,162 52,170 44,192 82,168" fill="#ffe680" stroke="#ff9e44" stroke-width="2.5" stroke-linejoin="round"/></g><g class="wing-r"><polygon points="138,150 182,116 172,148 198,162 168,170 176,192 138,168" fill="#ffe680" stroke="#ff9e44" stroke-width="2.5" stroke-linejoin="round"/></g>`;
+      } else if (eq.wing === 'wing_royal') {
+        wingsSVG = `<g class="wing-l"><path d="M84 146 C44 98 10 116 24 150 C14 170 42 194 84 170 Z" fill="url(#gold_${uid})" stroke="#d48c00" stroke-width="2.8"/><text x="36" y="158" font-size="16" fill="#ff3b93">♥</text></g><g class="wing-r"><path d="M136 146 C176 98 210 116 196 150 C206 170 178 194 136 170 Z" fill="url(#gold_${uid})" stroke="#d48c00" stroke-width="2.8"/><text x="168" y="158" font-size="16" fill="#ff3b93">♥</text></g>`;
+      }
+
+      // 4. Dresses (8 styles!)
+      let dressSVG = `
+        <ellipse cx="94" cy="196" rx="11" ry="8" fill="${t.dress2}" stroke="#fff" stroke-width="2.5"/>
+        <ellipse cx="126" cy="196" rx="11" ry="8" fill="${t.dress2}" stroke="#fff" stroke-width="2.5"/>
+        <path d="M84 142 L136 142 L152 188 Q138 196 124 188 Q110 197 96 188 Q82 196 68 188 Z" fill="url(#d_${uid})" stroke="#fff" stroke-width="3"/>
+        <path d="M86 143 Q110 158 134 143 Q122 136 110 142 Q98 136 86 143 Z" fill="#fff"/>
+        <path d="M110 158 C105 151 96 158 110 169 C124 158 115 151 110 158 Z" fill="${t.accent}" stroke="#fff" stroke-width="1.8"/>`;
+      if (eq.dress === 'dress_ballgown') {
+        dressSVG = `
+          <ellipse cx="94" cy="199" rx="11" ry="7" fill="#d92374" stroke="#fff" stroke-width="2"/>
+          <ellipse cx="126" cy="199" rx="11" ry="7" fill="#d92374" stroke="#fff" stroke-width="2"/>
+          <path d="M82 142 L138 142 L166 192 Q138 206 110 194 Q82 206 54 192 Z" fill="#ff5ca8" stroke="#ffe47a" stroke-width="3.2"/>
+          <path d="M88 158 Q110 170 132 158 L148 190 Q110 198 72 190 Z" fill="#ff9ed0" opacity="0.8"/>
+          <path d="M84 142 Q110 156 136 142" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M110 154 C104 147 95 154 110 166 C125 154 116 147 110 154 Z" fill="#ffd859" stroke="#fff" stroke-width="1.8"/>`;
+      } else if (eq.dress === 'dress_tutu') {
+        dressSVG = `
+          <ellipse cx="94" cy="196" rx="10" ry="7" fill="#ff9ed0" stroke="#fff" stroke-width="2"/>
+          <ellipse cx="126" cy="196" rx="10" ry="7" fill="#ff9ed0" stroke="#fff" stroke-width="2"/>
+          <rect x="88" y="142" width="44" height="24" rx="10" fill="#ff69b4" stroke="#fff" stroke-width="2.5"/>
+          <path d="M64 166 Q80 156 96 164 Q110 154 124 164 Q140 156 156 166 L164 184 Q142 194 126 184 Q110 195 94 184 Q78 194 56 184 Z" fill="#fff0f8" stroke="#ff99cc" stroke-width="2.5"/>
+          <circle cx="110" cy="156" r="6" fill="#ffd859" stroke="#fff" stroke-width="2"/>`;
+      } else if (eq.dress === 'dress_cake') {
+        dressSVG = `
+          <ellipse cx="94" cy="197" rx="11" ry="7" fill="#ff5e8e" stroke="#fff" stroke-width="2"/>
+          <ellipse cx="126" cy="197" rx="11" ry="7" fill="#ff5e8e" stroke="#fff" stroke-width="2"/>
+          <path d="M84 142 L136 142 L156 190 Q110 202 64 190 Z" fill="#ff85b3" stroke="#fff" stroke-width="3"/>
+          <path d="M72 170 Q84 178 96 170 Q110 178 124 170 Q136 178 148 170 L142 152 L78 152 Z" fill="#fffdf6" stroke="#ffd1e4" stroke-width="2"/>
+          <text x="102" y="186" font-size="14">🍓</text><text x="80" y="186" font-size="12">🍓</text><text x="124" y="186" font-size="12">🍓</text>`;
+      } else if (eq.dress === 'dress_starlight') {
+        dressSVG = `
+          <ellipse cx="94" cy="197" rx="11" ry="7" fill="#4f2d91" stroke="#ffe47a" stroke-width="2"/>
+          <ellipse cx="126" cy="197" rx="11" ry="7" fill="#4f2d91" stroke="#ffe47a" stroke-width="2"/>
+          <path d="M84 142 L136 142 L160 192 Q110 205 60 192 Z" fill="#6b3fc9" stroke="#ffe47a" stroke-width="3"/>
+          <text x="80" y="176" font-size="13" fill="#ffe47a">✦</text><text x="105" y="188" font-size="15" fill="#fff">★</text><text x="128" y="175" font-size="13" fill="#ffe47a">✦</text>
+          <path d="M88 144 Q110 156 132 144" fill="none" stroke="#ffd859" stroke-width="4" stroke-linecap="round"/>`;
+      } else if (eq.dress === 'dress_rainbow') {
+        dressSVG = `
+          <ellipse cx="94" cy="197" rx="11" ry="7" fill="#ff7eb9" stroke="#fff" stroke-width="2"/>
+          <ellipse cx="126" cy="197" rx="11" ry="7" fill="#7ce8c4" stroke="#fff" stroke-width="2"/>
+          <path d="M84 142 L136 142 L156 190 Q110 202 64 190 Z" fill="url(#rb_${uid})" stroke="#fff" stroke-width="3"/>
+          <path d="M86 143 Q110 158 134 143" fill="#fff"/>
+          <text x="101" y="174" font-size="16">🌈</text>`;
+      } else if (eq.dress === 'dress_sailor') {
+        dressSVG = `
+          <ellipse cx="94" cy="197" rx="11" ry="7" fill="#ff479b" stroke="#fff" stroke-width="2"/>
+          <ellipse cx="126" cy="197" rx="11" ry="7" fill="#ff479b" stroke="#fff" stroke-width="2"/>
+          <path d="M84 142 L136 142 L152 188 L68 188 Z" fill="#fff" stroke="#ff69b4" stroke-width="2.5"/>
+          <path d="M74 168 L146 168 L152 188 L68 188 Z" fill="#ff69b4" stroke="#fff" stroke-width="2"/>
+          <polygon points="86,142 134,142 126,162 110,154 94,162" fill="#56b4f5" stroke="#fff" stroke-width="2"/>
+          <circle cx="110" cy="156" r="6" fill="#ff3b93" stroke="#fff" stroke-width="1.5"/>`;
+      } else if (eq.dress === 'dress_hanbok') {
+        dressSVG = `
+          <ellipse cx="94" cy="198" rx="10" ry="7" fill="#ff5ca8" stroke="#fff" stroke-width="2"/>
+          <ellipse cx="126" cy="198" rx="10" ry="7" fill="#ff5ca8" stroke="#fff" stroke-width="2"/>
+          <path d="M80 156 L140 156 C158 176 164 196 154 198 Q110 206 66 198 C56 196 62 176 80 156 Z" fill="#ff7eb9" stroke="#fff" stroke-width="2.8"/>
+          <path d="M84 142 L136 142 L140 158 L80 158 Z" fill="#fff7b8" stroke="#ff94c8" stroke-width="2.2"/>
+          <path d="M98 142 L110 156 L122 142" fill="none" stroke="#fff" stroke-width="3.5"/>
+          <path d="M116 156 L128 178" stroke="#f64293" stroke-width="4" stroke-linecap="round"/>`;
+      }
+
+      // 5. Eyes & Mouth
       let eyesSVG = `<g class="eyes-blink"><ellipse cx="88" cy="106" rx="11.5" ry="13.5" fill="#4a1030"/><ellipse cx="88" cy="109" rx="9" ry="9.5" fill="${t.eye}"/><ellipse cx="88" cy="106" rx="6.2" ry="7.2" fill="#3a0a25"/><circle cx="84" cy="100" r="4.2" fill="#fff"/><circle cx="92" cy="111" r="2.2" fill="#fff"/><ellipse cx="132" cy="106" rx="11.5" ry="13.5" fill="#4a1030"/><ellipse cx="132" cy="109" rx="9" ry="9.5" fill="${t.eye}"/><ellipse cx="132" cy="106" rx="6.2" ry="7.2" fill="#3a0a25"/><circle cx="128" cy="100" r="4.2" fill="#fff"/><circle cx="136" cy="111" r="2.2" fill="#fff"/></g>`;
       if (mood === 'excited') eyesSVG = `<g><path d="M77 107 Q88 94 99 107" stroke="#5c163a" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M121 107 Q132 94 143 107" stroke="#5c163a" stroke-width="4.2" fill="none" stroke-linecap="round"/><text x="64" y="96" font-size="14" fill="#ffc93c">✦</text><text x="145" y="96" font-size="14" fill="#ffc93c">✦</text></g>`;
       else if (mood === 'thinking') eyesSVG = `<g class="eyes-blink"><ellipse cx="88" cy="105" rx="11" ry="12.5" fill="#4a1030"/><circle cx="90" cy="101" r="4" fill="#fff"/><ellipse cx="132" cy="105" rx="11" ry="12.5" fill="#4a1030"/><circle cx="134" cy="101" r="4" fill="#fff"/></g>`;
@@ -2028,40 +2475,58 @@
       if (mood === 'excited') mouthSVG = `<path d="M98 120 Q110 137 122 120 Z" fill="#ff5e9e" stroke="#b2165c" stroke-width="2.6"/>`;
       else if (mood === 'thinking') mouthSVG = `<circle cx="112" cy="124" r="4.2" fill="#ff73b2" stroke="#c92370" stroke-width="2"/>`;
 
+      // 6. Hats & Headpieces (9 styles!)
       let hatSVG = '';
       if (eq.hat === 'hat_ribbon') hatSVG = `<g transform="translate(110,48)"><path d="M0 4 C-16 -14 -34 -6 -28 10 C-22 22 -8 12 0 6 Z" fill="#ff3b93" stroke="#fff" stroke-width="2.5"/><path d="M0 4 C16 -14 34 -6 28 10 C22 22 8 12 0 6 Z" fill="#ff3b93" stroke="#fff" stroke-width="2.5"/><circle cx="0" cy="5" r="7" fill="#ffd866" stroke="#fff" stroke-width="2"/></g>`;
       else if (eq.hat === 'hat_tiara') hatSVG = `<g transform="translate(110,42)"><path d="M-26 14 L-20 -6 L-8 6 L0 -14 L8 6 L20 -6 L26 14 Z" fill="#ffd859" stroke="#d48c00" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -3 C-4 -8 -9 -2 0 5 C9 -2 4 -8 0 -3 Z" fill="#ff3b93"/></g>`;
       else if (eq.hat === 'hat_flower') hatSVG = `<g transform="translate(110,50)"><circle cx="-22" cy="4" r="9" fill="#ff9ed0" stroke="#fff" stroke-width="2"/><circle cx="-22" cy="4" r="3.5" fill="#ffe169"/><circle cx="0" cy="-2" r="11" fill="#ff69b4" stroke="#fff" stroke-width="2"/><circle cx="0" cy="-2" r="4.5" fill="#ffe169"/><circle cx="22" cy="4" r="9" fill="#ffc4e3" stroke="#fff" stroke-width="2"/><circle cx="22" cy="4" r="3.5" fill="#ffe169"/></g>`;
       else if (eq.hat === 'hat_bunny') hatSVG = `<g><ellipse cx="88" cy="30" rx="11" ry="26" transform="rotate(-14 88 30)" fill="#fff" stroke="#ff85bf" stroke-width="3"/><ellipse cx="88" cy="32" rx="5.5" ry="17" transform="rotate(-14 88 32)" fill="#ffb5da"/><ellipse cx="132" cy="30" rx="11" ry="26" transform="rotate(14 132 30)" fill="#fff" stroke="#ff85bf" stroke-width="3"/><ellipse cx="132" cy="32" rx="5.5" ry="17" transform="rotate(14 132 32)" fill="#ffb5da"/></g>`;
+      else if (eq.hat === 'hat_cat') hatSVG = `<g><polygon points="72,56 80,22 102,48" fill="#ff7eb9" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><polygon points="79,50 83,31 94,47" fill="#ffe0ef"/><polygon points="148,56 140,22 118,48" fill="#ff7eb9" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><polygon points="141,50 137,31 126,47" fill="#ffe0ef"/></g>`;
+      else if (eq.hat === 'hat_beret') hatSVG = `<g transform="translate(110,42)"><ellipse cx="0" cy="4" rx="38" ry="18" fill="#ff4f8b" stroke="#fff" stroke-width="3"/><path d="M-2 -14 L6 -22" stroke="#45b56e" stroke-width="4" stroke-linecap="round"/><circle cx="-14" cy="4" r="2.5" fill="#ffe47a"/><circle cx="10" cy="0" r="2.5" fill="#ffe47a"/><circle cx="20" cy="7" r="2.5" fill="#ffe47a"/></g>`;
+      else if (eq.hat === 'hat_unicorn') hatSVG = `<g transform="translate(110,44)"><polygon points="0,-32 -10,8 10,8" fill="url(#gold_${uid})" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><line x1="-6" y1="-4" x2="6" y2="-10" stroke="#fff" stroke-width="2"/><line x1="-4" y1="-15" x2="4" y2="-19" stroke="#fff" stroke-width="2"/><circle cx="-14" cy="6" r="8" fill="#ff9ed0" stroke="#fff" stroke-width="2"/><circle cx="14" cy="6" r="8" fill="#99e8ff" stroke="#fff" stroke-width="2"/></g>`;
+      else if (eq.hat === 'hat_halo') hatSVG = `<ellipse cx="110" cy="24" rx="32" ry="9" fill="none" stroke="#ffd859" stroke-width="6"/><ellipse cx="110" cy="24" rx="32" ry="9" fill="none" stroke="#fff7b8" stroke-width="2.5"/>`;
 
+      // 7. Face Accessories (7 styles!)
       let faceSVG = '';
       if (eq.face === 'face_glasses') faceSVG = `<g fill="rgba(255,255,255,0.22)" stroke="#ffb72b" stroke-width="3.2"><circle cx="88" cy="106" r="16"/><circle cx="132" cy="106" r="16"/><line x1="104" y1="106" x2="116" y2="106"/></g>`;
-      else if (eq.face === 'face_hearts') faceSVG = `<g fill="#ff3b93"><text x="64" y="123" font-size="12">♥</text><text x="145" y="123" font-size="12">♥</text></g>`;
+      else if (eq.face === 'face_hearts') faceSVG = `<g fill="#ff3b93"><text x="64" y="123" font-size="13">♥</text><text x="144" y="123" font-size="13">♥</text></g>`;
       else if (eq.face === 'face_shades') faceSVG = `<g><rect x="70" y="95" width="34" height="21" rx="10" fill="#ff3b93" opacity="0.82" stroke="#fff" stroke-width="2.5"/><rect x="116" y="95" width="34" height="21" rx="10" fill="#ff3b93" opacity="0.82" stroke="#fff" stroke-width="2.5"/><line x1="104" y1="104" x2="116" y2="104" stroke="#fff" stroke-width="3"/></g>`;
+      else if (eq.face === 'face_stars') faceSVG = `<g fill="#ffc93c" stroke="#d48c00" stroke-width="0.6"><text x="63" y="124" font-size="14">★</text><text x="144" y="124" font-size="14">★</text></g>`;
+      else if (eq.face === 'face_mask') faceSVG = `<g><path d="M64 104 C64 88 94 88 110 100 C126 88 156 88 156 104 C156 120 124 122 110 110 C96 122 64 120 64 104 Z" fill="rgba(255,92,168,0.45)" stroke="#ffd859" stroke-width="2.5"/></g>`;
+      else if (eq.face === 'face_pearls') faceSVG = `<g fill="#fff" stroke="#ff99cc" stroke-width="1.3"><circle cx="71" cy="118" r="3"/><circle cx="77" cy="122" r="2.6"/><circle cx="149" cy="118" r="3"/><circle cx="143" cy="122" r="2.6"/></g>`;
 
+      // 8. Wands & Handheld Props (8 styles!)
       let wandSVG = '';
-      if (eq.wand === 'wand_heart') wandSVG = `<g transform="translate(166,142) rotate(18)"><rect x="-3" y="0" width="6" height="44" rx="3" fill="#ffd966" stroke="#d48c00" stroke-width="1.5"/><path d="M0 -4 C-8 -16 -20 -4 0 11 C20 -4 8 -16 0 -4 Z" fill="#ff479b" stroke="#fff" stroke-width="2.5"/></g>`;
-      else if (eq.wand === 'wand_berry') wandSVG = `<g transform="translate(166,142) rotate(18)"><rect x="-3" y="2" width="6" height="42" rx="3" fill="#ff94c8" stroke="#fff" stroke-width="1.5"/><text x="-13" y="8" font-size="24">🍓</text></g>`;
-      else if (eq.wand === 'wand_rainbow') wandSVG = `<g transform="translate(166,142) rotate(16)"><rect x="-3" y="4" width="6" height="42" rx="3" fill="#82d4ff" stroke="#fff" stroke-width="1.5"/><text x="-14" y="9" font-size="25">🌟</text></g>`;
-      else if (eq.wand === 'wand_harp') wandSVG = `<g transform="translate(160,136) rotate(10)"><path d="M0 32 C-4 8 8 -4 20 2 C26 6 24 22 14 32 Z" fill="none" stroke="#ffc93c" stroke-width="4.5"/><line x1="6" y1="6" x2="6" y2="30" stroke="#fff" stroke-width="1.5"/><line x1="12" y1="4" x2="12" y2="29" stroke="#fff" stroke-width="1.5"/></g>`;
+      if (eq.wand === 'wand_heart') wandSVG = `<g transform="translate(168,142) rotate(18)"><rect x="-3" y="0" width="6" height="44" rx="3" fill="#ffd966" stroke="#d48c00" stroke-width="1.5"/><path d="M0 -4 C-8 -16 -20 -4 0 11 C20 -4 8 -16 0 -4 Z" fill="#ff479b" stroke="#fff" stroke-width="2.5"/></g>`;
+      else if (eq.wand === 'wand_berry') wandSVG = `<g transform="translate(168,142) rotate(18)"><rect x="-3" y="2" width="6" height="42" rx="3" fill="#ff94c8" stroke="#fff" stroke-width="1.5"/><text x="-13" y="8" font-size="24">🍓</text></g>`;
+      else if (eq.wand === 'wand_rainbow') wandSVG = `<g transform="translate(168,142) rotate(16)"><rect x="-3" y="4" width="6" height="42" rx="3" fill="#82d4ff" stroke="#fff" stroke-width="1.5"/><text x="-14" y="9" font-size="25">🌟</text></g>`;
+      else if (eq.wand === 'wand_harp') wandSVG = `<g transform="translate(162,136) rotate(10)"><path d="M0 32 C-4 8 8 -4 20 2 C26 6 24 22 14 32 Z" fill="none" stroke="#ffc93c" stroke-width="4.5"/><line x1="6" y1="6" x2="6" y2="30" stroke="#fff" stroke-width="1.5"/><line x1="12" y1="4" x2="12" y2="29" stroke="#fff" stroke-width="1.5"/></g>`;
+      else if (eq.wand === 'wand_parasol') wandSVG = `<g transform="translate(170,136) rotate(16)"><line x1="0" y1="0" x2="0" y2="48" stroke="#d48c00" stroke-width="3.2"/><path d="M-28 6 Q0 -26 28 6 Q14 -2 0 6 Q-14 -2 -28 6 Z" fill="#ff7eb9" stroke="#fff" stroke-width="2.5"/></g>`;
+      else if (eq.wand === 'wand_candy') wandSVG = `<g transform="translate(168,144) rotate(16)"><rect x="-2.5" y="4" width="5" height="40" rx="2.5" fill="#fff" stroke="#ff99cc" stroke-width="1.5"/><circle cx="0" cy="-4" r="14" fill="#ffb5e8" stroke="#fff" stroke-width="2.2"/><circle cx="-8" cy="-8" r="9" fill="#a8e6ff" opacity="0.85"/><circle cx="8" cy="-6" r="9" fill="#ffe680" opacity="0.85"/></g>`;
+      else if (eq.wand === 'wand_mic') wandSVG = `<g transform="translate(168,146) rotate(22)"><rect x="-4" y="4" width="8" height="34" rx="4" fill="#ff479b" stroke="#fff" stroke-width="2"/><circle cx="0" cy="-2" r="11" fill="#ffd859" stroke="#fff" stroke-width="2.2"/><text x="-6" y="3" font-size="11">💖</text></g>`;
+
+      // 9. Floating Mini Pets (6 styles!)
+      let petSVG = '';
+      if (eq.pet === 'pet_bunny') petSVG = `<g transform="translate(30,174)"><ellipse cx="-7" cy="-16" rx="5" ry="12" fill="#fff" stroke="#ff85bf" stroke-width="2"/><ellipse cx="7" cy="-16" rx="5" ry="12" fill="#fff" stroke="#ff85bf" stroke-width="2"/><circle cx="0" cy="0" r="15" fill="#fff" stroke="#ff85bf" stroke-width="2.5"/><circle cx="-5" cy="-1" r="2.2" fill="#5c163a"/><circle cx="5" cy="-1" r="2.2" fill="#5c163a"/><circle cx="0" cy="3" r="2" fill="#ff5ca8"/></g>`;
+      else if (eq.pet === 'pet_puppy') petSVG = `<g transform="translate(30,174)"><ellipse cx="-14" cy="1" rx="6" ry="10" fill="#ffd9a8" stroke="#d48c46" stroke-width="2"/><ellipse cx="14" cy="1" rx="6" ry="10" fill="#ffd9a8" stroke="#d48c46" stroke-width="2"/><circle cx="0" cy="0" r="15" fill="#fff6eb" stroke="#d48c46" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="#4a2210"/><circle cx="5" cy="-1" r="2.2" fill="#4a2210"/><circle cx="0" cy="3" r="2.4" fill="#5c2a14"/></g>`;
+      else if (eq.pet === 'pet_cat') petSVG = `<g transform="translate(30,174)"><polygon points="-13,-8 -9,-22 -1,-12" fill="#ffe0f2" stroke="#f64293" stroke-width="2"/><polygon points="13,-8 9,-22 1,-12" fill="#ffe0f2" stroke="#f64293" stroke-width="2"/><circle cx="0" cy="0" r="14.5" fill="#fff4fa" stroke="#f64293" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="#5c163a"/><circle cx="5" cy="-1" r="2.2" fill="#5c163a"/><path d="M-3 4 Q0 7 3 4" fill="none" stroke="#f64293" stroke-width="1.8"/></g>`;
+      else if (eq.pet === 'pet_unicorn') petSVG = `<g transform="translate(30,174)"><polygon points="0,-28 -5,-12 5,-12" fill="#ffd859" stroke="#d48c00" stroke-width="1.6"/><circle cx="0" cy="0" r="15" fill="#f4e6ff" stroke="#a86df2" stroke-width="2.2"/><circle cx="-5" cy="-1" r="2.2" fill="#4b1e8a"/><circle cx="5" cy="-1" r="2.2" fill="#4b1e8a"/><circle cx="0" cy="4" r="2" fill="#ff7eb9"/></g>`;
+      else if (eq.pet === 'pet_fairy') petSVG = `<g transform="translate(30,172)"><ellipse cx="-14" cy="0" rx="8" ry="5" fill="#fff" opacity="0.85" stroke="#ff94c8" stroke-width="1.5"/><ellipse cx="14" cy="0" rx="8" ry="5" fill="#fff" opacity="0.85" stroke="#ff94c8" stroke-width="1.5"/><path d="M0 -8 C-10 -20 -22 -4 0 12 C22 -4 10 -20 0 -8 Z" fill="#ff479b" stroke="#fff" stroke-width="2.2"/><circle cx="-4" cy="-1" r="1.8" fill="#fff"/><circle cx="4" cy="-1" r="1.8" fill="#fff"/></g>`;
 
       return `
-        <svg viewBox="0 0 220 215" class="mascot-svg ${extraClass}" aria-label="${t.name}">
+        <svg viewBox="0 0 220 218" class="mascot-svg ${extraClass}" aria-label="${t.name}">
           <defs>
             <linearGradient id="h_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${t.hair1}"/><stop offset="100%" stop-color="${t.hair2}"/></linearGradient>
             <linearGradient id="d_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${t.dress1}"/><stop offset="100%" stop-color="${t.dress2}"/></linearGradient>
             <linearGradient id="w_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="100%" stop-color="${t.hair1}" stop-opacity="0.72"/></linearGradient>
+            <linearGradient id="gold_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff4a8"/><stop offset="100%" stop-color="#ffb72b"/></linearGradient>
+            <linearGradient id="rb_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff85bf"/><stop offset="35%" stop-color="#ffe47a"/><stop offset="70%" stop-color="#7ee8d2"/><stop offset="100%" stop-color="#8cc8ff"/></linearGradient>
           </defs>
           ${auraSVG}
-          <g class="wing-l"><ellipse cx="64" cy="144" rx="28" ry="16" transform="rotate(-24 64 144)" fill="url(#w_${uid})" stroke="${t.hair2}" stroke-width="2.2"/><ellipse cx="70" cy="162" rx="18" ry="11" transform="rotate(14 70 162)" fill="url(#w_${uid})" stroke="${t.hair2}" stroke-width="1.8"/></g>
-          <g class="wing-r"><ellipse cx="156" cy="144" rx="28" ry="16" transform="rotate(24 156 144)" fill="url(#w_${uid})" stroke="${t.hair2}" stroke-width="2.2"/><ellipse cx="150" cy="162" rx="18" ry="11" transform="rotate(-14 150 162)" fill="url(#w_${uid})" stroke="${t.hair2}" stroke-width="1.8"/></g>
+          ${wingsSVG}
           ${hairExtras}
           <g>
-            <ellipse cx="94" cy="196" rx="11" ry="8" fill="${t.dress2}" stroke="#fff" stroke-width="2.5"/>
-            <ellipse cx="126" cy="196" rx="11" ry="8" fill="${t.dress2}" stroke="#fff" stroke-width="2.5"/>
-            <path d="M84 142 L136 142 L152 188 Q138 196 124 188 Q110 197 96 188 Q82 196 68 188 Z" fill="url(#d_${uid})" stroke="#fff" stroke-width="3"/>
-            <path d="M86 143 Q110 158 134 143 Q122 136 110 142 Q98 136 86 143 Z" fill="#fff"/>
-            <path d="M110 158 C105 151 96 158 110 169 C124 158 115 151 110 158 Z" fill="${t.accent}" stroke="#fff" stroke-width="1.8"/>
+            ${dressSVG}
             <ellipse cx="74" cy="154" rx="11" ry="8" transform="rotate(-25 74 154)" fill="#ffe9df" stroke="${t.hair2}" stroke-width="2"/>
             <ellipse cx="146" cy="154" rx="11" ry="8" transform="rotate(25 146 154)" fill="#ffe9df" stroke="${t.hair2}" stroke-width="2"/>
           </g>
@@ -2072,29 +2537,94 @@
           <ellipse cx="132" cy="68" rx="11" ry="4" transform="rotate(14 132 68)" fill="#fff" opacity="0.55"/>
           <ellipse cx="75" cy="117" rx="9" ry="5.5" fill="#ff8ec2" opacity="0.62"/>
           <ellipse cx="145" cy="117" rx="9" ry="5.5" fill="#ff8ec2" opacity="0.62"/>
-          ${eyesSVG}${mouthSVG}${faceSVG}${hatSVG}${wandSVG}
+          ${eyesSVG}${mouthSVG}${faceSVG}${hatSVG}${wandSVG}${petSVG}
         </svg>`;
     }
 
+    const DRESSUP_CATS = [
+      { k:'hat', label:'👑 머리' },
+      { k:'dress', label:'👗 드레스' },
+      { k:'wing', label:'🦋 날개' },
+      { k:'face', label:'👓 얼굴' },
+      { k:'wand', label:'💖 요술봉' },
+      { k:'aura', label:'✨ 오라' },
+      { k:'pet', label:'🐰 펫친구' },
+      { k:'bg', label:'🏰 배경' }
+    ];
+
     const DRESSUP_ITEMS = [
+      // 머리 (9)
       { id:'hat_none', cat:'hat', name:'기본 머리', icon:'✨', cost:0 },
       { id:'hat_ribbon', cat:'hat', name:'핑크 리본', icon:'🎀', cost:0 },
       { id:'hat_tiara', cat:'hat', name:'로열 티아라', icon:'👑', cost:10 },
       { id:'hat_flower', cat:'hat', name:'벚꽃 화관', icon:'🌸', cost:12 },
-      { id:'hat_bunny', cat:'hat', name:'토끼 귀', icon:'🐰', cost:15 },
+      { id:'hat_bunny', cat:'hat', name:'토끼 귀', icon:'🐰', cost:14 },
+      { id:'hat_cat', cat:'hat', name:'핑크 고양이귀', icon:'🐱', cost:14 },
+      { id:'hat_beret', cat:'hat', name:'딸기 베레모', icon:'🍓', cost:15 },
+      { id:'hat_unicorn', cat:'hat', name:'유니콘 뿔', icon:'🦄', cost:18 },
+      { id:'hat_halo', cat:'hat', name:'천사 링', icon:'😇', cost:20 },
+
+      // 드레스 (8)
+      { id:'dress_none', cat:'dress', name:'기본 원피스', icon:'👚', cost:0 },
+      { id:'dress_ballgown', cat:'dress', name:'로열 볼가운', icon:'👗', cost:12 },
+      { id:'dress_tutu', cat:'dress', name:'발레 튜튜', icon:'🩰', cost:14 },
+      { id:'dress_cake', cat:'dress', name:'딸기케이크 옷', icon:'🍰', cost:16 },
+      { id:'dress_starlight', cat:'dress', name:'별빛 드레스', icon:'🌌', cost:18 },
+      { id:'dress_rainbow', cat:'dress', name:'무지개 드레스', icon:'🌈', cost:18 },
+      { id:'dress_sailor', cat:'dress', name:'핑크 세일러', icon:'⛵', cost:15 },
+      { id:'dress_hanbok', cat:'dress', name:'벚꽃 한복', icon:'🎎', cost:20 },
+
+      // 날개 (7)
+      { id:'wing_none', cat:'wing', name:'기본 요정날개', icon:'🫧', cost:0 },
+      { id:'wing_butterfly', cat:'wing', name:'보석 나비날개', icon:'🦋', cost:12 },
+      { id:'wing_angel', cat:'wing', name:'천사 깃털', icon:'🕊️', cost:14 },
+      { id:'wing_crystal', cat:'wing', name:'수정 하트날개', icon:'💎', cost:16 },
+      { id:'wing_rainbow', cat:'wing', name:'무지개 날개', icon:'🌈', cost:18 },
+      { id:'wing_star', cat:'wing', name:'별빛 날개', icon:'⭐', cost:18 },
+      { id:'wing_royal', cat:'wing', name:'황금 로열날개', icon:'👑', cost:24 },
+
+      // 얼굴 (7)
       { id:'face_none', cat:'face', name:'깨끗한 얼굴', icon:'😊', cost:0 },
       { id:'face_hearts', cat:'face', name:'하트 볼터치', icon:'💕', cost:8 },
       { id:'face_glasses', cat:'face', name:'별빛 안경', icon:'👓', cost:10 },
-      { id:'face_shades', cat:'face', name:'핑크 선글라스', icon:'🕶️', cost:14 },
+      { id:'face_shades', cat:'face', name:'핑크 선글라스', icon:'🕶️', cost:12 },
+      { id:'face_stars', cat:'face', name:'반짝 별스티커', icon:'⭐', cost:10 },
+      { id:'face_mask', cat:'face', name:'나비 무도회면', icon:'🎭', cost:16 },
+      { id:'face_pearls', cat:'face', name:'진주 티어드롭', icon:'🫧', cost:14 },
+
+      // 요술봉·소품 (8)
       { id:'wand_none', cat:'wand', name:'빈 손', icon:'👋', cost:0 },
       { id:'wand_heart', cat:'wand', name:'하트 요술봉', icon:'💖', cost:0 },
       { id:'wand_berry', cat:'wand', name:'딸기 지팡이', icon:'🍓', cost:10 },
-      { id:'wand_rainbow', cat:'wand', name:'별빛 마법봉', icon:'🌟', cost:14 },
-      { id:'wand_harp', cat:'wand', name:'황금 하프', icon:'🎵', cost:18 },
-      { id:'aura_none', cat:'aura', name:'기본 배경', icon:'☁️', cost:0 },
+      { id:'wand_rainbow', cat:'wand', name:'별빛 마법봉', icon:'🌟', cost:12 },
+      { id:'wand_harp', cat:'wand', name:'황금 하프', icon:'🎵', cost:16 },
+      { id:'wand_parasol', cat:'wand', name:'핑크 양산', icon:'☂️', cost:16 },
+      { id:'wand_candy', cat:'wand', name:'무지개 솜사탕', icon:'🍭', cost:14 },
+      { id:'wand_mic', cat:'wand', name:'하트 마이크', icon:'🎤', cost:18 },
+
+      // 마법 오라 (6)
+      { id:'aura_none', cat:'aura', name:'오라 없음', icon:'☁️', cost:0 },
       { id:'aura_sparkles', cat:'aura', name:'반짝 별가루', icon:'✨', cost:12 },
-      { id:'aura_rainbow', cat:'aura', name:'무지개 후광', icon:'🌈', cost:16 },
-      { id:'aura_cape', cat:'aura', name:'로열 망토', icon:'🦸‍♀️', cost:20 }
+      { id:'aura_rainbow', cat:'aura', name:'무지개 후광', icon:'🌈', cost:15 },
+      { id:'aura_cape', cat:'aura', name:'로열 망토', icon:'🦸‍♀️', cost:18 },
+      { id:'aura_sakura', cat:'aura', name:'흩날리는 벚꽃', icon:'🌸', cost:16 },
+      { id:'aura_hearts', cat:'aura', name:'하트 오로라링', icon:'💞', cost:20 },
+
+      // 미니 펫친구 (6)
+      { id:'pet_none', cat:'pet', name:'혼자 놀기', icon:'🌷', cost:0 },
+      { id:'pet_bunny', cat:'pet', name:'핑크 아기토끼', icon:'🐰', cost:14 },
+      { id:'pet_puppy', cat:'pet', name:'구름 강아지', icon:'🐶', cost:14 },
+      { id:'pet_cat', cat:'pet', name:'딸기 고양이', icon:'🐱', cost:16 },
+      { id:'pet_unicorn', cat:'pet', name:'아기 유니콘', icon:'🦄', cost:20 },
+      { id:'pet_fairy', cat:'pet', name:'미니 하트요정', icon:'💖', cost:22 },
+
+      // 무대·지도 배경 (6)
+      { id:'bg_pinkcloud', cat:'bg', name:'핑크 구름하늘', icon:'☁️', cost:0 },
+      { id:'bg_castle', cat:'bg', name:'로열 하트성', icon:'🏰', cost:14 },
+      { id:'bg_cafe', cat:'bg', name:'딸기 케이크방', icon:'🍰', cost:14 },
+      { id:'bg_starlight', cat:'bg', name:'별빛 은하수', icon:'🌌', cost:18 },
+      { id:'bg_sakura', cat:'bg', name:'벚꽃잎 정원', icon:'🌸', cost:16 },
+      { id:'bg_rainbow', cat:'bg', name:'무지개 하늘성', icon:'🌈', cost:20 }
     ];
 
     /* =====================================================================
@@ -3135,21 +3665,207 @@
       else if (currentTab === 'game') renderGameView(view);
     }
 
-    function renderHeartTreeSVG() {
-      const totalStars = Object.values(state.stars).reduce((a, b) => a + b, 0);
-      const fruits = Math.min(totalStars, 9);
-      const pos = [[60,44],[90,32],[120,44],[46,68],[76,62],[106,62],[134,68],[66,86],[112,86]];
-      return `<svg viewBox="0 0 180 140" style="width:140px; height:106px;"><ellipse cx="90" cy="128" rx="58" ry="10" fill="#ffb8dc" opacity="0.6"/><path d="M80 126 Q84 96 82 78 L98 78 Q96 96 100 126 Z" fill="#c77d63" stroke="#9e5a44" stroke-width="2"/><circle cx="90" cy="54" r="38" fill="#ff94c8"/><circle cx="56" cy="68" r="28" fill="#ffadd6"/><circle cx="124" cy="68" r="28" fill="#ffadd6"/><circle cx="90" cy="70" r="32" fill="#ffc2e2"/>${pos.map(([x,y],i) => i < fruits ? `<text x="${x}" y="${y}" text-anchor="middle" font-size="18">💖</text>` : `<circle cx="${x}" cy="${y-6}" r="5" fill="#fff" opacity="0.5"/>`).join('')}</svg>`;
+    function renderKingdomWorldSVG(prog) {
+      const s = prog.stageIdx; // 1..6
+      const hearts = Math.min(prog.totalStars, 9);
+      const heartPos = [[105,64],[126,52],[147,64],[94,82],[126,76],[158,82],[106,96],[146,96],[126,92]];
+      const isNight = s >= 5;
+      return `
+        <svg viewBox="0 0 260 144" style="width:100%; max-width:255px; height:122px; border-radius:16px; display:block;" aria-label="성장하는 핑크 왕국">
+          <defs>
+            <linearGradient id="kSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${isNight ? '#583596' : '#ffe4f4'}"/>
+              <stop offset="100%" stop-color="${isNight ? '#b078e6' : '#fff8fc'}"/>
+            </linearGradient>
+            <linearGradient id="kHill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffb8dc"/>
+              <stop offset="100%" stop-color="#ff8ac6"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="260" height="144" rx="16" fill="url(#kSky)"/>
+          <!-- Sky decorations by level -->
+          ${isNight
+            ? `<text x="20" y="26" font-size="14">🌟</text><text x="224" y="24" font-size="15">🌙</text><text x="190" y="34" font-size="11">✨</text><text x="64" y="22" font-size="11">✦</text>`
+            : `<circle cx="30" cy="24" r="13" fill="#ffe169" opacity="0.9"/><ellipse cx="76" cy="24" rx="18" ry="8" fill="#fff" opacity="0.88"/><ellipse cx="208" cy="26" rx="22" ry="9" fill="#fff" opacity="0.88"/>`}
+
+          <!-- Stage 2+: Rainbow Arch -->
+          ${s >= 2 ? `
+            <g fill="none" stroke-linecap="round" opacity="0.72">
+              <path d="M40 124 A90 88 0 0 1 220 124" stroke="#ff85bf" stroke-width="6"/>
+              <path d="M46 124 A84 82 0 0 1 214 124" stroke="#ffe169" stroke-width="5"/>
+              <path d="M52 124 A78 76 0 0 1 208 124" stroke="#7ee8d2" stroke-width="5"/>
+              <path d="M58 124 A72 70 0 0 1 202 124" stroke="#99d4ff" stroke-width="4.5"/>
+            </g>` : ''}
+
+          <!-- Rolling Pink Meadow Hills -->
+          <ellipse cx="64" cy="136" rx="92" ry="30" fill="#ffd1e8"/>
+          <ellipse cx="196" cy="138" rx="98" ry="32" fill="#ffc2e2"/>
+          <ellipse cx="130" cy="142" rx="135" ry="26" fill="url(#kHill)"/>
+
+          <!-- Stage 3+: Left Strawberry Cake House -->
+          ${s >= 3 ? `
+            <g transform="translate(22,82)">
+              <rect x="4" y="18" width="38" height="26" rx="6" fill="#fff5f9" stroke="#ff7eb9" stroke-width="2.2"/>
+              <path d="M0 20 Q23 -2 46 20 Z" fill="#ff5ca8" stroke="#fff" stroke-width="2"/>
+              <path d="M6 20 Q12 26 18 20 Q24 26 30 20 Q36 26 42 20" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+              <rect x="18" y="29" width="10" height="15" rx="5" fill="#ff94c8"/>
+              <text x="16" y="10" font-size="12">🍓</text>
+            </g>` : `
+            <g opacity="0.55">
+              <circle cx="42" cy="116" r="6" fill="#fff"/>
+              <text x="36" y="120" font-size="11">🌱</text>
+            </g>`}
+
+          <!-- Stage 4+: Right Royal Heart Castle -->
+          ${s >= 4 ? `
+            <g transform="translate(184,56)">
+              <rect x="10" y="30" width="44" height="38" rx="5" fill="#fff0f8" stroke="#ff7eb9" stroke-width="2.2"/>
+              <rect x="4" y="22" width="14" height="46" rx="4" fill="#ffc4e3" stroke="#ff5ca8" stroke-width="2"/>
+              <rect x="46" y="22" width="14" height="46" rx="4" fill="#ffc4e3" stroke="#ff5ca8" stroke-width="2"/>
+              <polygon points="2,24 11,6 20,24" fill="#ff479b" stroke="#fff" stroke-width="1.8"/>
+              <polygon points="44,24 53,6 62,24" fill="#ff479b" stroke="#fff" stroke-width="1.8"/>
+              <polygon points="20,32 32,8 44,32" fill="#ffd859" stroke="#fff" stroke-width="2"/>
+              <path d="M26 68 L26 52 A6 6 0 0 1 38 52 L38 68 Z" fill="#f64293"/>
+              <text x="25" y="10" font-size="12">💖</text>
+            </g>` : `
+            <g opacity="0.6">
+              <text x="204" y="114" font-size="15">🌷</text>
+              <text x="222" y="122" font-size="13">🌸</text>
+            </g>`}
+
+          <!-- Center Evolving Heart Tree -->
+          <path d="M118 128 Q121 102 120 88 L132 88 Q131 102 134 128 Z" fill="#c77d63" stroke="#9e5a44" stroke-width="1.8"/>
+          <circle cx="126" cy="68" r="${s >= 2 ? 32 : 25}" fill="#ff94c8"/>
+          <circle cx="100" cy="80" r="${s >= 2 ? 23 : 17}" fill="#ffadd6"/>
+          <circle cx="152" cy="80" r="${s >= 2 ? 23 : 17}" fill="#ffadd6"/>
+          <circle cx="126" cy="82" r="${s >= 2 ? 26 : 20}" fill="#ffc2e2"/>
+          ${heartPos.map(([x,y],i) => i < hearts ? `<text x="${x}" y="${y}" text-anchor="middle" font-size="13">💖</text>` : `<circle cx="${x}" cy="${y-4}" r="3.5" fill="#fff" opacity="0.5"/>`).join('')}
+
+          <!-- Stage 2+ Flowers & Butterflies -->
+          ${s >= 2 ? `<text x="74" y="126" font-size="14">🌸</text><text x="164" y="126" font-size="14">🌺</text><text x="84" y="44" font-size="13">🦋</text>` : ''}
+
+          <!-- Stage 5+ Floating Starlight Clouds -->
+          ${s >= 5 ? `<text x="152" y="30" font-size="15">🌠</text><text x="48" y="54" font-size="14">✨</text>` : ''}
+
+          <!-- Stage 6 Legend Royal Crown Halo -->
+          ${s >= 6 ? `<text x="116" y="28" font-size="22">👑</text><text x="150" y="50" font-size="14">🎆</text><text x="86" y="50" font-size="14">🎆</text>` : ''}
+
+          <!-- Winding Pink Path in Foreground -->
+          <path d="M126 144 Q112 134 134 128 Q154 124 142 118" fill="none" stroke="#fff4fa" stroke-width="8" stroke-linecap="round" opacity="0.75"/>
+        </svg>`;
+    }
+
+    function getNextStageHint(prog) {
+      if (prog.stageIdx === 1) return '다음 진화: Lv.3 🌸 꽃잎 정원·무지개!';
+      if (prog.stageIdx === 2) return '다음 진화: Lv.5 🍓 딸기 케이크 타운!';
+      if (prog.stageIdx === 3) return '다음 진화: Lv.7 🏰 로열 하트 마법성!';
+      if (prog.stageIdx === 4) return '다음 진화: Lv.10 🌌 별빛 구름 궁전!';
+      if (prog.stageIdx === 5) return '다음 진화: Lv.15 👑 이모션 킹덤 레전드!';
+      return '👑 최고 단계 이모션 킹덤 완성!';
+    }
+
+    function tapRoadFriend(id) {
+      const t = getTeenie(id);
+      SFX.sparkle();
+      launchConfetti(10);
+      if (state.activePartner !== id) {
+        state.activePartner = id;
+        saveState();
+        speak(`${t.name}을 만났어! 이제 ${t.name}이랑 함께 모험하자! ${t.cheer}`);
+        render();
+      } else {
+        speak(`${t.name}! ${t.cheer}`);
+      }
+    }
+
+    function tapNextRoadTarget(id) {
+      const t = getTeenie(id);
+      SFX.pop();
+      speak(`다음에 만날 친구는 ${t.name}이야! 섬에서 5문제를 풀거나 하트 큐브 캐치로 바로 만나보자!`);
+    }
+
+    function renderAdventureRoadHTML(prog) {
+      const metIds = state.unlockedTeeniepings || ['hatchuping'];
+      // Show recent met friends (all if <= 10, else first + last 9 so trail stays snappy)
+      const shownMet = metIds.length <= 10 ? metIds : [metIds[0], ...metIds.slice(-9)];
+      const unowned = TEENIEPINGS.filter(t => !metIds.includes(t.id));
+      const nextTarget = unowned[0] || null;
+      const upcoming = unowned.slice(1, 4);
+
+      const parts = [];
+      shownMet.forEach((id, i) => {
+        const t = getTeenie(id);
+        const orderNum = metIds.indexOf(id) + 1;
+        const isPartner = state.activePartner === id;
+        if (i > 0) parts.push(`<div class="road-connector lit"></div>`);
+        parts.push(`
+          <button class="road-node met ${isPartner ? 'current-partner' : ''}" onclick="tapRoadFriend('${t.id}')" title="${t.name}">
+            <div class="road-stone">
+              <div style="width:62px; height:62px;">${renderTeenieSVG(t.id, isPartner ? 'excited' : 'happy', '', isPartner)}</div>
+            </div>
+            <span class="road-node-name">${orderNum}. ${t.name}</span>
+            <span class="road-node-sub">${isPartner ? '💖 함께중' : '✨ 만났어!'}</span>
+          </button>`);
+      });
+
+      if (nextTarget) {
+        parts.push(`<div class="road-connector"></div>`);
+        parts.push(`
+          <button class="road-node next-target" id="roadNextTarget" onclick="tapNextRoadTarget('${nextTarget.id}')">
+            <div class="road-stone">
+              <div style="width:58px; height:58px;">${renderTeenieSVG(nextTarget.id, 'happy', '', false)}</div>
+              <span style="position:absolute; font-size:24px; font-weight:900; color:#fff; text-shadow:0 2px 6px rgba(140,14,72,0.7);">?</span>
+            </div>
+            <span class="road-node-name" style="color:var(--pink-600);">다음: ${nextTarget.name}</span>
+            <span class="road-node-sub" style="background:#ffe680; color:#7a4400;">🎯 5문제/큐브</span>
+          </button>`);
+      }
+
+      upcoming.forEach(u => {
+        parts.push(`<div class="road-connector"></div>`);
+        parts.push(`
+          <button class="road-node locked" onclick="tapNextRoadTarget('${u.id}')">
+            <div class="road-stone">
+              <div style="width:56px; height:56px;">${renderTeenieSVG(u.id, 'happy', '', false)}</div>
+            </div>
+            <span class="road-node-name" style="color:#9e7b8e;">#${u.num} ???</span>
+            <span class="road-node-sub" style="color:#9e7b8e;">🔒 비밀친구</span>
+          </button>`);
+      });
+
+      parts.push(`<div class="road-connector"></div>`);
+      parts.push(`
+        <button class="road-node" onclick="goTab('binder')">
+          <div class="road-stone" style="background:linear-gradient(135deg,#fff,#ffd4eb);">
+            <span style="font-size:28px;">🧚‍♀️</span>
+          </div>
+          <span class="road-node-name" style="color:var(--pink-600);">102명 도감</span>
+          <span class="road-node-sub">전체 보기 →</span>
+        </button>`);
+
+      return `
+        <section class="adventure-road-card" id="adventureRoadCard">
+          <div class="road-head">
+            <div class="road-title">
+              <span>🗺️ 나의 티니핑 만남 모험길</span>
+              <span class="star-mini-tag" style="background:#ffe4f2; color:var(--pink-600);">${prog.metCount} / ${TEENIEPINGS.length}명 만남</span>
+            </div>
+            <button class="cat-pill active" id="btnMapGacha" style="padding:6px 12px; font-size:12.5px;" onclick="openGachaCatch()">🎁 하트 큐브 캐치 (💖15)</button>
+          </div>
+          <div class="road-scroller" id="roadScroller">${parts.join('')}</div>
+        </section>`;
     }
 
     let currentCheerIdx = 0;
     function getPartnerGreeting() {
       const p = getActivePartner();
+      const prog = getKingdomProgress();
+      const nextT = TEENIEPINGS.find(t => !state.unlockedTeeniepings.includes(t.id));
       const lines = [
         p.cheer,
-        `각 섬마다 5세부터 9세까지 난이도를 골라 무한으로 놀 수 있어!`,
-        `어제까지 배운 내용을 "복습하기"로 랜덤 복습도 해보자, ${p.catchphrase}`,
-        `5문제마다 새 티니핑 친구를 캐치할 수 있어!`
+        nextT ? `우리 왕국이 Lv.${prog.level}이 되었어! 조금만 더 놀면 "${nextT.name}" 친구를 만날 수 있어!` : `102명 티니핑 친구를 모두 만났어! 정말 대단해!`,
+        `각 섬마다 5세부터 9세까지 골라 무한으로 놀고, 어제까지 복습도 해보자, ${p.catchphrase}`,
+        `꾸미기 방에서 드레스·날개·펫친구까지 57종으로 예쁘게 꾸며줘!`
       ];
       return lines[currentCheerIdx % lines.length];
     }
@@ -3167,7 +3883,8 @@
 
     function renderMapView(view) {
       const p = getActivePartner();
-      const totalStars = Object.values(state.stars).reduce((a, b) => a + b, 0);
+      const prog = getKingdomProgress();
+      const bgCls = getEquippedBgClass();
 
       const cardsHTML = SECTIONS.map(sec => {
         const m = SECTION_META[sec];
@@ -3215,28 +3932,45 @@
 
       view.innerHTML = `
         ${installBannerHTML}
-        <section class="hero-kingdom">
+        <section class="hero-kingdom ${bgCls}">
+          <div class="kingdom-level-bar" id="kingdomLevelBar">
+            <span class="lv-badge">👑 Lv.${prog.level} · ${prog.rankTitle}</span>
+            <div class="xp-wrap">
+              <div class="xp-label">
+                <span>✨ 왕국 성장 경험치</span>
+                <span>${prog.xpInLevel} / 100 XP (레벨업까지 ${prog.xpNeed})</span>
+              </div>
+              <div class="xp-track"><div class="xp-fill" style="width:${Math.max(6, prog.xpInLevel)}%;"></div></div>
+            </div>
+          </div>
+
           <div class="hero-grid">
             <div class="mascot-stage">
-              <div class="speech-bubble">
+              <div class="speech-bubble" style="color:var(--berry-text);">
                 <p class="speech-text" id="heroSpeechText">${getPartnerGreeting()}</p>
                 <button class="speak-mini-btn" onclick="speak(document.getElementById('heroSpeechText').textContent)" aria-label="다시 듣기">🔊</button>
               </div>
               <button class="mascot-btn" id="heroMascotBtn" onclick="tapMascot()" aria-label="파트너 인사하기">
                 ${renderTeenieSVG(p.id, 'happy')}
               </button>
-              <span class="partner-name-tag">${p.icon} 파트너: ${p.name}</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">
+                <span class="partner-name-tag">${p.icon} 파트너: ${p.name}</span>
+                <button class="partner-name-tag" style="background:#fff; color:var(--pink-600); border:2px solid #ffb5d8; cursor:pointer;" onclick="goTab('dressup')">🎀 꾸미기</button>
+              </div>
             </div>
-            <div class="heart-tree-card">
-              <div class="tree-title">🌳 하트 나무 (별 ${totalStars}개)</div>
-              ${renderHeartTreeSVG()}
+            <div class="heart-tree-card" style="color:var(--berry-text);">
+              <div class="tree-title">🏰 내 핑크 왕국 (단계 ${prog.stageIdx}/6)</div>
+              ${renderKingdomWorldSVG(prog)}
+              <div style="font-size:11.5px; font-weight:900; color:var(--pink-600); text-align:center;">${getNextStageHint(prog)}</div>
               <div class="age-chip-row">
-                <span class="age-badge">🧚‍♀️ 티니핑 ${state.unlockedTeeniepings.length}/${TEENIEPINGS.length}</span>
+                <span class="age-badge">⭐ 별 ${prog.totalStars}개</span>
                 <span class="age-badge">🔥 총 ${state.totalSolved}문제</span>
               </div>
             </div>
           </div>
         </section>
+
+        ${renderAdventureRoadHTML(prog)}
 
         <div class="section-heading">
           <h2>✨ 섬마다 5세~9세 선택 · 무한 학습 & 복습!</h2>
@@ -3472,8 +4206,9 @@
 
     function triggerFiveStreakBonus() {
       const g = activeGame;
+      const beforeLv = getKingdomProgress().level;
       SFX.fanfare();
-      launchConfetti(30);
+      launchConfetti(34);
       state.stars[g.kind] = (state.stars[g.kind] || 0) + 1;
       state.gems += 8;
 
@@ -3482,26 +4217,32 @@
       if (nextTeenie) { state.unlockedTeeniepings.push(nextTeenie.id); caught = nextTeenie; }
       saveState();
 
+      const afterProg = getKingdomProgress();
+      const leveledUp = afterProg.level > beforeLv;
+
       speak(caught
-        ? `우와! 5문제 연속 성공! 새로운 티니핑 친구 ${caught.name}을 캐치했어! 계속 더 풀까?`
+        ? (leveledUp
+            ? `우와! 레벨업! 왕국이 레벨 ${afterProg.level}이 되고, 새로운 티니핑 친구 ${caught.name}을 만났어!`
+            : `우와! 5문제 연속 성공! 새로운 티니핑 친구 ${caught.name}을 만났어! 모험길에 합류했대!`)
         : `우와! 5문제 연속 성공! 하트 보석 선물이야! 계속 더 풀까?`, 'cheer');
 
       showModal(`
         <div class="modal-card">
+          ${leveledUp ? `<div style="display:inline-block; background:linear-gradient(135deg,#ffd859,#ff7eb9); color:#6b1d3d; font-size:13.5px; font-weight:900; padding:4px 12px; border-radius:999px; margin-bottom:6px;">🎉 왕국 LEVEL UP! Lv.${afterProg.level} ${afterProg.rankTitle}!</div>` : ''}
           <div style="font-size:20px; font-weight:900; color:var(--pink-600); margin-bottom:4px;">🎉 ${g.sessionSolved}문제 달성! 보너스 선물!</div>
-          <p style="font-size:17px; font-weight:900; margin:4px 0 10px;">보너스 하트 <span style="color:var(--pink-500); font-size:22px;">+8 💖</span></p>
+          <p style="font-size:16px; font-weight:900; margin:4px 0 10px;">보너스 하트 <span style="color:var(--pink-500); font-size:21px;">+8 💖</span> · 왕국 Lv.${afterProg.level}</p>
           ${caught ? `
             <div style="background:linear-gradient(135deg,#fff4fa,#ffe6a8); border:3px solid #ff94c8; border-radius:24px; padding:12px; margin-bottom:14px;">
-              <div style="font-size:14px; font-weight:900; color:var(--pink-600);">✨ 새 티니핑 캐치 성공! ✨</div>
-              <div style="width:128px; height:128px; margin:4px auto;">${renderTeenieSVG(caught.id, 'excited', 'bounce', false)}</div>
+              <div style="font-size:14px; font-weight:900; color:var(--pink-600);">✨ #${caught.num} ${caught.name} 만남 대성공! ✨</div>
+              <div style="width:124px; height:124px; margin:4px auto;">${renderTeenieSVG(caught.id, 'excited', 'bounce', false)}</div>
               <div style="font-size:20px; font-weight:900;">${caught.icon} ${caught.name}</div>
-              <div style="font-size:13px; font-weight:800; color:var(--berry-soft); margin-top:2px;">"${caught.cheer}"</div>
+              <div style="font-size:12.5px; font-weight:800; color:var(--berry-soft); margin-top:2px;">🗺️ 모험길에 ${caught.name} 친구가 합류했어요! (${afterProg.metCount}/${TEENIEPINGS.length})</div>
               <button class="mini-action-btn partner" style="margin-top:8px; max-width:210px;" onclick="setPartner('${caught.id}', true)">💖 ${caught.name}과 바로 함께 놀기!</button>
             </div>
           ` : `<div style="width:136px; height:136px; margin:0 auto 10px;">${renderTeenieSVG(state.activePartner, 'excited', 'bounce')}</div>`}
           <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
             <button class="jelly-btn jelly-pink" style="flex:1; min-width:135px; font-size:16px; white-space:nowrap;" onclick="continueEndlessQuiz()">✨ 계속 풀기!</button>
-            <button class="jelly-btn jelly-white" style="flex:1; min-width:115px; font-size:16px; white-space:nowrap;" onclick="closeModal(); goTab('map');">⏹️ 그만하기</button>
+            <button class="jelly-btn jelly-white" style="flex:1; min-width:115px; font-size:16px; white-space:nowrap;" onclick="closeModal(); goTab('map');">🗺️ 지도 보기</button>
           </div>
         </div>
       `);
@@ -3853,37 +4594,152 @@
     }
 
     /* =====================================================================
-       10. TEENIEPING ROSTER & DRESS-UP ROOM
+       10. 102-TEENIEPING BINDER, HEART CUBE GACHA & 8-CATEGORY DRESS-UP STUDIO
        ===================================================================== */
+    const RARITY_META = {
+      royal: { cls: 'rarity-royal', label: '👑 로열' },
+      rare: { cls: 'rarity-rare', label: '✨ 레어' },
+      common: { cls: 'rarity-common', label: '🌸 일반' }
+    };
+
     function renderBinderView(view) {
+      const metCount = state.unlockedTeeniepings.length;
+      const pct = Math.round((metCount / TEENIEPINGS.length) * 100);
+      const list = binderRegion === 'owned'
+        ? TEENIEPINGS.filter(t => state.unlockedTeeniepings.includes(t.id))
+        : TEENIEPINGS.filter(t => t.region === binderRegion);
+
       view.innerHTML = `
-        <div class="section-heading"><h2>🧚‍♀️ 티니핑 친구 도감 (${state.unlockedTeeniepings.length}/${TEENIEPINGS.length})</h2></div>
-        <p style="margin:0; font-size:14.5px; font-weight:800; color:var(--berry-soft); padding:0 4px;">
-          💖 5문제를 풀거나 하트 보석으로 <b>하츄핑·말랑핑·토실핑·샤샤핑</b> 등 16종 티니핑을 캐치하고 파트너로 함께 놀아봐요!
-        </p>
+        <div class="section-heading" style="flex-wrap:wrap; gap:8px;">
+          <h2>🧚‍♀️ 102종 티니핑 도감 (${metCount}/${TEENIEPINGS.length})</h2>
+          <button class="cat-pill active" id="btnBinderGacha" style="padding:7px 13px; font-size:13px;" onclick="openGachaCatch()">🎁 랜덤 하트 큐브 캐치 (💖15)</button>
+        </div>
+
+        <div class="kingdom-level-bar" style="margin-bottom:2px;">
+          <span class="lv-badge">💖 수집률 ${pct}%</span>
+          <div class="xp-wrap">
+            <div class="xp-label">
+              <span>5문제 풀기 또는 하트 큐브로 102명 친구를 모두 만나보자!</span>
+              <span>${metCount} / ${TEENIEPINGS.length}명</span>
+            </div>
+            <div class="xp-track"><div class="xp-fill" style="width:${Math.max(4, pct)}%;"></div></div>
+          </div>
+        </div>
+
+        <div class="region-tabs" role="tablist" aria-label="티니핑 지역 선택">
+          ${TEENIEPING_REGIONS.map(reg => {
+            const cnt = reg.id === 'owned'
+              ? metCount
+              : TEENIEPINGS.filter(t => t.region === reg.id && state.unlockedTeeniepings.includes(t.id)).length;
+            const tot = reg.id === 'owned' ? metCount : TEENIEPINGS.filter(t => t.region === reg.id).length;
+            const labelCnt = reg.id === 'owned' ? `${cnt}` : `${cnt}/${tot}`;
+            return `<button class="cat-pill ${binderRegion === reg.id ? 'active' : ''}" id="reg-${reg.id}" style="white-space:nowrap;" onclick="binderRegion='${reg.id}'; SFX.pop(); render();">${reg.label} (${labelCnt})</button>`;
+          }).join('')}
+        </div>
+
         <section class="teenie-grid">
-          ${TEENIEPINGS.map(t => {
+          ${list.map(t => {
             const isOwned = state.unlockedTeeniepings.includes(t.id);
             const isPartner = state.activePartner === t.id;
+            const rm = RARITY_META[t.rarity] || RARITY_META.common;
             return `
               <div class="teenie-card ${isOwned ? '' : 'locked'} ${isPartner ? 'active-partner' : ''}">
                 ${isOwned ? '<div class="holo-shine"></div>' : ''}
-                <span style="font-size:11.5px; font-weight:900; padding:2px 9px; border-radius:999px; background:rgba(255,255,255,0.85); color:${isPartner ? '#d92374' : isOwned ? '#24a87e' : '#8a687a'};">
-                  ${isPartner ? '💖 함께 노는 중' : isOwned ? '✨ 캐치 완료' : '🔒 아직 비밀'}
-                </span>
+                <div style="display:flex; align-items:center; justify-content:space-between; width:100%; gap:4px;">
+                  <span style="font-size:11px; font-weight:900; color:var(--berry-soft);">#${t.num}</span>
+                  <span class="rarity-tag ${rm.cls}">${rm.label}</span>
+                </div>
                 <div class="teenie-avatar-box" onclick="tapTeenieAvatar('${t.id}')" style="cursor:pointer;">
                   ${renderTeenieSVG(t.id, isPartner ? 'excited' : 'happy', '', false)}
                 </div>
                 <div>
-                  <div style="font-size:16px; font-weight:900;">${t.icon} ${t.name}</div>
+                  <div style="font-size:15.5px; font-weight:900;">${t.icon} ${t.name}</div>
                   <div style="font-size:11.5px; font-weight:800; color:var(--berry-soft);">${t.title}</div>
                 </div>
-                ${isPartner ? `<button class="mini-action-btn selected" onclick="tapTeenieAvatar('${t.id}')">🔊 인사 듣기</button>`
+                ${isPartner ? `<button class="mini-action-btn selected" onclick="tapTeenieAvatar('${t.id}')">💖 함께중 · 인사</button>`
                   : isOwned ? `<button class="mini-action-btn partner" onclick="setPartner('${t.id}')">💖 파트너 선택</button>`
                   : `<button class="mini-action-btn catch" onclick="catchTeenieWithGems('${t.id}')">💎 💖${t.cost} 캐치!</button>`}
               </div>`;
           }).join('')}
         </section>`;
+    }
+
+    function openGachaCatch() {
+      const GACHA_COST = 15;
+      const unowned = TEENIEPINGS.filter(t => !state.unlockedTeeniepings.includes(t.id));
+      if (unowned.length === 0) {
+        SFX.fanfare();
+        speak('우와! 102명 티니핑 친구를 모두 만났어! 정말 최고야!');
+        return;
+      }
+      if (state.gems < GACHA_COST) {
+        SFX.oops();
+        const need = GACHA_COST - state.gems;
+        speak(`하트 큐브를 열려면 하트 보석이 ${need}개 더 필요해! 섬에서 재미있게 놀고 모아오자!`);
+        showModal(`
+          <div class="modal-card">
+            <div style="font-size:20px; font-weight:900; color:var(--pink-600); margin-bottom:6px;">🎁 하트 큐브 캐치</div>
+            <div style="font-size:52px; margin:8px 0;">💖</div>
+            <p style="font-size:15px; font-weight:800; color:var(--berry-text); line-height:1.5; margin:6px 0 14px;">
+              하트 보석이 <b>${need}개</b> 더 있으면<br/>새로운 티니핑 친구를 바로 만날 수 있어요!
+            </p>
+            <button class="jelly-btn jelly-pink" style="width:100%;" onclick="closeModal(); goTab('map');">🚀 모험하러 가기!</button>
+          </div>
+        `);
+        return;
+      }
+
+      const beforeLv = getKingdomProgress().level;
+      state.gems -= GACHA_COST;
+      // For the first few catches, favor iconic Region 1 friends so the child meets 말랑핑·토실핑·샤샤핑 early; otherwise full 102 random!
+      const earlyPool = state.unlockedTeeniepings.length < 5 ? unowned.filter(t => t.region === 'r1') : [];
+      const pickPool = earlyPool.length ? earlyPool : unowned;
+      const caught = pickOne(pickPool);
+      state.unlockedTeeniepings.push(caught.id);
+      saveState();
+
+      const afterProg = getKingdomProgress();
+      const leveledUp = afterProg.level > beforeLv;
+      const rm = RARITY_META[caught.rarity] || RARITY_META.common;
+
+      SFX.sparkle();
+      showModal(`
+        <div class="modal-card" id="gachaModalCard">
+          <div style="font-size:20px; font-weight:900; color:var(--pink-600); margin-bottom:8px;">🎁 하트 큐브가 반짝여요!</div>
+          <div class="gacha-cube-anim">💝</div>
+          <p style="font-size:15px; font-weight:900; color:var(--berry-soft); margin:10px 0 0;">두근두근… 어떤 티니핑 친구가 나올까?</p>
+        </div>
+      `);
+
+      setTimeout(() => {
+        SFX.fanfare();
+        launchConfetti(38);
+        speak(leveledUp
+          ? `짠! ${caught.name}을 만났어! 그리고 왕국이 레벨 ${afterProg.level}로 레벨업했어! ${caught.cheer}`
+          : `짠! 새로운 티니핑 친구 ${caught.name}을 만났어! ${caught.cheer}`, 'cheer');
+        showModal(`
+          <div class="modal-card">
+            ${leveledUp ? `<div style="display:inline-block; background:linear-gradient(135deg,#ffd859,#ff7eb9); color:#6b1d3d; font-size:13.5px; font-weight:900; padding:4px 12px; border-radius:999px; margin-bottom:6px;">🎉 왕국 LEVEL UP! Lv.${afterProg.level} ${afterProg.rankTitle}!</div>` : ''}
+            <div style="display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:4px;">
+              <span class="rarity-tag ${rm.cls}">${rm.label}</span>
+              <span style="font-size:14px; font-weight:900; color:var(--pink-600);">#${caught.num} 새 친구 만남!</span>
+            </div>
+            <div style="width:146px; height:146px; margin:4px auto;">${renderTeenieSVG(caught.id, 'excited', 'bounce', false)}</div>
+            <div style="font-size:22px; font-weight:900;">${caught.icon} ${caught.name}</div>
+            <div style="font-size:13px; font-weight:800; color:var(--berry-soft); margin:2px 0 10px;">"${caught.cheer}"</div>
+            <div style="font-size:12.5px; font-weight:900; color:var(--pink-600); background:#fff4fa; border-radius:14px; padding:6px 10px; margin-bottom:12px;">
+              🗺️ 모험길에 ${caught.name} 친구가 합류했어요! (${afterProg.metCount}/${TEENIEPINGS.length})
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button class="jelly-btn jelly-pink" style="width:100%;" onclick="setPartner('${caught.id}', true)">💖 ${caught.name}과 바로 함께 놀기!</button>
+              <div style="display:flex; gap:8px;">
+                <button class="jelly-btn jelly-gold" style="flex:1; font-size:14.5px;" onclick="openGachaCatch()">🎁 한 번 더! (💖15)</button>
+                <button class="back-btn" style="flex:1; height:48px;" onclick="closeModal(); render();">닫기</button>
+              </div>
+            </div>
+          </div>
+        `);
+      }, 900);
     }
 
     function tapTeenieAvatar(id) {
@@ -3905,35 +4761,77 @@
       const t = getTeenie(id);
       if (state.unlockedTeeniepings.includes(id)) return;
       if (state.gems < t.cost) { SFX.oops(); speak(`하트 보석이 ${t.cost - state.gems}개 더 필요해! 놀이로 모아오자!`); return; }
+      const beforeLv = getKingdomProgress().level;
       state.gems -= t.cost; state.unlockedTeeniepings.push(id); state.activePartner = id; saveState();
-      SFX.fanfare(); launchConfetti(26); speak(`짠! ${t.name} 캐치 대성공! ${t.cheer}`); render();
+      const afterLv = getKingdomProgress().level;
+      SFX.fanfare(); launchConfetti(28);
+      speak(afterLv > beforeLv
+        ? `짠! ${t.name} 캐치 대성공! 왕국이 레벨 ${afterLv}로 레벨업했어! ${t.cheer}`
+        : `짠! ${t.name} 캐치 대성공! 모험길에 합류했어! ${t.cheer}`);
+      render();
+    }
+
+    let dressupMood = 'happy';
+    function randomDressUp() {
+      DRESSUP_CATS.forEach(c => {
+        const ownedInCat = DRESSUP_ITEMS.filter(i => i.cat === c.k && state.ownedItems.includes(i.id));
+        if (ownedInCat.length > 0) {
+          state.equipped[c.k] = pickOne(ownedInCat).id;
+        }
+      });
+      dressupMood = 'excited';
+      saveState();
+      SFX.fanfare();
+      launchConfetti(20);
+      speak(`짠! ${getActivePartner().name} 랜덤 마법 변신 완료!`);
+      render();
+    }
+
+    function poseDressUp() {
+      dressupMood = 'excited';
+      SFX.sparkle();
+      launchConfetti(24);
+      speak(`찰칵! ${getActivePartner().name} 반짝 포즈! 너무 예쁘지? ${getActivePartner().catchphrase}`);
+      render();
     }
 
     function renderDressupView(view) {
       const p = getActivePartner();
-      const cats = [{ k:'hat', label:'👑 머리' }, { k:'face', label:'👓 얼굴' }, { k:'wand', label:'💖 요술봉' }, { k:'aura', label:'🌈 마법 배경' }];
       const items = DRESSUP_ITEMS.filter(i => i.cat === dressupCategory);
+      const bgCls = getEquippedBgClass();
+      const ownedCount = state.ownedItems.length;
+      const totalItems = DRESSUP_ITEMS.length;
+
       view.innerHTML = `
-        <div class="section-heading"><h2>🎀 ${p.name} 꾸미기 방</h2></div>
+        <div class="section-heading" style="flex-wrap:wrap; gap:8px;">
+          <h2>🎀 ${p.name} 마법 꾸미기 방</h2>
+          <span class="star-mini-tag" style="background:#fff; color:var(--pink-600); border:2px solid #ffb5d8;">✨ 보유 ${ownedCount}/${totalItems}종</span>
+        </div>
         <section class="dressup-layout">
-          <div class="dressup-stage">
-            <div style="width:200px; height:200px;">${renderTeenieSVG(p.id, 'happy', 'bounce', true)}</div>
-            <div style="font-size:15.5px; font-weight:900; color:var(--pink-600);">${p.icon} ${p.name} · 💖 하트 보석 ${state.gems}개</div>
-            <button class="back-btn" style="height:36px; font-size:13px;" onclick="goTab('binder')">🧚‍♀️ 다른 티니핑으로 바꾸기</button>
+          <div class="dressup-stage ${bgCls}" id="dressupStage">
+            <div style="width:212px; height:212px;">${renderTeenieSVG(p.id, dressupMood, 'bounce', true)}</div>
+            <div style="background:rgba(255,255,255,0.92); color:var(--pink-600); padding:5px 14px; border-radius:999px; font-size:14.5px; font-weight:900; box-shadow:0 3px 8px rgba(0,0,0,0.08);">
+              ${p.icon} ${p.name} · 💖 하트 보석 ${state.gems}개
+            </div>
+            <div class="dressup-stage-tools">
+              <button class="cat-pill active" id="btnRandomDress" style="padding:7px 12px; font-size:12.5px;" onclick="randomDressUp()">🎲 랜덤 코디</button>
+              <button class="cat-pill" id="btnPoseDress" style="padding:7px 12px; font-size:12.5px;" onclick="poseDressUp()">📸 반짝 포즈!</button>
+              <button class="cat-pill" style="padding:7px 12px; font-size:12.5px;" onclick="goTab('binder')">🧚‍♀️ 친구 바꾸기</button>
+            </div>
           </div>
           <div style="display:flex; flex-direction:column; gap:12px;">
-            <div class="dressup-cats">
-              ${cats.map(c => `<button class="cat-pill ${dressupCategory === c.k ? 'active' : ''}" onclick="dressupCategory='${c.k}'; SFX.pop(); render();">${c.label}</button>`).join('')}
+            <div class="dressup-cats" role="tablist" aria-label="꾸미기 카테고리">
+              ${DRESSUP_CATS.map(c => `<button class="cat-pill ${dressupCategory === c.k ? 'active' : ''}" id="dcat-${c.k}" onclick="dressupCategory='${c.k}'; dressupMood='happy'; SFX.pop(); render();">${c.label}</button>`).join('')}
             </div>
             <div class="item-grid">
               ${items.map(item => {
                 const owned = state.ownedItems.includes(item.id);
                 const equipped = state.equipped[item.cat] === item.id;
                 return `
-                  <button class="dress-item ${equipped ? 'equipped' : ''}" onclick="tapDressItem('${item.id}')">
-                    <span style="font-size:36px;">${item.icon}</span>
-                    <span style="font-size:15px; font-weight:900;">${item.name}</span>
-                    <span style="font-size:12.5px; font-weight:900; padding:3px 10px; border-radius:999px; background:${equipped ? '#f64293' : owned ? '#ffe4f2' : '#fff3c4'}; color:${equipped ? '#fff' : owned ? '#d92374' : '#9c6200'};">
+                  <button class="dress-item ${equipped ? 'equipped' : ''}" id="ditem-${item.id}" onclick="tapDressItem('${item.id}')">
+                    <span style="font-size:34px;">${item.icon}</span>
+                    <span style="font-size:14px; font-weight:900;">${item.name}</span>
+                    <span style="font-size:12px; font-weight:900; padding:3px 10px; border-radius:999px; background:${equipped ? '#f64293' : owned ? '#ffe4f2' : '#fff3c4'}; color:${equipped ? '#fff' : owned ? '#d92374' : '#9c6200'};">
                       ${equipped ? '✨ 착용 중' : owned ? '착용하기' : `💖 ${item.cost}개`}
                     </span>
                   </button>`;
@@ -3947,12 +4845,18 @@
       const item = DRESSUP_ITEMS.find(i => i.id === itemId);
       if (!item) return;
       if (state.ownedItems.includes(itemId)) {
-        state.equipped[item.cat] = itemId; SFX.sparkle(); launchConfetti(8);
-        speak(`우와! ${item.name}, ${getActivePartner().name}한테 너무 잘 어울려!`); render(); return;
+        state.equipped[item.cat] = itemId;
+        dressupMood = 'excited';
+        SFX.sparkle(); launchConfetti(10);
+        speak(`우와! ${item.name}, ${getActivePartner().name}한테 너무 잘 어울려!`);
+        render(); return;
       }
       if (state.gems >= item.cost) {
         state.gems -= item.cost; state.ownedItems.push(itemId); state.equipped[item.cat] = itemId;
-        SFX.fanfare(); launchConfetti(18); speak(`짠! ${item.name} 선물 고마워!`); render();
+        dressupMood = 'excited';
+        SFX.fanfare(); launchConfetti(20);
+        speak(`짠! ${item.name} 선물 고마워!`);
+        render();
       } else {
         SFX.oops(); speak(`하트 보석이 ${item.cost - state.gems}개 더 필요해!`);
       }
@@ -4200,7 +5104,7 @@
     }
     function setVoiceProvider(prov) { state.voiceProvider = prov; saveState(); SFX.pop(); openParentDashboard(); }
     function setSpeechRate(rate) { state.speechRate = rate; saveState(); SFX.pop(); openParentDashboard(); }
-    function giftBonusGems() { state.gems += 50; saveState(); SFX.fanfare(); openParentDashboard(); }
+    function giftBonusGems() { state.gems += 50; saveState(); render(); SFX.fanfare(); openParentDashboard(); }
     function resetAllProgress() {
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
       saveClipToDB('praise', ''); saveClipToDB('cheer', '');
@@ -4496,7 +5400,7 @@
     /* =====================================================================
        12. PWA APP INSTALL & ZERO-REINSTALL OTA AUTO-UPDATE ENGINE
        ===================================================================== */
-    const APP_VERSION = '4.0.2';
+    const APP_VERSION = '4.1.0';
     let deferredInstallPrompt = null;
     let installBannerDismissed = false;
     let pwaStatusText = '';
