@@ -1989,6 +1989,87 @@
       100% { transform: scale(1) rotate(0deg); opacity: 1; }
     }
 
+    /* Big Bold Character / Number / Word Display Card (English & Phonics!) */
+    .big-char-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 92px;
+      padding: 10px 24px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff4fa 100%);
+      border: 3px solid #ffc0df;
+      box-shadow: 0 6px 0 #f2a2cb, 0 8px 18px rgba(246, 66, 147, 0.14);
+      font-size: 58px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    /* Magic Lamp Genie Swoosh Partner Transition */
+    .genie-modal-exit {
+      animation: genieModalVanish 0.34s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards !important;
+      pointer-events: none !important;
+    }
+    @keyframes genieModalVanish {
+      0% { transform: scale(1) skewX(0deg); opacity: 1; filter: blur(0px); }
+      45% { transform: scale(0.78, 1.12) skewX(-6deg); opacity: 0.8; filter: blur(1px); }
+      100% { transform: scale(0.18, 0.42) translateY(-30px) skewX(-12deg); opacity: 0; filter: blur(6px); }
+    }
+    .genie-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .genie-flyer {
+      position: fixed;
+      left: 0;
+      top: 0;
+      transform-origin: center center;
+      will-change: transform, opacity, filter;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.96) 0%, rgba(255,220,245,0.72) 55%, rgba(124,232,255,0.28) 85%, transparent 100%);
+      box-shadow: 0 0 28px rgba(255, 130, 210, 0.85), 0 0 54px rgba(255, 224, 102, 0.65);
+    }
+    .genie-dust {
+      position: fixed;
+      pointer-events: none;
+      font-size: 18px;
+      will-change: transform, opacity;
+      animation: genieDustFade 0.62s ease-out forwards;
+    }
+    @keyframes genieDustFade {
+      0% { transform: translate(-50%, -50%) scale(0.6) rotate(0deg); opacity: 1; }
+      100% { transform: translate(-50%, -50%) translate(var(--dx, 0px), var(--dy, -22px)) scale(1.35) rotate(140deg); opacity: 0; }
+    }
+    .genie-land-ring {
+      position: fixed;
+      border-radius: 50%;
+      border: 4px solid #ffd859;
+      box-shadow: 0 0 18px #ff7eb9, inset 0 0 14px #7ce8ff;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.35);
+      animation: genieLandBurst 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes genieLandBurst {
+      0% { transform: translate(-50%, -50%) scale(0.35); opacity: 1; }
+      60% { transform: translate(-50%, -50%) scale(1.35); opacity: 0.9; }
+      100% { transform: translate(-50%, -50%) scale(1.85); opacity: 0; }
+    }
+    .genie-target-pop {
+      animation: genieTargetBounce 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+    @keyframes genieTargetBounce {
+      0% { transform: scale(0.55); filter: brightness(1.45); }
+      60% { transform: scale(1.18); filter: brightness(1.15); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+
     /* Powerful Dress-Up Studio Backdrops */
     .stage-bg-pinkcloud { background: radial-gradient(circle at 50% 42%, #fff 0%, #ffd8ec 68%, #ffb7dc 100%) !important; }
     .stage-bg-castle { background: radial-gradient(circle at 50% 25%, #fff5cc 0%, #ffc8e6 52%, #d8a6ff 100%) !important; }
@@ -2878,6 +2959,12 @@
         // Shimmering royal harp glissando + grand celebratory chord arpeggio!
         [523.2, 659.3, 783.9, 987.8, 1046.5, 1318.5, 1567.9].forEach((f, i) => playTone(f, 0.24, 'sine', 0.14, i * 0.065));
         [523.2, 783.9, 1046.5, 1318.5, 1567.9, 2093.0].forEach((f, i) => playTone(f, i === 5 ? 0.65 : 0.28, 'triangle', 0.16, 0.52 + i * 0.09));
+      },
+      genieSwoosh() {
+        // Airy Magic Lamp rising swirl glissando + sparkling arrival chime!
+        [440, 554.4, 659.3, 880, 1108.7, 1318.5, 1760].forEach((f, i) => playTone(f, 0.16, 'sine', 0.11, i * 0.048));
+        playTone(1046.5, 0.24, 'triangle', 0.14, 0.62);
+        playTone(1567.9, 0.34, 'sine', 0.16, 0.70);
       }
     };
 
@@ -7280,15 +7367,64 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function render() {
+    let lastRenderedTab = '';
+    let lastRenderedGameMode = '';
+
+    function render(opts = {}) {
       destroyAll3DStages();
       saveState();
       const view = document.getElementById('mainView');
+      const curMode = (currentTab === 'game' && activeGame) ? activeGame.mode : '';
+      const sameScreen = (lastRenderedTab === currentTab) && (currentTab !== 'game' || lastRenderedGameMode === curMode) && !opts.resetScroll;
+
+      let savedWinY = 0, savedWinX = 0;
+      const savedSubScrolls = {};
+      if (sameScreen && view) {
+        savedWinY = window.scrollY || document.documentElement.scrollTop || 0;
+        savedWinX = window.scrollX || document.documentElement.scrollLeft || 0;
+        ['dressupCatsBar', 'advChapterBar', 'binderRegionTabs'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) savedSubScrolls[id] = el.scrollLeft;
+        });
+        // Lock height BEFORE innerHTML swap so mobile/Samsung Browser never clamps window.scrollY to 0!
+        if (savedWinY > 0 && view.offsetHeight > 0) {
+          view.style.minHeight = view.offsetHeight + 'px';
+        }
+      } else if (view) {
+        view.style.minHeight = '';
+      }
+
       if (currentTab === 'map') renderMapView(view);
       else if (currentTab === 'adventure') renderAdventureFullView(view);
       else if (currentTab === 'binder') renderBinderView(view);
       else if (currentTab === 'dressup') renderDressupView(view);
       else if (currentTab === 'game') renderGameView(view);
+
+      lastRenderedTab = currentTab;
+      lastRenderedGameMode = curMode;
+
+      if (sameScreen) {
+        const restoreAllScrolls = () => {
+          Object.keys(savedSubScrolls).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.scrollLeft = savedSubScrolls[id];
+          });
+          if (savedWinY > 0 || savedWinX > 0) {
+            window.scrollTo(savedWinX, savedWinY);
+          }
+        };
+        restoreAllScrolls();
+        requestAnimationFrame(() => {
+          restoreAllScrolls();
+          if (view) view.style.minHeight = '';
+          if (savedWinY > 0 || savedWinX > 0) {
+            const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            window.scrollTo(savedWinX, Math.min(savedWinY, maxY));
+          }
+        });
+      } else {
+        window.scrollTo(0, 0);
+      }
     }
 
     const CLEAN_ISLAND_TITLES = {
@@ -8233,8 +8369,8 @@
       `);
     }
 
-    function continueEndlessQuiz() {
-      closeModal();
+    function continueEndlessQuiz(opts = {}) {
+      if (!opts.keepModal) closeModal();
       const g = activeGame;
       if (!g || g.mode !== 'quiz') return;
       g.cycleCount = 0;
@@ -8243,7 +8379,7 @@
       g.mood = 'happy';
       g.feedback = null;
       render();
-      speak(g.question.speakText);
+      if (!opts.skipSpeak && g.question && g.question.speakText) speak(g.question.speakText);
     }
 
     /* =====================================================================
@@ -8416,8 +8552,8 @@
               `}
 
               <div class="trace-toolbar">
-                ${BRUSH_COLORS.map(col => `<button class="color-dot ${!g.stampMode && g.color === col ? 'active' : ''}" style="background:${col};" onclick="activeGame.color='${col}'; activeGame.stampMode=false; SFX.pop(); render();"></button>`).join('')}
-                <button class="cat-pill ${g.stampMode ? 'active' : ''}" onclick="activeGame.stampMode=!activeGame.stampMode; SFX.pop(); render();">💖 도장</button>
+                ${BRUSH_COLORS.map(col => `<button class="color-dot ${!g.stampMode && g.color === col ? 'active' : ''}" data-color="${col}" style="background:${col};" onclick="setTraceColor('${col}')"></button>`).join('')}
+                <button class="cat-pill ${g.stampMode ? 'active' : ''}" id="btnTraceStamp" onclick="toggleTraceStamp()">💖 도장</button>
                 <button class="cat-pill" onclick="clearTraceCanvas()">🧹 지우기</button>
               </div>
 
@@ -8427,6 +8563,29 @@
         </section>
       `;
       requestAnimationFrame(setupTraceCanvas);
+    }
+
+    function setTraceColor(col) {
+      if (!activeGame || activeGame.mode !== 'trace') return;
+      activeGame.color = col;
+      activeGame.stampMode = false;
+      SFX.pop();
+      document.querySelectorAll('.trace-toolbar .color-dot').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.color === col);
+      });
+      const stampBtn = document.getElementById('btnTraceStamp');
+      if (stampBtn) stampBtn.classList.remove('active');
+    }
+
+    function toggleTraceStamp() {
+      if (!activeGame || activeGame.mode !== 'trace') return;
+      activeGame.stampMode = !activeGame.stampMode;
+      SFX.pop();
+      const stampBtn = document.getElementById('btnTraceStamp');
+      if (stampBtn) stampBtn.classList.toggle('active', !!activeGame.stampMode);
+      document.querySelectorAll('.trace-toolbar .color-dot').forEach(btn => {
+        btn.classList.toggle('active', !activeGame.stampMode && btn.dataset.color === activeGame.color);
+      });
     }
 
     function setupTraceCanvas() {
@@ -8645,12 +8804,23 @@
       `;
     }
 
+    function syncMemoryCardsUI() {
+      const g = activeGame;
+      if (!g || g.mode !== 'memory') return;
+      const cards = document.querySelectorAll('.memory-grid .mem-card');
+      if (cards.length !== g.deck.length) { render(); return; }
+      g.deck.forEach((c, i) => {
+        cards[i].classList.toggle('flipped', !!c.flipped);
+        cards[i].classList.toggle('matched', !!c.matched);
+      });
+    }
+
     function flipMemoryCard(idx) {
       const g = activeGame;
       if (!g || g.mode !== 'memory' || g.locked) return;
       const card = g.deck[idx];
       if (card.flipped || card.matched) return;
-      SFX.pop(); card.flipped = true; g.openIdx.push(idx); render();
+      SFX.pop(); card.flipped = true; g.openIdx.push(idx); syncMemoryCardsUI();
       if (g.openIdx.length === 2) {
         g.locked = true;
         const [i1, i2] = g.openIdx;
@@ -8659,7 +8829,8 @@
         if (c1.pairId === c2.pairId) {
           c1.matched = true; c2.matched = true; state.stats.play.right += 1; state.totalSolved += 1;
           SFX.correct(); speak('짝꿍을 찾았어!');
-          g.openIdx = []; g.locked = false; render();
+          saveState();
+          g.openIdx = []; g.locked = false; syncMemoryCardsUI();
           if (g.deck.every(c => c.matched)) {
             setTimeout(() => {
               SFX.fanfare(); launchConfetti(26); state.stars.play += 1; state.gems += 10; saveState();
@@ -8681,7 +8852,7 @@
           SFX.oops();
           setTimeout(() => {
             if (!activeGame || activeGame.mode !== 'memory') return;
-            c1.flipped = false; c2.flipped = false; g.openIdx = []; g.locked = false; render();
+            c1.flipped = false; c2.flipped = false; g.openIdx = []; g.locked = false; syncMemoryCardsUI();
           }, 800);
         }
       }
@@ -8721,7 +8892,7 @@
           </div>
         </div>
 
-        <div class="region-tabs" role="tablist" aria-label="티니핑 지역 선택">
+        <div class="region-tabs" id="binderRegionTabs" role="tablist" aria-label="티니핑 지역 선택">
           ${TEENIEPING_REGIONS.map(reg => {
             const cnt = reg.id === 'owned'
               ? metCount
@@ -8885,12 +9056,251 @@
       openTeenie3DModal(id);
     }
 
+    let genieModalCloseTimer = null;
+    let genieTransitionRaf = null;
+
+    function playGeniePartnerTransition(teenieId, srcRect) {
+      try {
+        if (genieTransitionRaf) { cancelAnimationFrame(genieTransitionRaf); genieTransitionRaf = null; }
+        const oldLayer = document.getElementById('genieTransitionLayer');
+        if (oldLayer) oldLayer.remove();
+
+        const vw = window.innerWidth || 390;
+        const vh = window.innerHeight || 844;
+        const srcCx = srcRect ? (srcRect.left + srcRect.width / 2) : vw * 0.5;
+        const srcCy = srcRect ? (srcRect.top + srcRect.height / 2) : vh * 0.44;
+        const srcSize = srcRect ? Math.max(76, Math.min(138, Math.min(srcRect.width, srcRect.height) * 0.78)) : 112;
+
+        // Locate the exact destination partner slot on the next screen
+        const dstEl = document.querySelector('#mainView .prompt-mascot-mini')
+          || document.getElementById('hero3DWrap')
+          || document.getElementById('dressup3DCanvas')
+          || document.querySelector(`#advNode-${teenieId} .adv-stone`)
+          || document.querySelector('.teenie-card.active-partner .teenie-avatar-box');
+
+        const dstRect = dstEl ? dstEl.getBoundingClientRect() : null;
+        const dstValid = dstRect && dstRect.width > 8 && dstRect.height > 8;
+        const dstCx = dstValid ? Math.max(40, Math.min(vw - 40, dstRect.left + dstRect.width / 2)) : vw * 0.24;
+        const dstCy = dstValid ? Math.max(48, Math.min(vh - 48, dstRect.top + dstRect.height / 2)) : 148;
+        const dstSize = dstValid ? Math.max(58, Math.min(126, Math.min(dstRect.width, dstRect.height) * 0.96)) : 74;
+
+        // Hide target slot briefly so the character visibly flies in and lands there
+        if (dstEl) {
+          dstEl.style.transition = 'opacity 0.16s ease';
+          dstEl.style.opacity = '0';
+        }
+
+        // Curved Magic Lamp arc control point
+        const midX = (srcCx + dstCx) * 0.5;
+        const midY = (srcCy + dstCy) * 0.5;
+        const sideBend = (dstCx <= srcCx ? 1 : -1) * Math.min(120, Math.max(58, vw * 0.24));
+        const ctrlX = Math.max(36, Math.min(vw - 36, midX + sideBend));
+        const ctrlY = Math.max(36, Math.min(vh - 36, Math.min(srcCy, dstCy) - 54));
+
+        const layer = document.createElement('div');
+        layer.id = 'genieTransitionLayer';
+        layer.className = 'genie-overlay';
+
+        // Animated glowing Magic Lamp smoke trail SVG
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+        svg.setAttribute('width', vw);
+        svg.setAttribute('height', vh);
+        svg.style.cssText = 'position:fixed; inset:0; width:100%; height:100%; overflow:visible;';
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="genieTrailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff6eb4" stop-opacity="0.95"/>
+              <stop offset="50%" stop-color="#ffe066" stop-opacity="0.98"/>
+              <stop offset="100%" stop-color="#7ce8ff" stop-opacity="0.95"/>
+            </linearGradient>
+          </defs>
+          <path id="genieGlowPath" d="M ${srcCx} ${srcCy} Q ${ctrlX} ${ctrlY} ${dstCx} ${dstCy}" fill="none" stroke="url(#genieTrailGrad)" stroke-width="24" stroke-linecap="round" opacity="0.34" style="filter:blur(8px);"/>
+          <path id="genieRibbonPath" d="M ${srcCx} ${srcCy} Q ${ctrlX} ${ctrlY} ${dstCx} ${dstCy}" fill="none" stroke="url(#genieTrailGrad)" stroke-width="9" stroke-linecap="round" opacity="0.92"/>
+        `;
+        layer.appendChild(svg);
+
+        // Flying glowing Teenieping Genie orb
+        const flyer = document.createElement('div');
+        flyer.className = 'genie-flyer';
+        flyer.style.width = srcSize + 'px';
+        flyer.style.height = srcSize + 'px';
+        flyer.style.transform = `translate3d(${(srcCx - srcSize / 2).toFixed(1)}px, ${(srcCy - srcSize / 2).toFixed(1)}px, 0) scale(1, 1)`;
+        flyer.innerHTML = renderTeenieSVG(teenieId, 'excited', '', false);
+        layer.appendChild(flyer);
+        document.body.appendChild(layer);
+
+        const ribbon = svg.getElementById('genieRibbonPath');
+        const glowPath = svg.getElementById('genieGlowPath');
+        const totalLen = ribbon && ribbon.getTotalLength ? Math.max(80, ribbon.getTotalLength()) : 320;
+        [ribbon, glowPath].forEach(p => {
+          if (!p) return;
+          p.style.strokeDasharray = `${totalLen} ${totalLen}`;
+          p.style.strokeDashoffset = `${totalLen}`;
+        });
+
+        const dustIcons = ['✨', '🌟', '💖', '🌈', '⭐', '💫'];
+        const spawnDust = (x, y) => {
+          if (!layer.isConnected) return;
+          const d = document.createElement('div');
+          d.className = 'genie-dust';
+          d.textContent = dustIcons[Math.floor(Math.random() * dustIcons.length)];
+          d.style.left = x + 'px';
+          d.style.top = y + 'px';
+          d.style.fontSize = (13 + Math.random() * 11).toFixed(0) + 'px';
+          d.style.setProperty('--dx', ((Math.random() - 0.5) * 44).toFixed(1) + 'px');
+          d.style.setProperty('--dy', (-14 - Math.random() * 28).toFixed(1) + 'px');
+          layer.appendChild(d);
+          setTimeout(() => d.remove(), 650);
+        };
+
+        const DURATION = 760;
+        const startTime = performance.now();
+        let lastDustAt = 0;
+
+        // Initial magic-lamp burst at origin
+        for (let i = 0; i < 4; i++) spawnDust(srcCx + (Math.random() - 0.5) * 30, srcCy + (Math.random() - 0.5) * 30);
+
+        const step = (now) => {
+          const rawT = Math.min(1, (now - startTime) / DURATION);
+          // Smooth ease-in-out cubic
+          const t = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+          const inv = 1 - t;
+
+          // Quadratic Bezier point
+          const x = inv * inv * srcCx + 2 * inv * t * ctrlX + t * t * dstCx;
+          const y = inv * inv * srcCy + 2 * inv * t * ctrlY + t * t * dstCy;
+
+          // Genie lamp stretch/taper peaking mid-flight
+          const arcPeak = Math.sin(Math.PI * t);
+          const scaleBase = (srcSize + (dstSize - srcSize) * t) / srcSize;
+          const stretchX = scaleBase * (1 - 0.24 * arcPeak);
+          const stretchY = scaleBase * (1 + 0.30 * arcPeak);
+          const swirlDeg = Math.sin(Math.PI * 2 * t) * 18 * arcPeak;
+          const glowPx = Math.round(10 + 18 * arcPeak);
+
+          flyer.style.transform = `translate3d(${(x - srcSize / 2).toFixed(1)}px, ${(y - srcSize / 2).toFixed(1)}px, 0) rotate(${swirlDeg.toFixed(1)}deg) scale(${stretchX.toFixed(3)}, ${stretchY.toFixed(3)})`;
+          flyer.style.filter = `drop-shadow(0 0 ${glowPx}px rgba(255, 118, 200, 0.9)) brightness(${(1 + 0.28 * arcPeak).toFixed(2)})`;
+
+          // Smoke ribbon draws out from lamp and retracts cleanly into target
+          const tailShift = rawT < 0.55 ? 0 : ((rawT - 0.55) / 0.45) * totalLen;
+          const visibleLen = Math.max(12, totalLen * Math.min(1, t * 1.15) - tailShift);
+          const dashOffset = -tailShift;
+          [ribbon, glowPath].forEach(p => {
+            if (!p) return;
+            p.style.strokeDasharray = `${visibleLen.toFixed(1)} ${totalLen.toFixed(1)}`;
+            p.style.strokeDashoffset = `${dashOffset.toFixed(1)}`;
+            if (rawT > 0.78) p.style.opacity = String(Math.max(0, (1 - rawT) / 0.22 * (p === ribbon ? 0.92 : 0.34)));
+          });
+
+          if (now - lastDustAt >= 46) {
+            lastDustAt = now;
+            spawnDust(x + (Math.random() - 0.5) * 14, y + (Math.random() - 0.5) * 14);
+          }
+
+          if (rawT < 1) {
+            genieTransitionRaf = requestAnimationFrame(step);
+          } else {
+            genieTransitionRaf = null;
+            flyer.remove();
+
+            // Reveal destination partner with sparkling elastic Genie arrival bounce!
+            if (dstEl) {
+              dstEl.style.opacity = '1';
+              dstEl.classList.remove('genie-target-pop');
+              void dstEl.offsetWidth;
+              dstEl.classList.add('genie-target-pop');
+              setTimeout(() => {
+                if (dstEl.isConnected) {
+                  dstEl.classList.remove('genie-target-pop');
+                  dstEl.style.opacity = '';
+                  dstEl.style.transition = '';
+                }
+              }, 600);
+            }
+
+            // Dual landing sparkle rings + stardust burst
+            [0, 120].forEach((delay, idx) => {
+              setTimeout(() => {
+                if (!layer.isConnected) return;
+                const ring = document.createElement('div');
+                ring.className = 'genie-land-ring';
+                const rSize = Math.max(66, dstSize * (idx === 0 ? 1.05 : 1.32));
+                ring.style.left = dstCx + 'px';
+                ring.style.top = dstCy + 'px';
+                ring.style.width = rSize + 'px';
+                ring.style.height = rSize + 'px';
+                layer.appendChild(ring);
+                setTimeout(() => ring.remove(), 600);
+              }, delay);
+            });
+            for (let i = 0; i < 6; i++) spawnDust(dstCx + (Math.random() - 0.5) * 34, dstCy + (Math.random() - 0.5) * 34);
+            launchConfetti(18);
+            setTimeout(() => { if (layer.isConnected) layer.remove(); }, 760);
+          }
+        };
+
+        genieTransitionRaf = requestAnimationFrame(step);
+      } catch (e) {
+        const dstFallback = document.querySelector('#mainView .prompt-mascot-mini, #hero3DWrap, #dressup3DCanvas');
+        if (dstFallback) dstFallback.style.opacity = '';
+      }
+    }
+
     function setPartner(id, fromModal = false) {
       const t = getTeenie(id);
       if (!state.unlockedTeeniepings.includes(id)) return;
-      state.activePartner = id; saveState(); SFX.sparkle(); launchConfetti(14);
+      state.activePartner = id;
+      saveState();
+
+      if (fromModal) {
+        // Capture exact origin rect of the character inside the open modal BEFORE closing it!
+        const root = document.getElementById('modalRoot');
+        const srcEl = root
+          ? (root.querySelector('#legendUnlock3DCanvas')
+              || root.querySelector('.legend-stage-ring')
+              || root.querySelector('#modal3DCanvas')
+              || root.querySelector('.modal-card svg.mascot-svg')
+              || root.querySelector('.modal-card'))
+          : null;
+        const srcRect = srcEl ? srcEl.getBoundingClientRect() : null;
+
+        // Genie lamp funnel vanish on the modal card & smooth backdrop fade
+        const modalCard = root ? root.querySelector('.modal-card') : null;
+        const backdrop = root ? root.querySelector('.modal-backdrop') : null;
+        if (modalCard) modalCard.classList.add('genie-modal-exit');
+        if (backdrop) {
+          backdrop.style.transition = 'opacity 0.28s ease';
+          backdrop.style.opacity = '0';
+          backdrop.style.pointerEvents = 'none';
+        }
+        const closingCardRef = modalCard;
+        if (genieModalCloseTimer) clearTimeout(genieModalCloseTimer);
+        genieModalCloseTimer = setTimeout(() => {
+          genieModalCloseTimer = null;
+          if (!closingCardRef || (root && root.contains(closingCardRef))) closeModal();
+        }, 290);
+
+        SFX.genieSwoosh();
+
+        // Advance/render the underlying destination screen immediately so the Genie lands right in its exact slot!
+        if (activeGame && activeGame.mode === 'quiz') {
+          continueEndlessQuiz({ keepModal: true, skipSpeak: true });
+          const nextQSpeak = (activeGame.question && activeGame.question.speakText) ? ` ${activeGame.question.speakText}` : '';
+          speak(`안녕! 이제부터 ${t.name}이랑 함께 놀자!${nextQSpeak}`);
+        } else {
+          render();
+          speak(`안녕! 이제부터 ${t.name}이랑 함께 놀자! ${t.cheer}`);
+        }
+
+        requestAnimationFrame(() => playGeniePartnerTransition(id, srcRect));
+        return;
+      }
+
+      SFX.sparkle();
+      launchConfetti(14);
       speak(`안녕! 이제부터 ${t.name}이랑 함께 놀자! ${t.cheer}`);
-      if (fromModal) { closeModal(); if (activeGame && activeGame.mode === 'quiz') { continueEndlessQuiz(); return; } }
       render();
     }
 
@@ -9794,7 +10204,7 @@
     /* =====================================================================
        12. PWA APP INSTALL & ZERO-REINSTALL OTA AUTO-UPDATE ENGINE
        ===================================================================== */
-    const APP_VERSION = '4.6.0';
+    const APP_VERSION = '4.7.0';
     let deferredInstallPrompt = null;
     let installBannerDismissed = false;
     let pwaStatusText = '';
