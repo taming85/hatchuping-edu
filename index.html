@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#ff6fa5" />
-  <link rel="manifest" href="./manifest.json?v=4.8.1" />
+  <link rel="manifest" href="./manifest.json?v=4.9.0" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>💖</text></svg>" />
   <title>하츄핑 핑크 마법학교 💖 (5~9세 섹션별 무한 학습 & 복습)</title>
@@ -5043,6 +5043,287 @@
       ctx.restore();
     }
 
+    /* =====================================================================
+       ✨ FX3D — Deluxe Visual Effects Layer for the 3D Figurine Stage
+       (rarity glow & god-rays, rotating magic circle, 3D orbit particles,
+        glossy specular, tap shockwaves, legendary fireworks, adaptive perf)
+       ===================================================================== */
+    const FX3D = {
+      level: (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ? 1 : 2,
+      reduced: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    };
+    const FX_RARITY = {
+      legendary: { glow: '255,206,70', ray: '255,230,130', rays: 14, ring: '#ffd447', ring2: '#ff8fc8', parts: ['#ffe866', '#ffffff', '#ffb8e0', '#ffd447'], count: 26 },
+      royal:     { glow: '255,110,185', ray: '255,180,220', rays: 10, ring: '#ff6fb5', ring2: '#ffd447', parts: ['#ff8fc8', '#ffffff', '#ffe866'], count: 20 },
+      rare:      { glow: '165,125,255', ray: '205,180,255', rays: 8,  ring: '#a678ff', ring2: '#7ceeff', parts: ['#c4b5ff', '#ffffff', '#7ceeff'], count: 16 },
+      common:    { glow: '255,140,195', ray: null,          rays: 0,  ring: '#ff8fc8', ring2: '#ffffff', parts: ['#ffb8e0', '#ffffff', '#ffd6eb'], count: 12 }
+    };
+    const fxHash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    function fxStar(ctx, x, y, r, col, alpha) {
+      if (alpha <= 0.02 || r < 0.6) return;
+      ctx.globalAlpha = Math.min(1, alpha);
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.quadraticCurveTo(x, y, x, y + r);
+      ctx.quadraticCurveTo(x, y, x - r, y);
+      ctx.quadraticCurveTo(x, y, x, y - r);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x, y, r * 0.22, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+    }
+    function fxHeart(ctx, x, y, s, col, alpha) {
+      if (alpha <= 0.02 || s < 0.8) return;
+      ctx.globalAlpha = Math.min(1, alpha);
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(x, y + s * 0.9);
+      ctx.bezierCurveTo(x - s * 1.6, y - s * 0.2, x - s * 0.7, y - s * 1.4, x, y - s * 0.45);
+      ctx.bezierCurveTo(x + s * 0.7, y - s * 1.4, x + s * 1.6, y - s * 0.2, x, y + s * 0.9);
+      ctx.fill();
+    }
+    // Soft halo glow + rotating god-rays behind the figure
+    function fxGlowRays(ctx, x, y, R, cfg, tSec, boost) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const pulse = 0.82 + 0.18 * Math.sin(tSec * 2.2);
+      const g = ctx.createRadialGradient(x, y, R * 0.05, x, y, R * 1.15);
+      g.addColorStop(0, `rgba(${cfg.glow},${(0.42 * pulse * boost).toFixed(3)})`);
+      g.addColorStop(0.45, `rgba(${cfg.glow},${(0.16 * pulse * boost).toFixed(3)})`);
+      g.addColorStop(1, `rgba(${cfg.glow},0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, R * 1.15, 0, Math.PI * 2);
+      ctx.fill();
+      if (cfg.ray && cfg.rays && FX3D.level >= 1) {
+        const n = cfg.rays;
+        const rot = tSec * 0.35;
+        for (let i = 0; i < n; i++) {
+          const a = rot + (i / n) * Math.PI * 2;
+          const w = (Math.PI / n) * 0.42;
+          const len = R * (1.25 + 0.18 * Math.sin(tSec * 1.7 + i * 1.3));
+          const rg = ctx.createRadialGradient(x, y, R * 0.15, x, y, len);
+          rg.addColorStop(0, `rgba(${cfg.ray},${(0.30 * boost).toFixed(3)})`);
+          rg.addColorStop(1, `rgba(${cfg.ray},0)`);
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.arc(x, y, len, a - w, a + w);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+    // Rotating glowing magic circle on the pedestal top (projected in 3D)
+    function fxMagicCircle(ctx, projFixed, cfg, tSec, yTop) {
+      ctx.save();
+      ctx.lineJoin = 'round';
+      const ringAt = (r, segs, phase) => {
+        const pts = [];
+        for (let k = 0; k <= segs; k++) {
+          const a = phase + (k / segs) * Math.PI * 2;
+          pts.push(projFixed(Math.cos(a) * r, yTop, Math.sin(a) * r));
+        }
+        return pts;
+      };
+      const strokePts = (pts, col, w, alpha, close) => {
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = w;
+        ctx.beginPath();
+        pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+        if (close) ctx.closePath();
+        ctx.stroke();
+      };
+      const s0 = projFixed(0, yTop, 0).s;
+      const pulse = 0.78 + 0.22 * Math.sin(tSec * 3);
+      const outer = ringAt(53, 48, 0);
+      const inner = ringAt(41, 40, 0);
+      // Vivid colored magic-circle rings (normal blend so they pop on white/pastel discs)
+      strokePts(outer, cfg.ring, Math.max(3, 5.2 * s0), 0.24 * pulse, false);
+      strokePts(outer, cfg.ring, Math.max(1.2, 1.8 * s0), 0.85, false);
+      strokePts(inner, cfg.ring2, Math.max(1, 1.4 * s0), 0.72, false);
+      // Rotating 6-point star (hexagram)
+      const rot = tSec * 0.6;
+      const tri = (off) => {
+        const p = [];
+        for (let k = 0; k < 3; k++) {
+          const a = rot + off + (k / 3) * Math.PI * 2;
+          p.push(projFixed(Math.cos(a) * 41, yTop, Math.sin(a) * 41));
+        }
+        return p;
+      };
+      strokePts(tri(0), cfg.ring, Math.max(1.1, 1.5 * s0), 0.72 * pulse, true);
+      strokePts(tri(Math.PI / 3), cfg.ring2, Math.max(1.1, 1.5 * s0), 0.72 * pulse, true);
+      // Counter-rotating rune jewels + luminous additive bloom
+      if (FX3D.level >= 1) {
+        for (let k = 0; k < 12; k++) {
+          const a = -tSec * 0.9 + (k / 12) * Math.PI * 2;
+          const p = projFixed(Math.cos(a) * 47, yTop, Math.sin(a) * 47);
+          ctx.globalAlpha = 0.65 + 0.35 * Math.sin(tSec * 4 + k);
+          ctx.fillStyle = k % 2 ? cfg.ring2 : cfg.ring;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, Math.max(1.2, 2.0 * p.s), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalCompositeOperation = 'lighter';
+        strokePts(outer, '#ffffff', Math.max(1.2, 2.2 * s0), 0.45 * pulse, false);
+      }
+      ctx.restore();
+    }
+    // Deterministic 3D orbit particles (model space) → split back/front of figure
+    function fxOrbitParticles(cfg, tSec, excited) {
+      const lvlMul = FX3D.level === 2 ? 1 : FX3D.level === 1 ? 0.6 : 0.3;
+      const n = Math.round(cfg.count * lvlMul * (excited ? 1.4 : 1));
+      const out = [];
+      for (let i = 0; i < n; i++) {
+        const h1 = fxHash(i + 1), h2 = fxHash(i + 7.3), h3 = fxHash(i + 13.9);
+        const speed = (0.35 + h1 * 0.6) * (i % 2 ? 1 : -1) * (excited ? 1.8 : 1);
+        const ang = tSec * speed + h2 * Math.PI * 2;
+        const rad = 62 + h3 * 34;
+        const rise = ((tSec * (10 + h1 * 14) + h2 * 170) % 170);
+        out.push({
+          x: Math.cos(ang) * rad,
+          y: 80 - rise,
+          z: Math.sin(ang) * rad,
+          heart: i % 5 === 0,
+          col: cfg.parts[i % cfg.parts.length],
+          size: 2.4 + h3 * 3.2,
+          alpha: Math.sin((rise / 170) * Math.PI) * (0.65 + 0.35 * Math.sin(tSec * 5 + i))
+        });
+      }
+      return out;
+    }
+    function fxDrawParticles(ctx, list, projFixed, front) {
+      ctx.save();
+      for (let i = 0; i < list.length; i++) {
+        const pt = list[i];
+        const p = projFixed(pt.x, pt.y, pt.z);
+        if ((p.z >= 0) !== front) continue;
+        if (pt.heart) fxHeart(ctx, p.x, p.y, pt.size * p.s * 0.9, '#ff6fb5', pt.alpha * 0.85);
+        else fxStar(ctx, p.x, p.y, pt.size * p.s, pt.col, pt.alpha);
+      }
+      ctx.restore();
+    }
+    // Tap shockwave + firework bursts (screen space)
+    function fxDrawBursts(ctx, inst, now) {
+      if (!inst.bursts || !inst.bursts.length) return;
+      ctx.save();
+      inst.bursts = inst.bursts.filter(b => now - b.t0 < b.life);
+      inst.bursts.forEach(b => {
+        const k = (now - b.t0) / b.life;
+        const ease = 1 - Math.pow(1 - k, 3);
+        const fade = 1 - k;
+        // shockwave ring
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = 0.7 * fade;
+        ctx.strokeStyle = b.cols[0];
+        ctx.lineWidth = Math.max(1, 5 * fade);
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r * ease, 0, Math.PI * 2);
+        ctx.stroke();
+        // radial sparks
+        for (let i = 0; i < b.n; i++) {
+          const a = (i / b.n) * Math.PI * 2 + b.seed;
+          const d = b.r * (0.35 + ease * 0.95) * (0.8 + fxHash(i + b.seed) * 0.4);
+          const sx = b.x + Math.cos(a) * d;
+          const sy = b.y + Math.sin(a) * d + (b.gravity ? k * k * 40 : 0);
+          fxStar(ctx, sx, sy, (b.firework ? 5 : 4) * fade + 1.2, b.cols[i % b.cols.length], fade);
+        }
+      });
+      ctx.restore();
+    }
+    // Dreamy aurora / rainbow sky + twinkling starfield (full sky or translucent overlay)
+    function fxAuroraSky(ctx, w, h, cfg, tSec, overlayMode) {
+      ctx.save();
+      if (!overlayMode) {
+        const bg = ctx.createLinearGradient(0, 0, w * 0.4, h);
+        bg.addColorStop(0, '#fff4fb');
+        bg.addColorStop(0.35, '#ffe0f2');
+        bg.addColorStop(0.7, '#eedbff');
+        bg.addColorStop(1, '#d8f1ff');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+      }
+      if (FX3D.level >= 1) {
+        ctx.globalCompositeOperation = 'lighter';
+        const ribbons = overlayMode ? 2 : 3;
+        const cols = [
+          ['rgba(255,140,210,0.22)', 'rgba(180,140,255,0.20)', 'rgba(120,230,255,0.18)'],
+          ['rgba(255,220,120,0.22)', 'rgba(255,140,200,0.20)', 'rgba(160,130,255,0.18)'],
+          ['rgba(120,240,215,0.18)', 'rgba(255,170,220,0.22)', 'rgba(255,235,145,0.20)']
+        ];
+        for (let r = 0; r < ribbons; r++) {
+          const yBase = h * (0.16 + r * 0.14);
+          const amp = h * (0.045 + r * 0.015);
+          const phase = tSec * (0.55 + r * 0.22) + r * 2.1;
+          const ag = ctx.createLinearGradient(0, yBase - amp, w, yBase + amp * 2);
+          ag.addColorStop(0, 'rgba(255,255,255,0)');
+          ag.addColorStop(0.25, cols[r % 3][0]);
+          ag.addColorStop(0.55, cols[r % 3][1]);
+          ag.addColorStop(0.82, cols[r % 3][2]);
+          ag.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = ag;
+          ctx.globalAlpha = overlayMode ? 0.55 : 0.9;
+          ctx.beginPath();
+          ctx.moveTo(0, yBase + Math.sin(phase) * amp);
+          for (let x = 0; x <= w; x += Math.max(18, w / 16)) {
+            const wave = Math.sin(x * 0.014 + phase) * amp + Math.cos(x * 0.025 - phase * 0.7) * (amp * 0.4);
+            ctx.lineTo(x, yBase + wave);
+          }
+          ctx.lineTo(w, yBase + amp * 2.6);
+          ctx.lineTo(0, yBase + amp * 2.6);
+          ctx.closePath();
+          ctx.fill();
+        }
+        // Twinkling sky stars
+        const starN = overlayMode ? (FX3D.level === 2 ? 10 : 6) : (FX3D.level === 2 ? 18 : 10);
+        for (let i = 0; i < starN; i++) {
+          const sx = fxHash(i * 3.1 + 1) * w;
+          const sy = fxHash(i * 5.7 + 2) * h * 0.62;
+          const tw = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(tSec * (2.2 + fxHash(i) * 2.5) + i * 1.9), 2);
+          const sr = (2.2 + fxHash(i + 9) * 3.2) * (0.7 + tw * 0.5);
+          fxStar(ctx, sx, sy, sr, cfg.parts[i % cfg.parts.length], tw * (overlayMode ? 0.65 : 0.9));
+        }
+      }
+      ctx.restore();
+    }
+    // Ascending celestial light pillar behind rare/legendary/celebrating characters
+    function fxLightPillar(ctx, pedTop, h, cfg, tSec, intensity) {
+      if (FX3D.level < 1) return;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const pulse = 0.8 + 0.2 * Math.sin(tSec * 3.2);
+      const beamW = 54 * pedTop.s * (0.95 + 0.08 * Math.sin(tSec * 2.4));
+      const g = ctx.createLinearGradient(pedTop.x - beamW, 0, pedTop.x + beamW, 0);
+      g.addColorStop(0, `rgba(${cfg.glow},0)`);
+      g.addColorStop(0.28, `rgba(${cfg.glow},${(0.16 * intensity * pulse).toFixed(3)})`);
+      g.addColorStop(0.5, `rgba(255,255,255,${(0.28 * intensity * pulse).toFixed(3)})`);
+      g.addColorStop(0.72, `rgba(${cfg.glow},${(0.16 * intensity * pulse).toFixed(3)})`);
+      g.addColorStop(1, `rgba(${cfg.glow},0)`);
+      const vMask = ctx.createLinearGradient(0, pedTop.y, 0, Math.max(0, pedTop.y - h * 0.9));
+      vMask.addColorStop(0, g ? `rgba(${cfg.glow},${(0.22 * intensity * pulse).toFixed(3)})` : 'rgba(255,255,255,0)');
+      vMask.addColorStop(0.65, `rgba(${cfg.glow},${(0.08 * intensity * pulse).toFixed(3)})`);
+      vMask.addColorStop(1, `rgba(${cfg.glow},0)`);
+      // Outer tapered shaft
+      ctx.fillStyle = vMask;
+      ctx.beginPath();
+      ctx.moveTo(pedTop.x - beamW * 0.85, pedTop.y);
+      ctx.lineTo(pedTop.x - beamW * 1.25, 0);
+      ctx.lineTo(pedTop.x + beamW * 1.25, 0);
+      ctx.lineTo(pedTop.x + beamW * 0.85, pedTop.y);
+      ctx.closePath();
+      ctx.fill();
+      // Core luminous column
+      ctx.fillStyle = g;
+      ctx.fillRect(pedTop.x - beamW, 0, beamW * 2, pedTop.y);
+      ctx.restore();
+    }
+
     function mountTeenie3D(canvasId, teenieId, opts = {}) {
       const canvas = document.getElementById(canvasId);
       if (!canvas) return;
@@ -5122,6 +5403,11 @@
         if (wasSingle && !inst.dragMoved) {
           inst.bounceVel = 1.0;
           inst.moodUntil = performance.now() + 1800;
+          try {
+            const r = canvas.getBoundingClientRect();
+            const cfgT = FX_RARITY[(getTeenie(inst.teenieId) || {}).rarity] || FX_RARITY.common;
+            inst.bursts.push({ t0: performance.now(), life: 750, x: e.clientX - r.left, y: e.clientY - r.top, r: 70, n: 12, seed: Math.random() * 6, cols: [cfgT.ring, ...cfgT.parts] });
+          } catch (_) {}
           if (inst.onTap) inst.onTap();
           else {
             SFX.sparkle();
@@ -5169,6 +5455,16 @@
         if (inst.bounceVel > 0.01) { inst.bounceT += 0.24; inst.bounceVel *= 0.9; } else { inst.bounceT = 0; }
 
         const tSec = now * 0.001;
+        // Adaptive FX quality: auto-reduce effects on slower devices
+        if (inst.lastNow) {
+          const dt = now - inst.lastNow;
+          if (dt > 0 && dt < 250) {
+            inst.dtAvg = inst.dtAvg * 0.94 + dt * 0.06;
+            inst.perfFrames++;
+            if (inst.perfFrames > 120 && inst.dtAvg > 30 && FX3D.level > 0) { FX3D.level--; inst.perfFrames = 0; inst.dtAvg = 16; }
+          }
+        }
+        inst.lastNow = now;
         const bobY = Math.sin(tSec * 2.8) * 3.0 - Math.abs(Math.sin(inst.bounceT)) * 16 * inst.bounceVel;
         const flap = Math.sin(tSec * 4.8) * 0.30;
         const blink = (tSec % 4.1) > 3.92;
@@ -5179,9 +5475,17 @@
           ? state.equipped
           : { hat:'hat_none', dress:'dress_none', wing:'wing_none', face:'face_none', wand:'wand_none', aura:'aura_none', pet:'pet_none', bg:'bg_pinkcloud' };
 
-        // Render full 3D-parallax animated scenic world backdrop!
+        const fxCfg = FX_RARITY[teenie.rarity] || FX_RARITY.common;
+        const isCelebrating = now < inst.celebrateUntil;
+        const fxBoost = isCelebrating ? 1.65 : isExcited ? 1.3 : 1;
+        const fxOn = FX3D.level >= 0 && !opts.noFx;
+
+        // Render full 3D-parallax animated scenic world backdrop + aurora starlight shimmer!
         if (inst.withDressup) {
           draw3DSceneBackdrop(ctx, cssW, cssH, (eq && eq.bg) || 'bg_pinkcloud', tSec, inst.yaw, inst.pitch, inst.zoom);
+          if (fxOn && !FX3D.reduced) fxAuroraSky(ctx, cssW, cssH, fxCfg, tSec, true);
+        } else if (fxOn) {
+          fxAuroraSky(ctx, cssW, cssH, fxCfg, tSec, false);
         }
 
         const cx = cssW * 0.5;
@@ -5191,11 +5495,16 @@
         const cosY = Math.cos(inst.yaw), sinY = Math.sin(inst.yaw);
         const cosX = Math.cos(inst.pitch), sinX = Math.sin(inst.pitch);
 
+        // Gentle "breathing" squash & stretch anchored at the feet
+        const breathe = FX3D.reduced ? 0 : Math.sin(tSec * 2.1) * 0.018;
         // 3D Rotate & Perspective Project helper
         const proj = (x, y, z) => {
-          const yBob = y + bobY;
-          const x1 = x * cosY + z * sinY;
-          const z1 = -x * sinY + z * cosY;
+          const yB = 72 + (y - 72) * (1 + breathe);
+          const xB = x * (1 - breathe * 0.6);
+          const zB = z * (1 - breathe * 0.6);
+          const yBob = yB + bobY;
+          const x1 = xB * cosY + zB * sinY;
+          const z1 = -xB * sinY + zB * cosY;
           const y2 = yBob * cosX - z1 * sinX;
           const z2 = yBob * sinX + z1 * cosX;
           const p = fov / Math.max(140, fov - z2);
@@ -5210,21 +5519,42 @@
           return { x: cx + x1 * p * baseScale, y: cy + y2 * p * baseScale, z: z2, s: p * baseScale };
         };
 
+        // ✨ FX: celestial light pillar + rarity halo + god-rays behind the figure
+        if (fxOn) {
+          if (isCelebrating || teenie.rarity === 'legendary' || teenie.rarity === 'royal') {
+            const pTopBeam = projFixed(0, 80, 0);
+            const beamInt = isCelebrating ? 1.15 : (teenie.rarity === 'legendary' ? 0.85 : 0.45);
+            fxLightPillar(ctx, pTopBeam, cssH, fxCfg, tSec, beamInt);
+          }
+          const gc = projFixed(0, 8 + bobY, 0);
+          fxGlowRays(ctx, gc.x, gc.y, 108 * gc.s, fxCfg, tSec, fxBoost);
+        }
+        const fxParts = fxOn && !FX3D.reduced ? fxOrbitParticles(fxCfg, tSec, isExcited || isCelebrating) : [];
+
         // Draw 3D Turntable Pedestal underneath
         if (inst.showPedestal) {
           const ped = projFixed(0, 86, 0);
           const pedTop = projFixed(0, 80, 0);
           const rx = 58 * ped.s, ry = Math.max(8, 18 * Math.abs(Math.sin(inst.pitch) * 0.8 + 0.38) * ped.s);
           ctx.save();
-          // Ground soft shadow
+          // Ground layered soft radial shadow
+          const shg = ctx.createRadialGradient(ped.x, ped.y + 8 * ped.s, rx * 0.12, ped.x, ped.y + 8 * ped.s, rx * 1.28);
+          shg.addColorStop(0, 'rgba(130, 35, 92, 0.22)');
+          shg.addColorStop(0.65, 'rgba(130, 35, 92, 0.11)');
+          shg.addColorStop(1, 'rgba(130, 35, 92, 0)');
           ctx.beginPath();
-          ctx.ellipse(ped.x, ped.y + 8 * ped.s, rx * 1.12, ry * 1.15, 0, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(130, 35, 92, 0.14)';
+          ctx.ellipse(ped.x, ped.y + 8 * ped.s, rx * 1.28, ry * 1.32, 0, 0, Math.PI * 2);
+          ctx.fillStyle = shg;
           ctx.fill();
-          // Pedestal cylinder rim
+          // Pedestal cylinder rim with metallic sheen
+          const rimG = ctx.createLinearGradient(ped.x - rx, ped.y, ped.x + rx, ped.y);
+          rimG.addColorStop(0, '#e38ab8');
+          rimG.addColorStop(0.35, '#ffc2e2');
+          rimG.addColorStop(0.7, '#f2a2cc');
+          rimG.addColorStop(1, '#d678a8');
           ctx.beginPath();
           ctx.ellipse(ped.x, ped.y + 4 * ped.s, rx, ry, 0, 0, Math.PI * 2);
-          ctx.fillStyle = '#f2a2cc';
+          ctx.fillStyle = rimG;
           ctx.fill();
           // Glossy pastel top disc
           const pg = ctx.createRadialGradient(pedTop.x - rx * 0.25, pedTop.y - ry * 0.3, rx * 0.08, pedTop.x, pedTop.y, rx);
@@ -5238,6 +5568,15 @@
           ctx.lineWidth = Math.max(1.5, 2.2 * ped.s);
           ctx.strokeStyle = '#ffffff';
           ctx.stroke();
+          // Soft dynamic contact shadow under the floating figure
+          const liftF = Math.max(0.58, 1 - Math.max(0, -bobY) * 0.018);
+          const cg = ctx.createRadialGradient(pedTop.x, pedTop.y, rx * 0.04, pedTop.x, pedTop.y, rx * 0.56 * liftF);
+          cg.addColorStop(0, `rgba(122, 32, 84, ${(0.22 * liftF).toFixed(3)})`);
+          cg.addColorStop(1, 'rgba(122, 32, 84, 0)');
+          ctx.beginPath();
+          ctx.ellipse(pedTop.x, pedTop.y, rx * 0.56 * liftF, ry * 0.56 * liftF, 0, 0, Math.PI * 2);
+          ctx.fillStyle = cg;
+          ctx.fill();
           // Rotating 360° degree markers on pedestal rim
           for (let k = 0; k < 8; k++) {
             const ang = (k / 8) * Math.PI * 2;
@@ -5248,6 +5587,10 @@
             ctx.fill();
           }
           ctx.restore();
+          // ✨ Rotating luminous 3D magic circle etched onto the stage floor!
+          if (fxOn && !FX3D.reduced) {
+            fxMagicCircle(ctx, projFixed, fxCfg, tSec, 79.4);
+          }
         }
 
         // Depth-sorted 3D Draw Queue
@@ -5266,6 +5609,26 @@
               ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
               ctx.fillStyle = g;
               ctx.fill();
+              // Glossy clear-coat highlight + soft backlight rim on larger figurine parts
+              if (FX3D.level >= 1 && rad >= 6.5 && strokeCol !== null) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, rad - 0.5, 0, Math.PI * 2);
+                ctx.clip();
+                // Top-left porcelain gloss oval
+                ctx.beginPath();
+                ctx.ellipse(p.x - rad * 0.32, p.y - rad * 0.38, rad * 0.34, rad * 0.19, -0.55, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.34)';
+                ctx.fill();
+                // Soft rim-light crescent along bottom-right edge
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, rad * 0.96, 0.2, Math.PI * 0.52);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+                ctx.lineWidth = Math.max(1, rad * 0.08);
+                ctx.lineCap = 'round';
+                ctx.stroke();
+                ctx.restore();
+              }
               if (strokeCol) {
                 ctx.lineWidth = Math.max(1, 1.5 * p.s);
                 ctx.strokeStyle = strokeCol;
@@ -5292,6 +5655,24 @@
               ctx.ellipse(0, 0, wr, hr, 0, 0, Math.PI * 2);
               ctx.fillStyle = g;
               ctx.fill();
+              // Clear-coat specular + rim glow on larger dress/wing ellipsoids
+              if (FX3D.level >= 1 && Math.max(wr, hr) >= 8 && strokeCol !== null) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.ellipse(0, 0, wr - 0.5, hr - 0.5, 0, 0, Math.PI * 2);
+                ctx.clip();
+                ctx.beginPath();
+                ctx.ellipse(-wr * 0.28, -hr * 0.34, wr * 0.34, hr * 0.22, -0.35, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(0, 0, wr * 0.96, hr * 0.96, 0, 0.2, Math.PI * 0.54);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+                ctx.lineWidth = Math.max(1, Math.min(wr, hr) * 0.09);
+                ctx.lineCap = 'round';
+                ctx.stroke();
+                ctx.restore();
+              }
               if (strokeCol) {
                 ctx.lineWidth = Math.max(1, 1.4 * p.s);
                 ctx.strokeStyle = strokeCol;
@@ -5996,9 +6377,33 @@
           }
         });
 
+        // ✨ Back-half 3D orbiting stardust & hearts behind the figure
+        if (fxParts.length) fxDrawParticles(ctx, fxParts, projFixed, false);
+
         // Depth-sort back-to-front & draw!
         queue.sort((a, b) => a.z - b.z);
         for (let i = 0; i < queue.length; i++) queue[i].draw();
+
+        // ✨ Front-half 3D orbiting stardust & hearts in front of the figure
+        if (fxParts.length) fxDrawParticles(ctx, fxParts, projFixed, true);
+
+        // ✨ Periodic fireworks during celebration (stronger for Legendary / Royal!)
+        if (fxOn && !FX3D.reduced && isCelebrating) {
+          const fwInterval = teenie.rarity === 'legendary' ? 420 : teenie.rarity === 'royal' ? 620 : 850;
+          if (now - inst.lastFirework > fwInterval) {
+            inst.lastFirework = now;
+            const fxX = cssW * (0.16 + Math.random() * 0.68);
+            const fxY = cssH * (0.12 + Math.random() * 0.42);
+            const fwN = teenie.rarity === 'legendary' ? 18 : 13;
+            const fwR = teenie.rarity === 'legendary' ? 78 : 60;
+            inst.bursts.push({
+              t0: now, life: 920, x: fxX, y: fxY, r: fwR, n: fwN,
+              seed: Math.random() * 6.28, firework: true, gravity: true,
+              cols: [fxCfg.ring, fxCfg.ring2, ...fxCfg.parts]
+            });
+          }
+        }
+        if (fxOn) fxDrawBursts(ctx, inst, now);
 
         inst.rafId = requestAnimationFrame(renderFrame);
       };
@@ -7781,7 +8186,7 @@
       requestAnimationFrame(() => {
         mountTeenie3D('legendUnlock3DCanvas', t.id, {
           withDressup: false, showPedestal: true,
-          initialYaw: -0.25, initialZoom: 1.06, autoSpin: t3dPrefs.autoSpin, excited: true
+          initialYaw: -0.25, initialZoom: 1.06, autoSpin: t3dPrefs.autoSpin, excited: true, celebrate: true
         });
       });
     }
@@ -9294,7 +9699,7 @@
         </div>
       `);
       requestAnimationFrame(() => {
-        mountTeenie3D('modal3DCanvas', t.id, { withDressup: isPartner, showPedestal: true, initialYaw: -0.2, initialZoom: 1.05, autoSpin: t3dPrefs.autoSpin, excited: true });
+        mountTeenie3D('modal3DCanvas', t.id, { withDressup: isPartner, showPedestal: true, initialYaw: -0.2, initialZoom: 1.05, autoSpin: t3dPrefs.autoSpin, excited: true, celebrate: t.rarity === 'legendary' });
       });
     }
 
@@ -10501,7 +10906,7 @@
     /* =====================================================================
        12. PWA APP INSTALL & ZERO-REINSTALL OTA AUTO-UPDATE ENGINE
        ===================================================================== */
-    const APP_VERSION = '4.8.1';
+    const APP_VERSION = '4.9.0';
     let deferredInstallPrompt = null;
     let installBannerDismissed = false;
     let pwaStatusText = '';
