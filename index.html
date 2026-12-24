@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#ff6fa5" />
-  <link rel="manifest" href="./manifest.json" />
+  <link rel="manifest" href="./manifest.json?v=4.8.1" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>💖</text></svg>" />
   <title>하츄핑 핑크 마법학교 💖 (5~9세 섹션별 무한 학습 & 복습)</title>
@@ -7781,7 +7781,7 @@
       requestAnimationFrame(() => {
         mountTeenie3D('legendUnlock3DCanvas', t.id, {
           withDressup: false, showPedestal: true,
-          initialYaw: -0.25, initialZoom: 1.06, autoSpin: true, excited: true
+          initialYaw: -0.25, initialZoom: 1.06, autoSpin: t3dPrefs.autoSpin, excited: true
         });
       });
     }
@@ -10501,7 +10501,7 @@
     /* =====================================================================
        12. PWA APP INSTALL & ZERO-REINSTALL OTA AUTO-UPDATE ENGINE
        ===================================================================== */
-    const APP_VERSION = '4.8.0';
+    const APP_VERSION = '4.8.1';
     let deferredInstallPrompt = null;
     let installBannerDismissed = false;
     let pwaStatusText = '';
