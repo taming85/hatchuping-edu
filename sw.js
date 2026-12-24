@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hatchuping-edu-v4.7.0';
+const CACHE_NAME = 'hatchuping-edu-v4.8.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -28,8 +28,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Never cache external API calls (Gemini/OpenAI/ElevenLabs) or version.json
-  if (url.origin !== self.location.origin || url.pathname.endsWith('version.json')) {
+  // Never cache external API calls (Gemini/OpenAI/ElevenLabs), version.json, or manifest.json
+  if (url.origin !== self.location.origin || url.pathname.endsWith('version.json') || url.pathname.endsWith('manifest.json')) {
     return;
   }
 
