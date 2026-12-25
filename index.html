@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#ff6fa5" />
-  <link rel="manifest" href="./manifest.json?v=4.9.0" />
+  <link rel="manifest" href="./manifest.json?v=4.10.0" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>💖</text></svg>" />
   <title>하츄핑 핑크 마법학교 💖 (5~9세 섹션별 무한 학습 & 복습)</title>
@@ -2493,7 +2493,9 @@
       ownedItems: ['hat_none', 'hat_ribbon', 'dress_none', 'wing_none', 'face_none', 'wand_none', 'wand_heart', 'aura_none', 'pet_none', 'bg_pinkcloud'],
       equipped: { hat: 'hat_ribbon', dress: 'dress_none', wing: 'wing_none', face: 'face_none', wand: 'wand_heart', aura: [], pet: [], bg: 'bg_pinkcloud' },
       unlockGoalCount: 5,
-      totalSolved: 0
+      totalSolved: 0,
+      updatedAt: 0,
+      resetAt: 0
     };
 
     function getUnlockGoalCount() {
@@ -2650,7 +2652,11 @@
     }
 
     let state = loadState();
-    function saveState() {
+    function saveState(opts = {}) {
+      const fromRemote = !!(opts && opts.fromRemote);
+      if (!fromRemote) {
+        state.updatedAt = Math.max(Date.now(), (state.updatedAt || 0) + 1);
+      }
       // 1. Always persist tiny dedicated TTS API Key Vault independently FIRST!
       saveTtsVault();
       // 2. Persist full state with automatic QuotaExceededError fallback (strips clips already stored in IndexedDB)
@@ -2676,6 +2682,9 @@
       const sndEl = document.getElementById('btnSoundToggle');
       if (gemEl) gemEl.textContent = state.gems;
       if (sndEl) sndEl.textContent = state.soundOn ? '🔊' : '🔇';
+      if (!fromRemote && typeof FamilySync !== 'undefined' && FamilySync.schedulePush) {
+        FamilySync.schedulePush(!!(opts && opts.immediateSync));
+      }
     }
 
     function recordHistory(section, entry, dateOverride = null) {
@@ -10417,6 +10426,9 @@
 
       const unlockGoal = getUnlockGoalCount();
       const UNLOCK_GOAL_PRESETS = [5, 10, 15, 20, 25, 30];
+      const syncCfg = FamilySync.getConfig();
+      const syncBadge = FamilySync.getBadgeInfo();
+      const syncCodePlain = FamilySync.isCodePlain();
 
       const innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -10449,6 +10461,67 @@
             </div>
             <div id="unlockGoalStatusMsg" style="margin-top:6px; font-size:12px; font-weight:800; line-height:1.45; color:${unlockGoalStatusType === 'err' ? '#c2185b' : '#5e2ab8'};">
               ${unlockGoalStatusMsg || `💡 문제를 ${unlockGoal}개 맞힐 때마다 새 티니핑 친구가 1명씩 해금돼요! (1~100개 직접 입력 가능)`}
+            </div>
+          </div>
+
+          <div class="p-box" id="familySyncBox" style="background:#effcf8; border-color:#a6ebd6;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <div style="font-size:14.5px; font-weight:900; color:#0f6e50;">☁️ 가족 기기 실시간 동기화 (폰·태블릿)</div>
+              <span id="familySyncBadge" style="font-size:11.5px; font-weight:900; padding:3px 10px; border-radius:999px; background:${syncBadge.bg}; border:1.5px solid ${syncBadge.border}; color:${syncBadge.color};">${syncBadge.text}</span>
+            </div>
+
+            <div style="margin-bottom:7px;">
+              <label for="input_syncDbUrl" style="display:block; font-size:11.5px; font-weight:900; color:#1c5e4a; margin-bottom:3px;">1️⃣ Firebase Realtime Database 주소</label>
+              <input type="url" id="input_syncDbUrl" class="p-input" autocomplete="off" spellcheck="false" placeholder="https://프로젝트명-default-rtdb.asia-southeast1.firebasedatabase.app" value="${escAttr(syncCfg.dbUrl || '')}" oninput="FamilySync.setDraft('dbUrl', this.value)" onchange="FamilySync.setDraft('dbUrl', this.value)" style="font-size:12px;" />
+            </div>
+
+            <div style="margin-bottom:8px;">
+              <label for="input_syncFamilyCode" style="display:block; font-size:11.5px; font-weight:900; color:#1c5e4a; margin-bottom:3px;">2️⃣ 우리 가족 비밀 코드 (4자 이상 · 3대 동일 입력)</label>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <input type="${syncCodePlain ? 'text' : 'password'}" id="input_syncFamilyCode" class="p-input" style="flex:1; min-width:0; font-size:12.5px;" autocomplete="off" spellcheck="false" placeholder="예: 우리집-7788 또는 pink-1234" value="${escAttr(syncCfg.familyCode || '')}" oninput="FamilySync.setDraft('familyCode', this.value)" onchange="FamilySync.setDraft('familyCode', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault(); handleFamilySyncConnect();}" />
+                <button type="button" id="btnToggleSyncCode" class="cat-pill" style="padding:7px 9px; font-size:12px; flex-shrink:0;" onclick="FamilySync.toggleCodePlain(); SFX.pop(); const inp=document.getElementById('input_syncFamilyCode'); if(inp){inp.type=FamilySync.isCodePlain()?'text':'password';} this.textContent=FamilySync.isCodePlain()?'🙈':'👁️';" title="가족 코드 보기/숨기기">${syncCodePlain ? '🙈' : '👁️'}</button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:7px;">
+              <button type="button" class="cat-pill active" id="btnSyncConnect" style="flex:1 1 135px; font-size:12.5px; padding:8px 10px;" onclick="handleFamilySyncConnect()">🔗 ${syncCfg.enabled ? '설정 저장·재연결' : '연결 & 즉시 동기화'}</button>
+              ${syncCfg.enabled ? `
+                <button type="button" class="cat-pill" id="btnSyncNow" style="flex:0 0 auto; font-size:12px; padding:8px 10px;" onclick="FamilySync.syncNow()">🔄 지금 동기화</button>
+                <button type="button" class="cat-pill" id="btnSyncCopyInvite" style="flex:1 1 160px; font-size:12px; padding:8px 10px; background:#e6fff7; border-color:#78dec0; color:#0c664a;" onclick="FamilySync.copyInviteLink()">📋 엄마폰·태블릿 초대 링크 복사</button>
+                <button type="button" class="cat-pill" id="btnSyncDisconnect" style="flex:0 0 auto; font-size:12px; padding:8px 10px; color:#b82552;" onclick="FamilySync.disconnect()">🔌 해제</button>
+              ` : ''}
+            </div>
+
+            <div id="familySyncStatusMsg" style="font-size:12px; font-weight:800; line-height:1.45; color:${FamilySync.getStatus() === 'error' ? '#c2185b' : FamilySync.getStatus() === 'live' ? '#138a66' : '#256151'};">
+              ${escAttr(FamilySync.getStatusText())}
+            </div>
+
+            <details style="margin-top:8px; background:#fff; border:1.5px solid #c9f0e3; border-radius:12px; padding:7px 10px; font-size:11.5px; color:#2b594b; line-height:1.5;">
+              <summary style="cursor:pointer; font-weight:900; color:#0f6e50;">📖 Firebase 무료 5분 설정 가이드 보기</summary>
+              <div style="margin-top:6px;">
+                1) <b>console.firebase.google.com</b> 접속 → 구글 로그인 → <b>프로젝트 만들기</b><br/>
+                2) 왼쪽 메뉴(모바일은 좌상단 ≡) <b>데이터베이스 및 스토리지(또는 빌드) &gt; Realtime Database &gt; 데이터베이스 만들기</b> (싱가포르/미국 선택, 잠금 모드로 시작)<br/>
+                3) <b>규칙(Rules)</b> 탭에서 아래 내용 붙여넣기 후 <b>게시</b>:<br/>
+                <pre style="margin:5px 0; padding:6px 8px; background:#f3fbf8; border-radius:8px; font-size:10.5px; overflow-x:auto; color:#184a3b;">{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "families": {
+      "$famId": { ".read": true, ".write": true }
+    }
+  }
+}</pre>
+                4) <b>데이터</b> 탭 상단의 <code>https://...firebasedatabase.app</code> 주소를 복사해 위에 입력하고 가족 코드를 정한 뒤 <b>[연결]</b>!<br/>
+                5) 연결 후 <b>[📋 초대 링크 복사]</b>로 엄마 폰·갤럭시 탭에 카톡으로 보내 링크만 열면 1초 만에 자동 연동됩니다!
+              </div>
+            </details>
+
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; padding-top:7px; border-top:1px dashed #bce8da;">
+              <button type="button" class="back-btn" id="btnExportBackup" style="flex:1; height:32px; font-size:11.5px;" onclick="FamilySync.exportBackupFile()">💾 JSON 파일 백업</button>
+              <label class="back-btn" style="flex:1; height:32px; font-size:11.5px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;">
+                📂 백업 파일 복원
+                <input type="file" accept="application/json,.json" style="display:none;" onchange="FamilySync.importBackupFile(this)" />
+              </label>
             </div>
           </div>
 
@@ -10608,9 +10681,10 @@
     function resetAllProgress() {
       // Preserve parent's TTS API keys & voice settings even if resetting child's study progress!
       const preservedTts = extractTtsVault(state);
-      state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...preservedTts };
+      const nowTs = Date.now();
+      state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...preservedTts, resetAt: nowTs, updatedAt: nowTs };
       saveClipToDB('praise', ''); saveClipToDB('cheer', '');
-      saveState(); closeModal(); goTab('map');
+      saveState({ immediateSync: true }); closeModal(); goTab('map');
     }
 
     // --- Bulletproof Cross-Platform Voice Recorder + WAV Fallback + File Upload ---
@@ -10906,7 +10980,7 @@
     /* =====================================================================
        12. PWA APP INSTALL & ZERO-REINSTALL OTA AUTO-UPDATE ENGINE
        ===================================================================== */
-    const APP_VERSION = '4.9.0';
+    const APP_VERSION = '4.10.0';
     let deferredInstallPrompt = null;
     let installBannerDismissed = false;
     let pwaStatusText = '';
@@ -11170,6 +11244,708 @@
       }
     }
 
+    /* =====================================================================
+       ☁️ FAMILY REALTIME CLOUD SYNC ENGINE (Firebase RTDB REST + SSE)
+       Syncs phone + wife's phone + Galaxy Tab in real time via a shared
+       Firebase Realtime Database URL + Family Code, with conflict-free
+       smart merge, offline queue, 1-tap invite link, and JSON backup.
+       (NEVER touches API keys or initBackButtonGuard!)
+       ===================================================================== */
+    const FAMILY_SYNC_KEY = 'hatchuping_family_sync_v1';
+    const DEFAULT_SYNC_DB_URL = 'https://hachuping-edu-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const SYNC_SECTIONS = ['hangul', 'english', 'math', 'clock', 'life', 'play', 'puzzle', 'random'];
+
+    const FamilySync = (() => {
+      const deviceId = (() => {
+        try {
+          let id = localStorage.getItem('hatchuping_device_id_v1');
+          if (!id) {
+            id = 'dev_' + Math.random().toString(36).slice(2, 10);
+            localStorage.setItem('hatchuping_device_id_v1', id);
+          }
+          return id;
+        } catch (e) { return 'dev_' + Math.random().toString(36).slice(2, 10); }
+      })();
+
+      let cfg = { dbUrl: DEFAULT_SYNC_DB_URL, familyCode: '', enabled: false };
+      let famKey = '';
+      let status = 'idle'; // 'idle' | 'syncing' | 'live' | 'offline' | 'error'
+      let statusMsg = '';
+      let lastSyncAt = 0;
+      let lastPushedAt = 0;
+      let pushTimer = null;
+      let pollTimer = null;
+      let reconnectTimer = null;
+      let pendingPush = false;
+      let eventSource = null;
+      let showCodePlain = false;
+
+      function normalizeDbUrl(raw) {
+        let u = String(raw || '').trim();
+        if (!u) return '';
+        if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+        u = u.replace(/\/+$/, '');
+        u = u.replace(/\/families\/.*$/i, '').replace(/\.json$/i, '').replace(/\/+$/, '');
+        try {
+          const parsed = new URL(u);
+          const host = parsed.hostname.toLowerCase();
+          const isFirebase = host.endsWith('.firebaseio.com') || host.endsWith('.firebasedatabase.app');
+          const isLocal = host === '127.0.0.1' || host === 'localhost';
+          if (!isFirebase && !isLocal) return '';
+          if (isFirebase && parsed.protocol !== 'https:') return '';
+          return parsed.origin + parsed.pathname.replace(/\/+$/, '');
+        } catch (e) { return ''; }
+      }
+
+      function normalizeFamilyCode(raw) {
+        return String(raw || '').trim();
+      }
+
+      // Deterministic 32-hex hash (WebCrypto SHA-256 with pure-JS fallback for non-HTTPS local QA)
+      async function deriveFamilyKey(code) {
+        const norm = normalizeFamilyCode(code).toLowerCase().replace(/\s+/g, '');
+        if (norm.length < 4) return '';
+        const input = 'hatchuping-family-v1:' + norm;
+        try {
+          if (window.crypto && crypto.subtle && typeof TextEncoder !== 'undefined') {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+            const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+            return 'fam_' + hex.slice(0, 32);
+          }
+        } catch (e) {}
+        // Pure-JS deterministic 128-bit fallback hash (4 x 32-bit FNV-1a lanes)
+        const seeds = [0x811c9dc5, 0x9e3779b9, 0x85ebca6b, 0xc2b2ae35];
+        let hex = '';
+        for (let s = 0; s < 4; s++) {
+          let h = seeds[s] >>> 0;
+          for (let i = 0; i < input.length; i++) {
+            h ^= (input.charCodeAt(i) + s * 31) & 0xffff;
+            h = Math.imul(h, 0x01000193) >>> 0;
+          }
+          hex += h.toString(16).padStart(8, '0');
+        }
+        return 'fam_' + hex;
+      }
+
+      function endpointUrl() {
+        if (!cfg.dbUrl || !famKey) return '';
+        return `${cfg.dbUrl}/families/${famKey}.json`;
+      }
+
+      function saveConfig() {
+        const clean = { dbUrl: cfg.dbUrl || '', familyCode: cfg.familyCode || '', enabled: !!cfg.enabled };
+        try { localStorage.setItem(FAMILY_SYNC_KEY, JSON.stringify(clean)); } catch (e) {}
+        if (typeof openClipDB === 'function') {
+          openClipDB().then(db => {
+            const tx = db.transaction('clips', 'readwrite');
+            tx.objectStore('clips').put(clean, 'sync_vault');
+          }).catch(() => {});
+        }
+      }
+
+      function loadConfigLocal() {
+        try {
+          const raw = localStorage.getItem(FAMILY_SYNC_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              cfg = {
+                dbUrl: normalizeDbUrl(p.dbUrl || DEFAULT_SYNC_DB_URL),
+                familyCode: normalizeFamilyCode(p.familyCode || ''),
+                enabled: !!p.enabled
+              };
+            }
+          }
+        } catch (e) {}
+      }
+
+      async function hydrateConfigFromDB() {
+        if (cfg.enabled && cfg.dbUrl && cfg.familyCode) return false;
+        if (typeof openClipDB !== 'function') return false;
+        try {
+          const db = await openClipDB();
+          const saved = await new Promise((res) => {
+            const tx = db.transaction('clips', 'readonly');
+            const r = tx.objectStore('clips').get('sync_vault');
+            r.onsuccess = () => res(r.result || null);
+            r.onerror = () => res(null);
+          });
+          if (saved && saved.enabled && saved.dbUrl && saved.familyCode) {
+            cfg = {
+              dbUrl: normalizeDbUrl(saved.dbUrl),
+              familyCode: normalizeFamilyCode(saved.familyCode),
+              enabled: true
+            };
+            saveConfig();
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      function capHistory(histObj) {
+        const out = {};
+        SYNC_SECTIONS.forEach(sec => {
+          const arr = Array.isArray(histObj && histObj[sec]) ? histObj[sec] : [];
+          out[sec] = arr.slice(-40);
+        });
+        return out;
+      }
+
+      function extractSyncPayload(st) {
+        const eq = st.equipped || DEFAULT_STATE.equipped;
+        const cleanEq = {
+          hat: eq.hat || 'hat_ribbon',
+          dress: eq.dress || 'dress_none',
+          wing: eq.wing || 'wing_none',
+          face: eq.face || 'face_none',
+          wand: eq.wand || 'wand_heart',
+          aura: getEquippedList(eq, 'aura'),
+          pet: getEquippedList(eq, 'pet'),
+          bg: eq.bg || 'bg_pinkcloud'
+        };
+        const stars = {};
+        const stats = {};
+        const sectionAges = {};
+        SYNC_SECTIONS.forEach(sec => {
+          stars[sec] = Number((st.stars && st.stars[sec]) || 0);
+          const s = (st.stats && st.stats[sec]) || {};
+          stats[sec] = { right: Number(s.right || 0), total: Number(s.total || 0) };
+          sectionAges[sec] = Number((st.sectionAges && st.sectionAges[sec]) || 6);
+        });
+        const rawGoal = parseInt(st && st.unlockGoalCount, 10);
+        const safeGoal = Number.isFinite(rawGoal) && rawGoal >= 1 && rawGoal <= 100 ? rawGoal : 5;
+        return {
+          schema: 1,
+          updatedAt: Number(st.updatedAt || 0),
+          resetAt: Number(st.resetAt || 0),
+          updatedBy: deviceId,
+          gems: Number(st.gems || 0),
+          totalSolved: Number(st.totalSolved || 0),
+          unlockGoalCount: safeGoal,
+          activePartner: st.activePartner || 'hatchuping',
+          unlockedTeeniepings: Array.from(new Set(['hatchuping', ...(Array.isArray(st.unlockedTeeniepings) ? st.unlockedTeeniepings : [])])),
+          ownedItems: Array.from(new Set([...DEFAULT_STATE.ownedItems, ...(Array.isArray(st.ownedItems) ? st.ownedItems : [])])),
+          equipped: cleanEq,
+          sectionAges,
+          stars,
+          stats,
+          history: capHistory(st.history)
+        };
+      }
+
+      function canonicalSignature(p) {
+        const copy = { ...p, updatedBy: '', updatedAt: 0 };
+        return JSON.stringify(copy);
+      }
+
+      function mergeHistoryArrays(a, b) {
+        const seen = new Set();
+        const combined = [...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])];
+        const out = [];
+        for (let i = 0; i < combined.length; i++) {
+          const item = combined[i];
+          if (!item || typeof item !== 'object') continue;
+          const key = `${item.date || ''}|${item.prompt || item.q || item.word || item.text || ''}|${item.answer || item.a || ''}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            out.push(item);
+          }
+        }
+        return out.slice(-40);
+      }
+
+      function mergeSyncStates(localSt, remoteRaw) {
+        const loc = extractSyncPayload(localSt);
+        if (!remoteRaw || typeof remoteRaw !== 'object') {
+          return { merged: loc, localChanged: false, remoteNeedsPush: true };
+        }
+        const rem = extractSyncPayload(remoteRaw);
+        const locReset = Number(loc.resetAt || 0);
+        const remReset = Number(rem.resetAt || 0);
+        const locUpd = Number(loc.updatedAt || 0);
+        const remUpd = Number(rem.updatedAt || 0);
+
+        let merged;
+        // Explicit reset wins over pre-reset progress
+        if (remReset > locReset && remReset >= locUpd) {
+          merged = { ...rem, updatedBy: deviceId };
+        } else if (locReset > remReset && locReset >= remUpd) {
+          merged = { ...loc, updatedBy: deviceId };
+        } else {
+          const remoteIsNewer = remUpd > locUpd;
+          const stars = {};
+          const stats = {};
+          const history = {};
+          const sectionAges = {};
+          SYNC_SECTIONS.forEach(sec => {
+            stars[sec] = Math.max(loc.stars[sec] || 0, rem.stars[sec] || 0);
+            stats[sec] = {
+              right: Math.max((loc.stats[sec] && loc.stats[sec].right) || 0, (rem.stats[sec] && rem.stats[sec].right) || 0),
+              total: Math.max((loc.stats[sec] && loc.stats[sec].total) || 0, (rem.stats[sec] && rem.stats[sec].total) || 0)
+            };
+            history[sec] = mergeHistoryArrays(loc.history[sec], rem.history[sec]);
+            sectionAges[sec] = remoteIsNewer ? (rem.sectionAges[sec] || loc.sectionAges[sec] || 6) : (loc.sectionAges[sec] || rem.sectionAges[sec] || 6);
+          });
+          const mergedUnlocked = Array.from(new Set(['hatchuping', ...loc.unlockedTeeniepings, ...rem.unlockedTeeniepings]));
+          const mergedOwned = Array.from(new Set([...DEFAULT_STATE.ownedItems, ...loc.ownedItems, ...rem.ownedItems]));
+          const winner = remoteIsNewer ? rem : loc;
+          const gemsVal = remUpd === locUpd ? Math.max(loc.gems, rem.gems) : winner.gems;
+          merged = {
+            schema: 1,
+            updatedAt: Math.max(locUpd, remUpd),
+            resetAt: Math.max(locReset, remReset),
+            updatedBy: deviceId,
+            gems: gemsVal,
+            totalSolved: Math.max(loc.totalSolved || 0, rem.totalSolved || 0),
+            unlockGoalCount: winner.unlockGoalCount || 5,
+            activePartner: mergedUnlocked.includes(winner.activePartner) ? winner.activePartner : 'hatchuping',
+            unlockedTeeniepings: mergedUnlocked,
+            ownedItems: mergedOwned,
+            equipped: winner.equipped,
+            sectionAges,
+            stars,
+            stats,
+            history
+          };
+        }
+
+        const localChanged = canonicalSignature(loc) !== canonicalSignature(merged) || loc.resetAt !== merged.resetAt;
+        const remoteNeedsPush = canonicalSignature(rem) !== canonicalSignature(merged) || rem.resetAt !== merged.resetAt;
+        return { merged, localChanged, remoteNeedsPush };
+      }
+
+      function applyMergedToState(merged) {
+        state.gems = merged.gems;
+        state.totalSolved = merged.totalSolved;
+        state.unlockGoalCount = merged.unlockGoalCount;
+        state.activePartner = merged.activePartner;
+        state.unlockedTeeniepings = merged.unlockedTeeniepings;
+        state.ownedItems = merged.ownedItems;
+        state.equipped = merged.equipped;
+        state.sectionAges = merged.sectionAges;
+        state.stars = merged.stars;
+        state.stats = merged.stats;
+        state.history = merged.history;
+        state.updatedAt = merged.updatedAt;
+        state.resetAt = merged.resetAt;
+        saveState({ fromRemote: true });
+        softRefreshUI();
+      }
+
+      function softRefreshUI() {
+        const gemEl = document.getElementById('gemCount');
+        if (gemEl) gemEl.textContent = state.gems;
+        updateDashboardBadge();
+        // Refresh visible non-disruptive tabs (never interrupt an active quiz/tracing/drawing!)
+        if (typeof currentTab !== 'undefined' && (currentTab === 'map' || currentTab === 'collection' || currentTab === 'dressup')) {
+          const modalOpen = !document.getElementById('modalRoot').classList.contains('hidden');
+          if (!modalOpen && typeof render === 'function') {
+            render();
+          }
+        }
+      }
+
+      function formatTime(ts) {
+        if (!ts) return '';
+        try {
+          const d = new Date(ts);
+          return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+        } catch (e) { return ''; }
+      }
+
+      function getBadgeInfo() {
+        if (!cfg.enabled) return { text: '⚪ 미연결', bg: '#fff', border: '#cde7de', color: '#4c6d63' };
+        if (status === 'live') return { text: '🟢 실시간 연결됨', bg: '#dffaf0', border: '#7ee0be', color: '#0f7a58' };
+        if (status === 'syncing') return { text: '🟡 동기화 중...', bg: '#fff8db', border: '#ffd966', color: '#8a5a00' };
+        if (status === 'offline') return { text: '🟠 오프라인 대기', bg: '#fff2e6', border: '#ffc085', color: '#9c4a00' };
+        return { text: '🔴 연결 오류', bg: '#ffe8ef', border: '#ff9ec0', color: '#b81d52' };
+      }
+
+      function updateDashboardBadge() {
+        const badge = document.getElementById('familySyncBadge');
+        const msgEl = document.getElementById('familySyncStatusMsg');
+        if (badge) {
+          const b = getBadgeInfo();
+          badge.textContent = b.text;
+          badge.style.background = b.bg;
+          badge.style.borderColor = b.border;
+          badge.style.color = b.color;
+        }
+        if (msgEl) {
+          msgEl.textContent = getStatusText();
+          msgEl.style.color = status === 'error' ? '#c2185b' : status === 'live' ? '#138a66' : '#256151';
+        }
+      }
+
+      function getStatusText() {
+        if (statusMsg) return statusMsg;
+        if (!cfg.enabled) return '💡 아빠 폰·엄마 폰·갤럭시 탭에 같은 Firebase 주소와 가족 코드를 넣으면 실시간으로 똑같이 유지돼요!';
+        const t = lastSyncAt ? ` (마지막 동기화 ${formatTime(lastSyncAt)})` : '';
+        return `✅ 가족 기기 실시간 동기화 작동 중!${t}`;
+      }
+
+      function setStatus(newStatus, msg = '') {
+        status = newStatus;
+        statusMsg = msg;
+        updateDashboardBadge();
+      }
+
+      async function pushMerged(payload) {
+        const url = endpointUrl();
+        if (!url) return false;
+        if (!navigator.onLine) {
+          pendingPush = true;
+          setStatus('offline', '📡 오프라인 상태예요. 인터넷이 연결되면 자동으로 클라우드에 반영할게요!');
+          return false;
+        }
+        try {
+          const body = { ...payload, updatedBy: deviceId };
+          const res = await fetch(url, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          if (!res.ok) {
+            if (res.status === 401 || res.status === 403) {
+              setStatus('error', '🔒 Firebase 보안 규칙(Rules) 권한 오류예요! 아래 5분 가이드의 규칙을 Firebase 콘솔에 붙여넣어 주세요.');
+            } else {
+              setStatus('error', `⚠️ 동기화 저장 실패 (HTTP ${res.status}). DB 주소를 확인해 주세요.`);
+            }
+            return false;
+          }
+          lastPushedAt = body.updatedAt;
+          lastSyncAt = Date.now();
+          pendingPush = false;
+          setStatus('live', `✅ 실시간 동기화 완료! (${formatTime(lastSyncAt)} · 티니핑 ${state.unlockedTeeniepings.length}명 · 총 ${state.totalSolved}문제)`);
+          return true;
+        } catch (e) {
+          pendingPush = true;
+          setStatus('offline', '📡 네트워크 연결이 불안정해요. 연결되면 자동 동기화됩니다.');
+          return false;
+        }
+      }
+
+      async function pullAndMerge(isManual = false) {
+        const url = endpointUrl();
+        if (!url) return false;
+        if (!navigator.onLine) {
+          setStatus('offline', '📡 오프라인 상태예요. 연결되면 자동으로 동기화할게요.');
+          return false;
+        }
+        if (isManual) setStatus('syncing', '🔄 클라우드와 데이터를 맞추는 중...');
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) {
+            if (res.status === 401 || res.status === 403) {
+              setStatus('error', '🔒 Firebase 보안 규칙(Rules) 권한 오류예요! 아래 5분 가이드의 규칙을 확인해 주세요.');
+            } else {
+              setStatus('error', `⚠️ 클라우드 연결 실패 (HTTP ${res.status}). Firebase DB 주소를 다시 확인해 주세요.`);
+            }
+            return false;
+          }
+          const remoteData = await res.json();
+          const { merged, localChanged, remoteNeedsPush } = mergeSyncStates(state, remoteData);
+          if (localChanged) applyMergedToState(merged);
+          if (remoteNeedsPush || pendingPush) {
+            const ok = await pushMerged(merged);
+            return ok;
+          }
+          lastSyncAt = Date.now();
+          setStatus('live', `✅ 실시간 동기화 완료! (${formatTime(lastSyncAt)} · 티니핑 ${state.unlockedTeeniepings.length}명 · 총 ${state.totalSolved}문제)`);
+          return true;
+        } catch (e) {
+          setStatus('offline', '📡 클라우드에 닿지 못했어요. 인터넷 연결 후 자동 재시도합니다.');
+          return false;
+        }
+      }
+
+      function stopRealtime() {
+        if (eventSource) {
+          try { eventSource.close(); } catch (e) {}
+          eventSource = null;
+        }
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+        if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
+      }
+
+      function startRealtime() {
+        stopRealtime();
+        const url = endpointUrl();
+        if (!url || !cfg.enabled) return;
+
+        // 1. Firebase Native SSE EventSource for 1~2 second real-time push!
+        if (typeof EventSource !== 'undefined') {
+          try {
+            const es = new EventSource(url);
+            eventSource = es;
+            es.addEventListener('put', (ev) => {
+              try {
+                const pkt = JSON.parse(ev.data);
+                if (!pkt || pkt.path !== '/' || !pkt.data || typeof pkt.data !== 'object') return;
+                if (pkt.data.updatedBy === deviceId && Number(pkt.data.updatedAt) === lastPushedAt) {
+                  lastSyncAt = Date.now();
+                  setStatus('live', `✅ 실시간 동기화 완료! (${formatTime(lastSyncAt)} · 티니핑 ${state.unlockedTeeniepings.length}명 · 총 ${state.totalSolved}문제)`);
+                  return;
+                }
+                const { merged, localChanged, remoteNeedsPush } = mergeSyncStates(state, pkt.data);
+                if (localChanged) {
+                  applyMergedToState(merged);
+                  lastSyncAt = Date.now();
+                  setStatus('live', `✨ 다른 기기 변경사항 자동 반영! (${formatTime(lastSyncAt)} · 티니핑 ${state.unlockedTeeniepings.length}명)`);
+                  if (document.getElementById('parentDashboardCard')) openParentDashboard();
+                } else {
+                  lastSyncAt = Date.now();
+                  setStatus('live', `✅ 실시간 동기화 완료! (${formatTime(lastSyncAt)} · 티니핑 ${state.unlockedTeeniepings.length}명 · 총 ${state.totalSolved}문제)`);
+                }
+                if (remoteNeedsPush) schedulePush(false);
+              } catch (e) {}
+            });
+            es.onerror = () => {
+              if (eventSource !== es) return;
+              try { es.close(); } catch (e) {}
+              eventSource = null;
+              if (!navigator.onLine) {
+                setStatus('offline', '📡 오프라인 대기 중 — 연결되면 실시간 동기화가 자동 재개됩니다.');
+              }
+              if (cfg.enabled && !reconnectTimer) {
+                reconnectTimer = setTimeout(() => {
+                  reconnectTimer = null;
+                  if (cfg.enabled && navigator.onLine) startRealtime();
+                }, 12000);
+              }
+            };
+          } catch (e) {}
+        }
+
+        // 2. Gentle safety fallback poll every 30s when SSE isn't open
+        pollTimer = setInterval(() => {
+          if (cfg.enabled && navigator.onLine && document.visibilityState === 'visible' && !eventSource) {
+            pullAndMerge(false);
+          }
+        }, 30000);
+      }
+
+      function schedulePush(immediate = false) {
+        if (!cfg.enabled || !famKey) return;
+        pendingPush = true;
+        if (pushTimer) clearTimeout(pushTimer);
+        pushTimer = setTimeout(() => {
+          pushTimer = null;
+          if (!cfg.enabled) return;
+          pushMerged(extractSyncPayload(state));
+        }, immediate ? 80 : 750);
+      }
+
+      async function connect(rawDbUrl, rawCode, opts = {}) {
+        const cleanUrl = normalizeDbUrl(rawDbUrl);
+        const cleanCode = normalizeFamilyCode(rawCode);
+        if (!cleanUrl) {
+          SFX.oops();
+          setStatus('error', '⚠️ 올바른 Firebase Realtime Database 주소를 입력해 주세요! (예: https://xxx-default-rtdb.asia-southeast1.firebasedatabase.app)');
+          if (document.getElementById('parentDashboardCard')) openParentDashboard();
+          return false;
+        }
+        if (cleanCode.replace(/\s+/g, '').length < 4) {
+          SFX.oops();
+          setStatus('error', '⚠️ 우리 가족 코드는 공백 제외 4자 이상 입력해 주세요! (예: 우리집-7788)');
+          if (document.getElementById('parentDashboardCard')) openParentDashboard();
+          return false;
+        }
+        cfg = { dbUrl: cleanUrl, familyCode: cleanCode, enabled: true };
+        famKey = await deriveFamilyKey(cleanCode);
+        saveConfig();
+        setStatus('syncing', '🔄 Firebase 클라우드에 연결하는 중...');
+        if (document.getElementById('parentDashboardCard')) openParentDashboard();
+
+        const ok = await pullAndMerge(true);
+        if (ok) {
+          startRealtime();
+          if (!opts.silent) SFX.sparkle();
+        } else {
+          if (!opts.silent) SFX.oops();
+        }
+        if (document.getElementById('parentDashboardCard')) openParentDashboard();
+        return ok;
+      }
+
+      function disconnect() {
+        stopRealtime();
+        if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
+        cfg = { dbUrl: cfg.dbUrl || DEFAULT_SYNC_DB_URL, familyCode: cfg.familyCode || '', enabled: false };
+        famKey = '';
+        pendingPush = false;
+        saveConfig();
+        SFX.pop();
+        setStatus('idle', '🔌 클라우드 동기화 연결을 해제했어요. (기기 내 학습 기록은 그대로 안전하게 남아있어요!)');
+        if (document.getElementById('parentDashboardCard')) openParentDashboard();
+      }
+
+      function buildInviteUrl() {
+        if (!cfg.dbUrl || !cfg.familyCode) return '';
+        try {
+          const json = JSON.stringify({ u: cfg.dbUrl, c: cfg.familyCode });
+          const b64 = btoa(unescape(encodeURIComponent(json)));
+          const base = location.origin + location.pathname;
+          return `${base}#sync=${encodeURIComponent(b64)}`;
+        } catch (e) { return ''; }
+      }
+
+      async function copyInviteLink() {
+        const url = buildInviteUrl();
+        if (!url) {
+          SFX.oops();
+          setStatus('error', '⚠️ 먼저 Firebase 주소와 가족 코드를 연결해 주세요!');
+          return;
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(url);
+            SFX.sparkle();
+            setStatus('live', '📋 다른 기기 초대 링크 복사 완료! 엄마 폰·갤럭시 탭에 카톡으로 보내 링크만 열면 바로 자동 연결돼요!');
+            return;
+          }
+        } catch (e) {}
+        SFX.pop();
+        window.prompt('아래 링크를 복사해서 엄마 폰·갤럭시 탭으로 보내세요!', url);
+      }
+
+      function exportBackupFile() {
+        try {
+          const payload = extractSyncPayload(state);
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          const d = new Date();
+          const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+          a.href = URL.createObjectURL(blob);
+          a.download = `hatchuping-backup-${stamp}.json`;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 300);
+          SFX.sparkle();
+          setStatus(cfg.enabled ? status : 'idle', '💾 백업 파일 저장 완료! 다른 기기에서 [📂 파일 복원]으로 불러올 수 있어요.');
+        } catch (e) {
+          SFX.oops();
+          setStatus('error', '⚠️ 백업 파일 저장에 실패했어요.');
+        }
+      }
+
+      function importBackupFile(inputEl) {
+        const file = inputEl && inputEl.files && inputEl.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.unlockedTeeniepings)) {
+              throw new Error('invalid');
+            }
+            const { merged } = mergeSyncStates(state, parsed);
+            applyMergedToState(merged);
+            if (cfg.enabled) schedulePush(true);
+            SFX.sparkle();
+            setStatus(cfg.enabled ? 'live' : 'idle', `📂 백업 복원 완료! (티니핑 ${state.unlockedTeeniepings.length}명 · 총 ${state.totalSolved}문제)`);
+            if (document.getElementById('parentDashboardCard')) openParentDashboard();
+          } catch (e) {
+            SFX.oops();
+            setStatus('error', '⚠️ 올바른 하츄핑 백업(.json) 파일이 아니에요.');
+          }
+          inputEl.value = '';
+        };
+        reader.readAsText(file);
+      }
+
+      function tryReadInviteHash() {
+        try {
+          const h = String(location.hash || '');
+          if (!h.startsWith('#sync=')) return null;
+          const b64 = decodeURIComponent(h.slice(6));
+          const parsed = JSON.parse(decodeURIComponent(escape(atob(b64))));
+          if (parsed && parsed.u && parsed.c) {
+            const cleanUrl = normalizeDbUrl(parsed.u);
+            const cleanCode = normalizeFamilyCode(parsed.c);
+            if (cleanUrl && cleanCode.replace(/\s+/g, '').length >= 4) {
+              return { dbUrl: cleanUrl, familyCode: cleanCode };
+            }
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function init() {
+        loadConfigLocal();
+        const invite = tryReadInviteHash();
+        if (invite) {
+          cfg = { dbUrl: invite.dbUrl, familyCode: invite.familyCode, enabled: true };
+          saveConfig();
+          setTimeout(() => {
+            connect(invite.dbUrl, invite.familyCode, { silent: true }).then((ok) => {
+              if (ok && typeof render === 'function') render();
+            });
+          }, 250);
+        } else if (cfg.enabled && cfg.dbUrl && cfg.familyCode) {
+          deriveFamilyKey(cfg.familyCode).then((k) => {
+            famKey = k;
+            pullAndMerge(false).then((ok) => {
+              if (ok) startRealtime();
+            });
+          });
+        } else {
+          hydrateConfigFromDB().then((restored) => {
+            if (restored && cfg.enabled && cfg.dbUrl && cfg.familyCode) {
+              deriveFamilyKey(cfg.familyCode).then((k) => {
+                famKey = k;
+                pullAndMerge(false).then((ok) => {
+                  if (ok) startRealtime();
+                });
+              });
+            }
+          });
+        }
+
+        window.addEventListener('online', () => {
+          if (cfg.enabled && famKey) {
+            pullAndMerge(false).then((ok) => { if (ok) startRealtime(); });
+          }
+        });
+        window.addEventListener('offline', () => {
+          if (cfg.enabled) setStatus('offline', '📡 오프라인 상태예요. 인터넷이 연결되면 자동 동기화됩니다.');
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && cfg.enabled && famKey && navigator.onLine) {
+            pullAndMerge(false);
+            if (!eventSource) startRealtime();
+          }
+        });
+      }
+
+      return {
+        init,
+        connect,
+        disconnect,
+        syncNow: () => pullAndMerge(true),
+        schedulePush,
+        copyInviteLink,
+        exportBackupFile,
+        importBackupFile,
+        mergeSyncStates,
+        extractSyncPayload,
+        getConfig: () => ({ ...cfg }),
+        setDraft: (k, v) => { if (k === 'dbUrl' || k === 'familyCode') cfg[k] = String(v || ''); },
+        getBadgeInfo,
+        getStatusText,
+        getStatus: () => status,
+        isCodePlain: () => showCodePlain,
+        toggleCodePlain: () => { showCodePlain = !showCodePlain; }
+      };
+    })();
+
+    function handleFamilySyncConnect() {
+      const uEl = document.getElementById('input_syncDbUrl');
+      const cEl = document.getElementById('input_syncFamilyCode');
+      FamilySync.connect(uEl ? uEl.value : '', cEl ? cEl.value : '');
+    }
+
     function initBackButtonGuard() {
       try {
         // Keep Entry 0 ('base') clean & permanently unpoisoned (NEVER pushState on load!)
@@ -11202,6 +11978,7 @@
       });
     }
 
+    FamilySync.init();
     initBackButtonGuard();
     initServiceWorkerAndUpdates();
     render();
