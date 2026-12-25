@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#ff6fa5" />
-  <link rel="manifest" href="./manifest.json?v=4.10.0" />
+  <link rel="manifest" href="./manifest.json?v=4.11.0" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>💖</text></svg>" />
   <title>하츄핑 핑크 마법학교 💖 (5~9세 섹션별 무한 학습 & 복습)</title>
@@ -2465,8 +2465,13 @@
       gems: 20,
       soundOn: true,
       speechRate: 0.96,
-      voiceProvider: 'smart', // 'smart' | 'gemini' | 'openai' | 'elevenlabs'
+      voiceProvider: 'smart', // 'smart' | 'gcloud' | 'azure' | 'gemini' | 'openai' | 'elevenlabs'
       browserVoiceName: '',
+      gcloudApiKey: '',
+      gcloudVoice: 'ko-KR-Chirp3-HD-Leda',
+      azureApiKey: '',
+      azureRegion: 'koreacentral',
+      azureVoice: 'ko-KR-SunHiNeural',
       geminiApiKey: '',
       geminiVoice: 'Leda',
       openaiApiKey: '',
@@ -2572,6 +2577,11 @@
         voiceProvider: st.voiceProvider || 'smart',
         browserVoiceName: st.browserVoiceName || '',
         speechRate: typeof st.speechRate === 'number' ? st.speechRate : 0.96,
+        gcloudApiKey: String(st.gcloudApiKey || '').trim(),
+        gcloudVoice: st.gcloudVoice || 'ko-KR-Chirp3-HD-Leda',
+        azureApiKey: String(st.azureApiKey || '').trim(),
+        azureRegion: String(st.azureRegion || 'koreacentral').trim(),
+        azureVoice: st.azureVoice || 'ko-KR-SunHiNeural',
         geminiApiKey: String(st.geminiApiKey || '').trim(),
         geminiVoice: st.geminiVoice || 'Leda',
         openaiApiKey: String(st.openaiApiKey || '').trim(),
@@ -2585,15 +2595,22 @@
     function mergeTtsVaultInto(target, vault) {
       if (!vault || typeof vault !== 'object') return false;
       let changed = false;
+      if (!target.gcloudApiKey && vault.gcloudApiKey) { target.gcloudApiKey = String(vault.gcloudApiKey).trim(); changed = true; }
+      if (!target.azureApiKey && vault.azureApiKey) { target.azureApiKey = String(vault.azureApiKey).trim(); changed = true; }
       if (!target.geminiApiKey && vault.geminiApiKey) { target.geminiApiKey = String(vault.geminiApiKey).trim(); changed = true; }
       if (!target.openaiApiKey && vault.openaiApiKey) { target.openaiApiKey = String(vault.openaiApiKey).trim(); changed = true; }
       if (!target.elevenApiKey && vault.elevenApiKey) { target.elevenApiKey = String(vault.elevenApiKey).trim(); changed = true; }
+      if (vault.gcloudVoice && target.gcloudVoice === DEFAULT_STATE.gcloudVoice && vault.gcloudVoice !== target.gcloudVoice) { target.gcloudVoice = vault.gcloudVoice; changed = true; }
+      if (vault.azureRegion && target.azureRegion === DEFAULT_STATE.azureRegion && vault.azureRegion !== target.azureRegion) { target.azureRegion = vault.azureRegion; changed = true; }
+      if (vault.azureVoice && target.azureVoice === DEFAULT_STATE.azureVoice && vault.azureVoice !== target.azureVoice) { target.azureVoice = vault.azureVoice; changed = true; }
       if (vault.geminiVoice && target.geminiVoice === DEFAULT_STATE.geminiVoice && vault.geminiVoice !== target.geminiVoice) { target.geminiVoice = vault.geminiVoice; changed = true; }
       if (vault.openaiVoice && target.openaiVoice === DEFAULT_STATE.openaiVoice && vault.openaiVoice !== target.openaiVoice) { target.openaiVoice = vault.openaiVoice; changed = true; }
       if (vault.elevenVoiceId && target.elevenVoiceId === DEFAULT_STATE.elevenVoiceId && vault.elevenVoiceId !== target.elevenVoiceId) { target.elevenVoiceId = vault.elevenVoiceId; changed = true; }
       if (vault.browserVoiceName && !target.browserVoiceName) { target.browserVoiceName = vault.browserVoiceName; changed = true; }
       if (target.voiceProvider === 'smart' && vault.voiceProvider && vault.voiceProvider !== 'smart') {
-        const hasKey = (vault.voiceProvider === 'gemini' && target.geminiApiKey)
+        const hasKey = (vault.voiceProvider === 'gcloud' && target.gcloudApiKey)
+          || (vault.voiceProvider === 'azure' && target.azureApiKey)
+          || (vault.voiceProvider === 'gemini' && target.geminiApiKey)
           || (vault.voiceProvider === 'openai' && target.openaiApiKey)
           || (vault.voiceProvider === 'elevenlabs' && target.elevenApiKey);
         if (hasKey) { target.voiceProvider = vault.voiceProvider; changed = true; }
@@ -2662,6 +2679,8 @@
       // 2. Persist full state with automatic QuotaExceededError fallback (strips clips already stored in IndexedDB)
       const toSave = {
         ...state,
+        gcloudApiKey: String(state.gcloudApiKey || '').trim(),
+        azureApiKey: String(state.azureApiKey || '').trim(),
         geminiApiKey: String(state.geminiApiKey || '').trim(),
         openaiApiKey: String(state.openaiApiKey || '').trim(),
         elevenApiKey: String(state.elevenApiKey || '').trim(),
@@ -3144,13 +3163,152 @@
         if (dbVault && mergeTtsVaultInto(state, dbVault)) {
           saveState();
           if (document.querySelector('.modal-card.parent-modal')) openParentDashboard(true);
-        } else if (state.geminiApiKey || state.openaiApiKey || state.elevenApiKey) {
+        } else if (state.gcloudApiKey || state.azureApiKey || state.geminiApiKey || state.openaiApiKey || state.elevenApiKey) {
           // Mirror existing keys into IndexedDB automatically on startup!
           saveVaultToDB(extractTtsVault(state));
         }
       } catch (e) {}
     }
     hydrateClipsFromDB();
+
+    /* =====================================================================
+       💾 PERSISTENT AI TTS AUDIO CACHE (IndexedDB, up to 500 clips LRU)
+       Saves synthesized AI voices permanently on device so repeated words,
+       letters, numbers, and praises use 0 API calls across app restarts!
+       ===================================================================== */
+    const TtsAudioStore = (() => {
+      const DB_NAME = 'hatchuping_tts_cache_v1';
+      const STORE = 'audio';
+      const MAX_ITEMS = 500;
+      let dbPromise = null;
+      let cachedCount = 0;
+
+      function open() {
+        if (!('indexedDB' in window)) return Promise.resolve(null);
+        if (!dbPromise) {
+          dbPromise = new Promise((resolve) => {
+            try {
+              const req = indexedDB.open(DB_NAME, 1);
+              req.onupgradeneeded = () => {
+                const db = req.result;
+                if (!db.objectStoreNames.contains(STORE)) {
+                  const os = db.createObjectStore(STORE, { keyPath: 'key' });
+                  os.createIndex('ts', 'ts', { unique: false });
+                }
+              };
+              req.onsuccess = () => resolve(req.result);
+              req.onerror = () => resolve(null);
+            } catch (e) { resolve(null); }
+          });
+        }
+        return dbPromise;
+      }
+
+      function refreshCountBadge() {
+        const el = document.getElementById('ttsCacheCountBadge');
+        if (el) el.textContent = `💾 영구 캐시 ${cachedCount}개 (재호출 0회)`;
+      }
+
+      async function refreshCount() {
+        const db = await open();
+        if (!db) return 0;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE, 'readonly');
+            const req = tx.objectStore(STORE).count();
+            req.onsuccess = () => { cachedCount = req.result || 0; refreshCountBadge(); resolve(cachedCount); };
+            req.onerror = () => resolve(cachedCount);
+          } catch (e) { resolve(cachedCount); }
+        });
+      }
+
+      async function get(key) {
+        const db = await open();
+        if (!db) return null;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE, 'readonly');
+            const req = tx.objectStore(STORE).get(key);
+            req.onsuccess = () => {
+              const row = req.result;
+              if (row && row.buf && row.buf.byteLength > 0) {
+                resolve({ buf: row.buf, mime: row.mime || 'audio/mpeg', model: (row.model || 'cache') + ' · 캐시' });
+              } else resolve(null);
+            };
+            req.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        });
+      }
+
+      async function pruneIfNeeded(db) {
+        try {
+          const tx = db.transaction(STORE, 'readwrite');
+          const os = tx.objectStore(STORE);
+          const countReq = os.count();
+          countReq.onsuccess = () => {
+            const total = countReq.result || 0;
+            cachedCount = total;
+            refreshCountBadge();
+            if (total <= MAX_ITEMS) return;
+            let toDelete = total - MAX_ITEMS + 40;
+            const curReq = os.index('ts').openCursor();
+            curReq.onsuccess = () => {
+              const cur = curReq.result;
+              if (cur && toDelete > 0) {
+                os.delete(cur.primaryKey);
+                toDelete--;
+                cur.continue();
+              } else {
+                refreshCount();
+              }
+            };
+          };
+        } catch (e) {}
+      }
+
+      async function put(key, result) {
+        if (!result || !result.buf || !result.buf.byteLength) return;
+        const db = await open();
+        if (!db) return;
+        try {
+          // Store a clean copy of ArrayBuffer so playback decoding never detaches the cached buffer
+          const copy = result.buf.slice(0);
+          await new Promise((resolve) => {
+            const tx = db.transaction(STORE, 'readwrite');
+            tx.objectStore(STORE).put({ key, buf: copy, mime: result.mime || 'audio/mpeg', model: result.model || 'ai', ts: Date.now() });
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          });
+          pruneIfNeeded(db);
+        } catch (e) {}
+      }
+
+      async function clear() {
+        aiAudioCache.clear();
+        const db = await open();
+        if (!db) { cachedCount = 0; refreshCountBadge(); return; }
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE, 'readwrite');
+            tx.objectStore(STORE).clear();
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (e) { resolve(); }
+        });
+        cachedCount = 0;
+        refreshCountBadge();
+      }
+
+      refreshCount();
+      return { get, put, clear, refreshCount, getCount: () => cachedCount };
+    })();
+
+    async function clearTtsAudioCache() {
+      await TtsAudioStore.clear();
+      SFX.pop();
+      setAIVoiceStatus('🧹 저장된 AI 음성 캐시를 모두 비웠어요. 새로 재생하는 문장부터 다시 저장됩니다.', 'info');
+      if (document.getElementById('parentDashboardCard')) openParentDashboard();
+    }
 
     let currentBufferSource = null;
     let aiVoiceStatusText = '';
@@ -3225,27 +3383,128 @@
       const raw = String((err && err.message) || err || '');
       const low = raw.toLowerCase();
       if (low.includes('failed to fetch') || low.includes('networkerror') || low.includes('load failed') || low.includes('csp')) {
-        return '❌ 외부 API 연결 차단(CSP/네트워크): 현재 채팅 미리보기 창은 보안상 외부 AI 서버 접속이 막혀 있어 기본 음성으로 나옵니다. HTML 파일을 브라우저(Safari/Chrome)에서 직접 열거나 웹으로 배포해 열면 Gemini AI 목소리가 바로 작동해요!';
+        return provider === 'azure'
+          ? '❌ Azure 연결 실패: 지역(Region) 철자(예: koreacentral) 또는 인터넷 연결을 확인해 주세요.'
+          : '❌ 외부 API 연결 차단(네트워크/CORS): 인터넷 연결이나 배포된 웹 앱에서 다시 시도해 주세요.';
       }
       if (raw.includes('400') || low.includes('api key not valid') || low.includes('invalid api key')) {
-        return `❌ API 키 오류(${provider}): 입력하신 키가 올바른지 공백 없이 다시 확인해 주세요.`;
+        return `❌ API 키/요청 오류(${provider}): 입력하신 키가 올바른지 공백 없이 다시 확인해 주세요.`;
       }
       if (raw.includes('401') || raw.includes('403')) {
+        if (provider === 'gcloud') {
+          return '❌ Google Cloud 권한 거부(403): Google Cloud 콘솔에서 [Cloud Text-to-Speech API]를 "사용 설정"하고 API 키 제한이 없는지 확인해 주세요!';
+        }
+        if (provider === 'azure') {
+          return '❌ Azure 인증 실패(401): Azure Speech 키(KEY 1)와 선택한 지역(예: koreacentral)이 리소스와 일치하는지 확인해 주세요!';
+        }
         return `❌ 인증/권한 거부(401/403): ${provider} API 키 권한 또는 결제/지역 제한을 확인해 주세요.`;
       }
       if (raw.includes('429') || low.includes('quota') || low.includes('resource_exhausted')) {
-        return `❌ 요청 한도 초과(429): 무료 분당 요청 한도에 도달했어요. 잠시 후 다시 시도해 주세요.`;
+        return provider === 'gemini'
+          ? '❌ Gemini 무료 TTS 일일 한도(하루 10회) 초과(429): Google Cloud HD(월 100만자 무료) 또는 Azure Neural(월 50만자·0원 안전)로 바꾸시면 넉넉하게 쓰실 수 있어요!'
+          : `❌ 요청 한도 초과(429): 무료 요청 한도에 도달했어요. 잠시 후 다시 시도해 주세요.`;
       }
       if (raw.includes('404')) {
-        return `❌ 모델을 찾을 수 없음(404): 현재 키에서 TTS 모델 접근이 제한되어 있을 수 있어요. (${raw})`;
+        return `❌ 모델을 찾을 수 없음(404): 선택한 음성 이름이나 리소스를 확인해 주세요. (${raw})`;
       }
       return `❌ AI 음성 오류: ${raw}`;
     }
 
+    function escapeXmlText(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+    }
+
+    function buildTtsCacheKey(prov, cleanText) {
+      const rateKey = (state.speechRate || 0.96).toFixed(2);
+      if (prov === 'gcloud') return `gcloud:${state.gcloudVoice || 'ko-KR-Chirp3-HD-Leda'}:${rateKey}:${cleanText}`;
+      if (prov === 'azure') return `azure:${state.azureVoice || 'ko-KR-SunHiNeural'}:${rateKey}:${cleanText}`;
+      if (prov === 'gemini') return `gemini:${state.geminiVoice || 'Leda'}:${cleanText}`;
+      if (prov === 'openai') return `openai:${state.openaiVoice || 'nova'}:${cleanText}`;
+      if (prov === 'elevenlabs') return `eleven:${state.elevenVoiceId || ''}:${cleanText}`;
+      return `${prov}:${cleanText}`;
+    }
+
     async function fetchAITtsAudio(cleanText) {
       const prov = state.voiceProvider;
-      const cacheKey = `${prov}:${state.geminiVoice}:${state.openaiVoice}:${state.elevenVoiceId}:${cleanText}`;
+      const cacheKey = buildTtsCacheKey(prov, cleanText);
+      // 1) In-memory instant cache
       if (aiAudioCache.has(cacheKey)) return aiAudioCache.get(cacheKey);
+      // 2) IndexedDB persistent cache (survives app restarts — 0 API calls!)
+      const persisted = await TtsAudioStore.get(cacheKey);
+      if (persisted) {
+        aiAudioCache.set(cacheKey, persisted);
+        return persisted;
+      }
+
+      if (prov === 'gcloud') {
+        const key = (state.gcloudApiKey || '').trim();
+        if (!key) throw new Error('Google Cloud API 키를 먼저 입력해 주세요.');
+        const voiceName = (state.gcloudVoice || 'ko-KR-Chirp3-HD-Leda').trim();
+        const rate = Math.max(0.75, Math.min(1.25, Number(state.speechRate) || 0.96));
+        const callGcloud = async (includeRate) => {
+          const audioConfig = { audioEncoding: 'MP3' };
+          if (includeRate) audioConfig.speakingRate = rate;
+          const res = await fetch(
+            `https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(key)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                input: { text: cleanText },
+                voice: { languageCode: 'ko-KR', name: voiceName },
+                audioConfig
+              })
+            }
+          );
+          const data = await res.json().catch(() => ({}));
+          return { res, data };
+        };
+        let { res, data } = await callGcloud(true);
+        if (!res.ok && res.status === 400 && /speaking|rate|audio_config/i.test(data?.error?.message || '')) {
+          ({ res, data } = await callGcloud(false));
+        }
+        if (!res.ok) {
+          const detail = data?.error?.message || ('HTTP ' + res.status);
+          throw new Error(`HTTP ${res.status}: ${detail}`);
+        }
+        if (!data || !data.audioContent) throw new Error('오디오 데이터가 비어 있습니다(No audioContent)');
+        const buf = base64ToArrayBuffer(data.audioContent);
+        const shortVoice = voiceName.replace(/^ko-KR-/, '');
+        const result = { buf, mime: 'audio/mpeg', model: `Google ${shortVoice}` };
+        aiAudioCache.set(cacheKey, result);
+        TtsAudioStore.put(cacheKey, result);
+        return result;
+      }
+
+      if (prov === 'azure') {
+        const key = (state.azureApiKey || '').trim();
+        if (!key) throw new Error('Azure Speech API 키를 먼저 입력해 주세요.');
+        const region = (state.azureRegion || 'koreacentral').trim().toLowerCase().replace(/[^a-z0-9-]/g, '') || 'koreacentral';
+        const voiceName = (state.azureVoice || 'ko-KR-SunHiNeural').trim();
+        const rateDelta = Math.round(((Number(state.speechRate) || 0.96) - 1.0) * 100);
+        const rateStr = `${rateDelta >= 0 ? '+' : ''}${rateDelta}%`;
+        const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="ko-KR"><voice name="${voiceName}"><prosody rate="${rateStr}">${escapeXmlText(cleanText)}</prosody></voice></speak>`;
+        const res = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+          method: 'POST',
+          headers: {
+            'Ocp-Apim-Subscription-Key': key,
+            'Content-Type': 'application/ssml+xml',
+            'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3'
+          },
+          body: ssml
+        });
+        if (!res.ok) {
+          const errTxt = await res.text().catch(() => '');
+          throw new Error(`HTTP ${res.status}: ${errTxt.slice(0, 120)}`);
+        }
+        const buf = await res.arrayBuffer();
+        if (!buf || !buf.byteLength) throw new Error('Azure 오디오 응답이 비어 있습니다.');
+        const shortVoice = voiceName.replace(/^ko-KR-/, '').replace(/Neural$/, '');
+        const result = { buf, mime: 'audio/mpeg', model: `Azure ${shortVoice}` };
+        aiAudioCache.set(cacheKey, result);
+        TtsAudioStore.put(cacheKey, result);
+        return result;
+      }
 
       if (prov === 'gemini') {
         const key = (state.geminiApiKey || '').trim();
@@ -3295,6 +3554,7 @@
             }
             const result = { buf, mime: playMime, model };
             aiAudioCache.set(cacheKey, result);
+            TtsAudioStore.put(cacheKey, result);
             return result;
           } catch (e) {
             lastErr = e;
@@ -3327,6 +3587,7 @@
         const buf = await res.arrayBuffer();
         const result = { buf, mime: 'audio/mpeg', model: 'gpt-4o-mini-tts' };
         aiAudioCache.set(cacheKey, result);
+        TtsAudioStore.put(cacheKey, result);
         return result;
       }
 
@@ -3346,6 +3607,7 @@
         const buf = await res.arrayBuffer();
         const result = { buf, mime: 'audio/mpeg', model: 'eleven_flash_v2_5' };
         aiAudioCache.set(cacheKey, result);
+        TtsAudioStore.put(cacheKey, result);
         return result;
       }
       return null;
@@ -10396,6 +10658,27 @@
           </div>`;
       };
 
+      const GCLOUD_VOICES = [
+        { id: 'ko-KR-Chirp3-HD-Leda', label: 'Leda (Gemini동일·추천)' },
+        { id: 'ko-KR-Chirp3-HD-Aoede', label: 'Aoede (밝고 다정)' },
+        { id: 'ko-KR-Chirp3-HD-Kore', label: 'Kore (또렷·차분)' },
+        { id: 'ko-KR-Chirp3-HD-Zephyr', label: 'Zephyr (경쾌함)' },
+        { id: 'ko-KR-Neural2-A', label: 'Neural2 A (월100만자)' },
+        { id: 'ko-KR-Wavenet-A', label: 'WaveNet A (월400만자)' }
+      ];
+      const AZURE_VOICES = [
+        { id: 'ko-KR-SunHiNeural', label: '선희 (밝음·추천)' },
+        { id: 'ko-KR-SeoHyeonNeural', label: '서현 (상냥함)' },
+        { id: 'ko-KR-JiMinNeural', label: '지민 (귀여움)' },
+        { id: 'ko-KR-YuJinNeural', label: '유진 (부드러움)' }
+      ];
+      const AZURE_REGIONS = [
+        { id: 'koreacentral', label: '한국중부 (koreacentral)' },
+        { id: 'eastus', label: '미국동부 (eastus)' },
+        { id: 'japaneast', label: '일본동부 (japaneast)' },
+        { id: 'southeastasia', label: '싱가포르 (southeastasia)' }
+      ];
+
       let voiceConfigHTML = '';
       if (state.voiceProvider === 'smart') {
         voiceConfigHTML = `
@@ -10403,11 +10686,57 @@
             <option value="">✨ 자동 최고음질 (${voices[0] ? voices[0].name : '기본 한국어'})</option>
             ${voices.map(v => `<option value="${v.name.replace(/"/g,'&quot;')}" ${state.browserVoiceName === v.name ? 'selected' : ''}>${v.name}</option>`).join('')}
           </select>
-          <p style="margin:6px 0 0; font-size:12px; color:var(--berry-soft); line-height:1.45;">
-            💡 아이폰·아이패드는 <i>설정 &gt; 손쉬운 사용 &gt; 음성 콘텐츠 &gt; 음성 &gt; 한국어 &gt; 유나(향상된 음질)/소라</i> 무료 설치 시 매우 자연스럽습니다!
+          <p style="margin:6px 0 0; font-size:11.5px; color:var(--berry-soft); line-height:1.48;">
+            💡 <b>갤럭시 폰·탭</b>: 기기 <i>설정 &gt; 일반 &gt; 글자 읽어주기 &gt; 기본 엔진</i>을 <b>Google 음성 인식 및 합성</b>으로 바꾸면 훨씬 부드러워져요!<br/>
+            💡 <b>아이폰·아이패드</b>: <i>설정 &gt; 손쉬운 사용 &gt; 음성 콘텐츠 &gt; 한국어 &gt; 유나(향상된 음질)</i> 무료 설치 추천!
           </p>`;
+      } else if (state.voiceProvider === 'gcloud') {
+        voiceConfigHTML = `
+          <div style="margin-bottom:6px; padding:6px 9px; border-radius:10px; background:#fff7e6; border:1.5px solid #ffd98a; font-size:11.5px; font-weight:800; color:#7a4d00; line-height:1.45;">
+            🌟 <b>Gemini와 완전히 똑같은 Chirp 3: HD 목소리!</b> 매월 <b>100만 글자 무료</b>(WaveNet 400만 글자) + 영구 캐시로 가족 3대가 마음껏 써요!
+          </div>
+          ${renderKeyInputBlock('gcloudApiKey', 'Google Cloud API 키 (AIza...)', state.gcloudApiKey)}
+          <div style="display:flex; gap:5px; margin-top:7px; flex-wrap:wrap;">
+            ${GCLOUD_VOICES.map(v => `<button type="button" class="cat-pill ${state.gcloudVoice === v.id ? 'active' : ''}" style="padding:5px 9px; font-size:11.5px;" onclick="state.gcloudVoice='${v.id}'; saveState(); SFX.pop(); openParentDashboard();">${v.label}</button>`).join('')}
+          </div>
+          <details style="margin-top:7px; background:#fff; border:1.5px solid #ffe0b5; border-radius:10px; padding:6px 9px; font-size:11.5px; color:#6b4510; line-height:1.48;">
+            <summary style="cursor:pointer; font-weight:900;">📖 Google Cloud 무료 API 키 발급 (3분)</summary>
+            <div style="margin-top:5px;">
+              1) <b>console.cloud.google.com</b> 접속 → 상단에서 방금 만든 <b>hachuping edu</b> 프로젝트 선택<br/>
+              2) 검색창에 <b>Cloud Text-to-Speech API</b> 검색 → <b>사용(Enable)</b> 클릭<br/>
+              3) 왼쪽 <b>API 및 서비스 &gt; 사용자 인증 정보 &gt; + 사용자 인증 정보 만들기 &gt; API 키</b> 복사 후 위에 입력!
+            </div>
+          </details>`;
+      } else if (state.voiceProvider === 'azure') {
+        const curRegion = (state.azureRegion || 'koreacentral').trim();
+        voiceConfigHTML = `
+          <div style="margin-bottom:6px; padding:6px 9px; border-radius:10px; background:#eef6ff; border:1.5px solid #b8d8ff; font-size:11.5px; font-weight:800; color:#154c8a; line-height:1.45;">
+            💙 <b>매월 50만 글자 영구 무료(Free F0) · 초과 자동 과금 0원 안전!</b> 자연스러운 한국어 Neural 목소리(선희·서현·지민·유진)!
+          </div>
+          ${renderKeyInputBlock('azureApiKey', 'Azure Speech 키 (KEY 1)', state.azureApiKey)}
+          <div style="margin-top:7px;">
+            <div style="font-size:11.5px; font-weight:900; color:#154c8a; margin-bottom:4px;">🌐 Azure 지역 (Region)</div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:5px;">
+              ${AZURE_REGIONS.map(r => `<button type="button" class="cat-pill ${curRegion === r.id ? 'active' : ''}" style="padding:4px 8px; font-size:11px;" onclick="state.azureRegion='${r.id}'; saveState(); SFX.pop(); openParentDashboard();">${r.label}</button>`).join('')}
+            </div>
+            <input type="text" id="input_azureRegion" class="p-input" style="font-size:12px;" autocomplete="off" spellcheck="false" placeholder="직접 입력 (예: koreacentral, eastus)" value="${escAttr(curRegion)}" oninput="state.azureRegion=this.value.trim().toLowerCase(); saveState();" onchange="state.azureRegion=this.value.trim().toLowerCase(); saveState();" />
+          </div>
+          <div style="display:flex; gap:5px; margin-top:7px; flex-wrap:wrap;">
+            ${AZURE_VOICES.map(v => `<button type="button" class="cat-pill ${state.azureVoice === v.id ? 'active' : ''}" style="padding:5px 9px; font-size:11.5px;" onclick="state.azureVoice='${v.id}'; saveState(); SFX.pop(); openParentDashboard();">${v.label}</button>`).join('')}
+          </div>
+          <details style="margin-top:7px; background:#fff; border:1.5px solid #c4dfff; border-radius:10px; padding:6px 9px; font-size:11.5px; color:#1c4778; line-height:1.48;">
+            <summary style="cursor:pointer; font-weight:900;">📖 Azure 무료 F0 키 발급 (3분 · 0원 안전)</summary>
+            <div style="margin-top:5px;">
+              1) <b>portal.azure.com</b> 로그인 → 상단 검색창에 <b>음성 서비스(Speech)</b> 검색 → <b>만들기</b><br/>
+              2) 지역 <b>Korea Central</b>, 가격 책정 계층 <b>무료 F0(Free F0)</b> 선택 후 생성<br/>
+              3) 생성된 리소스의 <b>키 및 엔드포인트</b>에서 <b>KEY 1</b>을 복사해 위에 입력!
+            </div>
+          </details>`;
       } else if (state.voiceProvider === 'gemini') {
         voiceConfigHTML = `
+          <div style="margin-bottom:6px; padding:5px 9px; border-radius:10px; background:#fff5f8; border:1.5px solid #ffd1e2; font-size:11.5px; font-weight:800; color:#9c2254;">
+            ⚠️ Gemini AI Studio 무료 TTS는 하루 10회 한도가 있어 금방 소진돼요. 위 <b>🌟 구글 클라우드 HD</b>(동일 목소리·월 100만자 무료)나 <b>💙 Azure Neural</b>을 추천해요!
+          </div>
           ${renderKeyInputBlock('geminiApiKey', 'Gemini API 키 (AIza...)', state.geminiApiKey)}
           <div style="display:flex; gap:6px; margin-top:7px; flex-wrap:wrap;">
             ${['Leda','Aoede','Kore','Zephyr'].map(v => `<button class="cat-pill ${state.geminiVoice === v ? 'active' : ''}" style="padding:5px 11px; font-size:12px;" onclick="state.geminiVoice='${v}'; saveState(); SFX.pop(); openParentDashboard();">${v}${v==='Leda'?' (추천)':''}</button>`).join('')}
@@ -10525,21 +10854,27 @@
             </div>
           </div>
 
-          <div class="p-box">
-            <div style="font-size:14.5px; font-weight:900; margin-bottom:8px;">🗣️ 자연스러운 AI 목소리 설정</div>
-            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-bottom:9px;">
-              <button class="cat-pill ${state.voiceProvider === 'smart' ? 'active' : ''}" id="vp-smart" style="font-size:12px; padding:7px;" onclick="setVoiceProvider('smart')">📱 스마트 무료 음성</button>
-              <button class="cat-pill ${state.voiceProvider === 'gemini' ? 'active' : ''}" id="vp-gemini" style="font-size:12px; padding:7px;" onclick="setVoiceProvider('gemini')">✨ Gemini AI 음성</button>
-              <button class="cat-pill ${state.voiceProvider === 'openai' ? 'active' : ''}" id="vp-openai" style="font-size:12px; padding:7px;" onclick="setVoiceProvider('openai')">🌟 OpenAI AI 음성</button>
-              <button class="cat-pill ${state.voiceProvider === 'elevenlabs' ? 'active' : ''}" id="vp-elevenlabs" style="font-size:12px; padding:7px;" onclick="setVoiceProvider('elevenlabs')">🎙️ ElevenLabs AI</button>
+          <div class="p-box" id="aiVoiceSettingsBox">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <div style="font-size:14.5px; font-weight:900;">🗣️ 자연스러운 AI 목소리 설정</div>
+              <span id="ttsCacheCountBadge" style="font-size:11px; font-weight:900; padding:2px 8px; border-radius:999px; background:#fff; border:1.5px solid #ffd1e8; color:var(--pink-600);">💾 영구 캐시 ${TtsAudioStore.getCount()}개 (재호출 0회)</span>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; margin-bottom:9px;">
+              <button class="cat-pill ${state.voiceProvider === 'gcloud' ? 'active' : ''}" id="vp-gcloud" style="font-size:11.5px; padding:7px 4px; white-space:normal; line-height:1.25; min-width:0;" onclick="setVoiceProvider('gcloud')">🌟 구글 HD (추천)</button>
+              <button class="cat-pill ${state.voiceProvider === 'azure' ? 'active' : ''}" id="vp-azure" style="font-size:11.5px; padding:7px 4px; white-space:normal; line-height:1.25; min-width:0;" onclick="setVoiceProvider('azure')">💙 Azure (0원안전)</button>
+              <button class="cat-pill ${state.voiceProvider === 'smart' ? 'active' : ''}" id="vp-smart" style="font-size:11.5px; padding:7px 4px; white-space:normal; line-height:1.25; min-width:0;" onclick="setVoiceProvider('smart')">📱 스마트 무료</button>
+              <button class="cat-pill ${state.voiceProvider === 'gemini' ? 'active' : ''}" id="vp-gemini" style="font-size:11.5px; padding:7px 4px; white-space:normal; line-height:1.25; min-width:0;" onclick="setVoiceProvider('gemini')">✨ Gemini (일10회)</button>
+              <button class="cat-pill ${state.voiceProvider === 'openai' ? 'active' : ''}" id="vp-openai" style="font-size:11.5px; padding:7px 4px; white-space:normal; line-height:1.25; min-width:0;" onclick="setVoiceProvider('openai')">🟢 OpenAI AI</button>
+              <button class="cat-pill ${state.voiceProvider === 'elevenlabs' ? 'active' : ''}" id="vp-elevenlabs" style="font-size:11.5px; padding:7px 4px; white-space:normal; line-height:1.25; min-width:0;" onclick="setVoiceProvider('elevenlabs')">🎙️ ElevenLabs</button>
             </div>
             ${voiceConfigHTML}
-            <div style="display:flex; gap:8px; margin-top:9px; flex-wrap:wrap;">
-              <button class="back-btn" id="btnTestAIVoice" style="flex:1 1 180px; height:38px; font-size:13px;" onclick="testAIVoice()">🔊 AI 음성 연결 테스트</button>
+            <div style="display:flex; gap:7px; margin-top:9px; flex-wrap:wrap;">
+              <button class="back-btn" id="btnTestAIVoice" style="flex:1 1 160px; height:38px; font-size:13px;" onclick="testAIVoice()">🔊 AI 음성 연결 테스트</button>
               <button class="back-btn" style="flex:0 0 auto; height:38px; font-size:12px;" onclick="setSpeechRate(state.speechRate <= 0.88 ? 0.98 : 0.84)">속도: ${state.speechRate <= 0.88 ? '천천히' : '자연스럽게'}</button>
+              <button class="back-btn" id="btnClearTtsCache" style="flex:0 0 auto; height:38px; font-size:11.5px;" onclick="clearTtsAudioCache()" title="저장된 AI 음성 캐시 비우기">🧹 캐시 비우기</button>
             </div>
             <div id="aiVoiceStatus" style="margin-top:7px; font-size:12px; font-weight:800; line-height:1.45; color:${aiVoiceStatusType === 'err' ? '#c2185b' : aiVoiceStatusType === 'ok' ? '#138a66' : '#7a4d12'};">
-              ${aiVoiceStatusText || (state.voiceProvider === 'smart' ? '💡 무료 스마트 음성을 사용 중입니다.' : '💡 API 키 입력 후 [🔊 AI 음성 연결 테스트]를 눌러 연결 상태를 확인해 보세요!')}
+              ${aiVoiceStatusText || (state.voiceProvider === 'smart' ? '💡 무료 스마트 음성을 사용 중입니다. 위 [🌟 구글 클라우드 HD]나 [💙 Azure Neural]로 자연스러운 AI 음성을 무료로 써보세요!' : '💡 API 키 입력 후 [🔊 AI 음성 연결 테스트]를 눌러 연결 상태를 확인해 보세요! 한 번 만든 음성은 기기에 영구 저장돼요.')}
             </div>
           </div>
 
@@ -10980,7 +11315,7 @@
     /* =====================================================================
        12. PWA APP INSTALL & ZERO-REINSTALL OTA AUTO-UPDATE ENGINE
        ===================================================================== */
-    const APP_VERSION = '4.10.0';
+    const APP_VERSION = '4.11.0';
     let deferredInstallPrompt = null;
     let installBannerDismissed = false;
     let pwaStatusText = '';
