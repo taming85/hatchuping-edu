@@ -1,5 +1,5 @@
 {
-  "version": "4.11.0",
-  "updatedAt": "2026-12-26",
-  "shortNote": "자연스러운 무료 AI 음성 대폭 업그레이드! Google Cloud Chirp 3 HD(월 100만자 무료) + Azure Neural(월 50만자·0원 안전) + IndexedDB 영구 음성 캐시(재호출 0회)!"
+  "version": "4.12.0",
+  "updatedAt": "2026-12-27",
+  "shortNote": "오답 시 맞출 때까지 다시 풀기(건너뛰기 제거) + 부드러운 마림바·오르골 효과음 대폭 업그레이드!"
 }
