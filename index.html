@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#ff6fa5" />
-  <link rel="manifest" href="./manifest.json?v=4.13.0" />
+  <link rel="manifest" href="./manifest.json?v=4.14.0" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>💖</text></svg>" />
   <title>하츄핑 핑크 마법학교 💖 (5~16세 유아~중등 무한 학습 & 복습)</title>
@@ -2401,6 +2401,141 @@
       border: 2.5px solid #fff;
       box-shadow: 0 5px 0 #eab5d1, 0 8px 18px rgba(180, 60, 120, 0.09);
     }
+    /* =====================================================================
+       v4.14: Multi-Profile, Wrong Notes, Daily Goal/Streak, & Study Mode
+       ===================================================================== */
+    .profile-chip-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 36px; padding: 0 9px; border-radius: 999px;
+      border: 2.5px solid #ffb3d9; background: #fff;
+      color: var(--berry-text); font-family: inherit;
+      font-size: 12px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 3px 0 rgba(246,66,147,0.18);
+      max-width: 96px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      flex-shrink: 0;
+    }
+    .profile-chip-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(246,66,147,0.18); }
+    @media (max-width: 440px) {
+      .brand-pill { padding: 0 9px; font-size: 12.5px; }
+      #brandTitleText { display: none; }
+      .top-right-group { gap: 4px; }
+      .stat-pill { height: 34px; padding: 0 7px; font-size: 12px; }
+      .icon-jelly { width: 34px; height: 34px; font-size: 15px; }
+      .parent-gate-btn { height: 34px; padding: 0 8px; font-size: 11px; }
+      .profile-chip-btn { height: 34px; padding: 0 7px; font-size: 11.5px; max-width: 82px; }
+    }
+    .daily-streak-strip {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+      background: linear-gradient(135deg, #fff8fc, #f3eeff);
+      border: 2.5px solid #ffd1e8; border-radius: 20px;
+      padding: 10px 14px; margin: 0 0 12px;
+      box-shadow: 0 4px 0 rgba(246,66,147,0.10);
+    }
+    .ds-left { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 170px; }
+    .ds-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; font-weight: 900; color: var(--berry-text); }
+    .ds-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 900;
+      background: #ffe3f0; color: var(--pink-600); border: 1.5px solid #ffb3d9;
+    }
+    .ds-badge.streak { background: #fff4d1; color: #9c5b00; border-color: #ffd570; }
+    .ds-track { width: 100%; height: 10px; border-radius: 999px; background: #ffe5f2; border: 1.5px solid #ffc2e0; overflow: hidden; }
+    .ds-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ff7eb9, #f64293); transition: width 0.35s ease; }
+    .ds-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .ds-action-btn {
+      height: 36px; padding: 0 11px; border-radius: 14px;
+      border: 2px solid #ffb3d9; background: #fff;
+      color: var(--berry-text); font-family: inherit;
+      font-size: 12px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 3px 0 rgba(246,66,147,0.14); white-space: nowrap;
+    }
+    .ds-action-btn.wrong-btn { border-color: #ff99b0; background: #fff1f4; color: #b81d46; }
+    .ds-action-btn.wrong-btn.has-items { background: linear-gradient(180deg, #ff7b96, #e63956); color: #fff; border-color: #e63956; }
+    .ds-action-btn.mode-btn { border-color: #c7b8ff; background: #f4f0ff; color: #4c2ca8; }
+    .week-dots-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 6px; }
+    .week-dot-cell {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 5px 2px; border-radius: 10px; background: #fff; border: 1.5px solid #f1d9e8;
+      font-size: 10.5px; font-weight: 900; color: var(--berry-soft);
+    }
+    .week-dot-cell.done { background: #e8fcf4; border-color: #63d9b5; color: #0e7a56; }
+    .week-dot-cell.today { border-color: var(--pink-500); box-shadow: 0 0 0 2px rgba(246,66,147,0.16); }
+    .explain-card {
+      margin: 8px 0 6px; padding: 10px 12px; border-radius: 14px;
+      background: #f3f7ff; border: 2px solid #bdd4ff; text-align: left;
+      font-size: 13px; font-weight: 800; color: #1f3b6e; line-height: 1.48;
+      word-break: keep-all;
+    }
+    .explain-card .exp-title { font-size: 11.5px; font-weight: 900; color: #2b5fc4; margin-bottom: 3px; }
+    .profile-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 12px; }
+    .profile-card-item {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 12px 8px; border-radius: 18px; border: 2.5px solid #f3cde1;
+      background: #fff; cursor: pointer; font-family: inherit;
+      box-shadow: 0 4px 0 rgba(246,66,147,0.10); transition: transform 0.12s;
+    }
+    .profile-card-item.active { border-color: var(--pink-500); background: #fff0f7; box-shadow: 0 4px 0 rgba(246,66,147,0.28); }
+    .profile-card-item:active { transform: translateY(2px); }
+
+    /* Calm Focus Study Mode (Auto for 10~16세 or manual toggle) */
+    body.study-mode {
+      background: linear-gradient(160deg, #eef3fa 0%, #f4f7fc 52%, #ebeefa 100%) !important;
+      color: #1f2b45 !important;
+      --pink-500: #4c63d2;
+      --pink-600: #374cb5;
+      --berry-text: #1f2b45;
+      --berry-soft: #566587;
+    }
+    body.study-mode .top-bar {
+      background: rgba(255,255,255,0.92);
+      border-color: #d4def2;
+      box-shadow: 0 4px 16px rgba(31,43,69,0.06);
+    }
+    body.study-mode .brand-pill { background: linear-gradient(180deg, #5d74e6, #4257c7); box-shadow: 0 3px 0 #2d3e99; }
+    body.study-mode .profile-chip-btn,
+    body.study-mode .stat-pill,
+    body.study-mode .icon-jelly,
+    body.study-mode .parent-gate-btn {
+      border-color: #c9d5ee;
+      color: #243354;
+      box-shadow: 0 2px 0 rgba(55,76,181,0.14);
+    }
+    body.study-mode .daily-streak-strip {
+      background: #ffffff;
+      border-color: #d4def2;
+      box-shadow: 0 3px 10px rgba(31,43,69,0.05);
+    }
+    body.study-mode .ds-fill { background: linear-gradient(90deg, #5c76e8, #28b498); }
+    body.study-mode .ds-track { background: #e8eef9; border-color: #cdd8ee; }
+    body.study-mode .ds-badge { background: #e9edff; color: #364ab2; border-color: #c4d0fa; }
+    body.study-mode .hero-kingdom {
+      background: linear-gradient(135deg, #ffffff 0%, #f1f5ff 100%) !important;
+      border-color: #d2ddf2 !important;
+      box-shadow: 0 6px 20px rgba(31,43,69,0.07) !important;
+    }
+    body.study-mode .clean-island-card {
+      background: #ffffff !important;
+      border-color: #d4def2 !important;
+      box-shadow: 0 4px 0 #d5dff2 !important;
+    }
+    body.study-mode .ci-title { color: #1f2b45 !important; }
+    body.study-mode .ci-mini-btn { border-color: #c7d4ee; color: #2b3c60; background: #f5f8ff; }
+    body.study-mode .game-container {
+      background: #ffffff;
+      border-color: #d2ddf2;
+      box-shadow: 0 6px 22px rgba(31,43,69,0.08);
+    }
+    body.study-mode .prompt-banner { background: #f3f6fc; border-color: #d4def2; }
+    body.study-mode .visual-stage { background: #f8faff; border-color: #d4def2; }
+    body.study-mode .choice-btn { border-color: #c8d5ef; color: #1f2b45; box-shadow: 0 4px 0 #c8d5ef; }
+    body.study-mode .bottom-nav { background: rgba(255,255,255,0.96); border-color: #d4def2; }
+    body.study-mode .nav-tab.active { background: #eef2ff; color: #364ab2; border-color: #bac8fa; }
+    body.study-mode .jelly-pink { background: linear-gradient(180deg, #5e75e8, #3d52c4); box-shadow: 0 4px 0 #29388f; }
+    body.study-mode .mascot-stage,
+    body.study-mode .heart-tree-card { border-color: #d4def2 !important; }
+    body.study-mode .t3d-stage-wrap { height: 165px; }
+    body.study-mode .prompt-mascot-mini { width: 42px; height: 42px; }
   </style>
 </head>
 <body>
@@ -2418,9 +2553,13 @@
     <header class="top-bar">
       <button class="brand-pill" id="btnHomeLogo" onclick="goTab('map')" aria-label="홈으로">
         <span class="mini-icon">💖</span>
-        <span>하츄핑 마법학교</span>
+        <span id="brandTitleText">하츄핑 마법학교</span>
       </button>
       <div class="top-right-group">
+        <button class="profile-chip-btn" id="btnProfileChip" onclick="openProfilePickerModal()" aria-label="프로필 전환" title="프로필 바꾸기">
+          <span id="topProfileAvatar">💖</span>
+          <span id="topProfileName">첫째</span>
+        </button>
         <div class="stat-pill" title="모은 하트 보석">
           <span>💖</span>
           <span id="gemCount">0</span>
@@ -2666,8 +2805,219 @@
       saveTtsVaultNow();
     }
 
+    const PROFILE_FIELDS = [
+      'sectionAges', 'gems', 'stars', 'stats', 'history',
+      'unlockedTeeniepings', 'activePartner', 'ownedItems', 'equipped',
+      'totalSolved', 'wrongNotes', 'dailyGoal', 'dailyLog', 'themeMode'
+    ];
+    const PROFILE_AVATARS = ['💖', '🌸', '🍓', '⭐', '🦄', '🐱', '🐰', '🚀', '📘', '🎓', '👑', '🦋'];
+
+    function deepCloneObj(o) {
+      if (o === undefined || o === null) return o;
+      return JSON.parse(JSON.stringify(o));
+    }
+
+    function createBlankProfileData(baseAge = 6) {
+      const ages = {};
+      SECTIONS.forEach(s => { ages[s] = baseAge; });
+      const stars = {};
+      const stats = {};
+      const history = {};
+      SECTIONS.forEach(s => { stars[s] = 0; stats[s] = { right: 0, total: 0 }; history[s] = []; });
+      return {
+        sectionAges: ages,
+        gems: 20,
+        stars,
+        stats,
+        history,
+        unlockedTeeniepings: ['hatchuping'],
+        activePartner: 'hatchuping',
+        ownedItems: [...DEFAULT_STATE.ownedItems],
+        equipped: deepCloneObj(DEFAULT_STATE.equipped),
+        totalSolved: 0,
+        wrongNotes: [],
+        dailyGoal: baseAge >= 10 ? 20 : 15,
+        dailyLog: {},
+        themeMode: 'auto'
+      };
+    }
+
+    function snapshotLiveProfileData(st) {
+      const data = {};
+      PROFILE_FIELDS.forEach(f => {
+        if (st && st[f] !== undefined) data[f] = deepCloneObj(st[f]);
+        else if (DEFAULT_STATE[f] !== undefined) data[f] = deepCloneObj(DEFAULT_STATE[f]);
+      });
+      return data;
+    }
+
+    function applyProfileDataToLive(st, data) {
+      const base = createBlankProfileData(6);
+      const src = (data && typeof data === 'object') ? data : base;
+      st.sectionAges = { ...base.sectionAges, ...(src.sectionAges || {}) };
+      st.gems = Number.isFinite(Number(src.gems)) ? Number(src.gems) : 20;
+      st.stars = { ...base.stars, ...(src.stars || {}) };
+      st.stats = { ...base.stats, ...(src.stats || {}) };
+      st.history = { ...base.history, ...(src.history || {}) };
+      st.unlockedTeeniepings = Array.from(new Set(['hatchuping', ...(Array.isArray(src.unlockedTeeniepings) ? src.unlockedTeeniepings : [])]));
+      st.activePartner = st.unlockedTeeniepings.includes(src.activePartner) ? src.activePartner : 'hatchuping';
+      st.ownedItems = Array.from(new Set([...DEFAULT_STATE.ownedItems, ...(Array.isArray(src.ownedItems) ? src.ownedItems : [])]));
+      const eq = { ...base.equipped, ...(src.equipped || {}) };
+      eq.pet = getEquippedList(eq, 'pet');
+      eq.aura = getEquippedList(eq, 'aura');
+      st.equipped = eq;
+      st.totalSolved = Number(src.totalSolved || 0);
+      st.wrongNotes = Array.isArray(src.wrongNotes) ? deepCloneObj(src.wrongNotes) : [];
+      const rawDG = parseInt(src.dailyGoal, 10);
+      st.dailyGoal = Number.isFinite(rawDG) && rawDG >= 5 && rawDG <= 100 ? rawDG : 15;
+      st.dailyLog = (src.dailyLog && typeof src.dailyLog === 'object') ? deepCloneObj(src.dailyLog) : {};
+      st.themeMode = (src.themeMode === 'pink' || src.themeMode === 'study') ? src.themeMode : 'auto';
+    }
+
+    function ensureProfilesInitialized(st) {
+      if (!Array.isArray(st.profiles) || st.profiles.length === 0) {
+        const migratedData = snapshotLiveProfileData(st);
+        st.profiles = [{
+          id: 'p_default',
+          name: '첫째',
+          avatar: '💖',
+          updatedAt: Number(st.updatedAt || Date.now()),
+          data: migratedData
+        }];
+        st.activeProfileId = 'p_default';
+      }
+      if (!st.profiles.some(p => p.id === st.activeProfileId)) {
+        st.activeProfileId = st.profiles[0].id;
+      }
+      const activeProf = st.profiles.find(p => p.id === st.activeProfileId);
+      if (activeProf && activeProf.data) {
+        applyProfileDataToLive(st, activeProf.data);
+      }
+    }
+
+    function getActiveProfile() {
+      if (!state || !Array.isArray(state.profiles) || !state.profiles.length) {
+        return { id: 'p_default', name: '첫째', avatar: '💖', data: snapshotLiveProfileData(state || DEFAULT_STATE) };
+      }
+      return state.profiles.find(p => p.id === state.activeProfileId) || state.profiles[0];
+    }
+
+    function getActiveProfileId() {
+      return (state && state.activeProfileId) ? state.activeProfileId : 'p_default';
+    }
+
+    function syncLiveIntoActiveProfile(stampTs = false) {
+      if (!state || !Array.isArray(state.profiles) || !state.profiles.length) return;
+      const prof = state.profiles.find(p => p.id === state.activeProfileId) || state.profiles[0];
+      if (!prof) return;
+      prof.data = snapshotLiveProfileData(state);
+      if (stampTs) prof.updatedAt = Math.max(Date.now(), (prof.updatedAt || 0) + 1);
+    }
+
+    function updateTopProfileChip() {
+      const prof = getActiveProfile();
+      const avEl = document.getElementById('topProfileAvatar');
+      const nmEl = document.getElementById('topProfileName');
+      if (avEl) avEl.textContent = prof.avatar || '💖';
+      if (nmEl) nmEl.textContent = (prof.name || '첫째').slice(0, 6);
+    }
+
+    function getAvgLearningAge(st = state) {
+      const ages = ['hangul', 'english', 'math', 'clock', 'life'].map(k => Number((st && st.sectionAges && st.sectionAges[k]) || 6));
+      const maxAge = Math.max(...ages);
+      const avg = ages.reduce((a, b) => a + b, 0) / ages.length;
+      return { avg, maxAge };
+    }
+
+    function isStudyModeActive() {
+      if (!state) return false;
+      if (state.themeMode === 'study') return true;
+      if (state.themeMode === 'pink') return false;
+      // auto mode: switch to calm Study Mode when average learning age >= 10 (초3~중3)
+      return getAvgLearningAge(state).avg >= 10;
+    }
+
+    function applyThemeMode() {
+      if (typeof document === 'undefined' || !document.body) return;
+      const study = isStudyModeActive();
+      document.body.classList.toggle('study-mode', study);
+      const brandEl = document.getElementById('brandTitleText');
+      if (brandEl) brandEl.textContent = study ? '하츄핑 스터디' : '하츄핑 마법학교';
+    }
+
+    function toggleThemeMode() {
+      SFX.pop();
+      const cur = state.themeMode || 'auto';
+      const next = cur === 'auto' ? 'study' : (cur === 'study' ? 'pink' : 'auto');
+      state.themeMode = next;
+      applyThemeMode();
+      saveState();
+      render();
+    }
+
+    function getThemeModeLabel() {
+      const cur = (state && state.themeMode) || 'auto';
+      if (cur === 'study') return '📘 스터디';
+      if (cur === 'pink') return '🎀 핑크동화';
+      return isStudyModeActive() ? '📘 자동(스터디)' : '🎀 자동(핑크)';
+    }
+
+    function getDailyGoal() {
+      const n = parseInt(state && state.dailyGoal, 10);
+      return Number.isFinite(n) && n >= 5 && n <= 100 ? n : 15;
+    }
+
+    function getTodayLog() {
+      const k = getLocalDateKey(0);
+      if (!state.dailyLog || typeof state.dailyLog !== 'object') state.dailyLog = {};
+      if (!state.dailyLog[k]) state.dailyLog[k] = { solved: 0, wrong: 0, goalClaimed: false };
+      return state.dailyLog[k];
+    }
+
+    function getStudyStreak() {
+      const log = (state && state.dailyLog) || {};
+      let streak = 0;
+      const todayKey = getLocalDateKey(0);
+      const startOffset = (log[todayKey] && log[todayKey].solved > 0) ? 0 : -1;
+      for (let i = 0; i < 120; i++) {
+        const key = getLocalDateKey(startOffset - i);
+        if (log[key] && log[key].solved > 0) streak++;
+        else break;
+      }
+      return streak;
+    }
+
+    function getRecentWeekStats() {
+      const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+      const log = (state && state.dailyLog) || {};
+      const out = [];
+      for (let off = -6; off <= 0; off++) {
+        const d = new Date();
+        d.setDate(d.getDate() + off);
+        const k = getLocalDateKey(off);
+        const entry = log[k] || { solved: 0, wrong: 0, goalClaimed: false };
+        out.push({
+          key: k,
+          label: dayNames[d.getDay()],
+          dayNum: d.getDate(),
+          solved: Number(entry.solved || 0),
+          done: Number(entry.solved || 0) > 0,
+          isToday: off === 0
+        });
+      }
+      return out;
+    }
+
+    function trimDailyLog() {
+      if (!state.dailyLog || typeof state.dailyLog !== 'object') return;
+      const keys = Object.keys(state.dailyLog).sort();
+      while (keys.length > 60) {
+        delete state.dailyLog[keys.shift()];
+      }
+    }
+
     function loadState() {
-      const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      const base = deepCloneObj(DEFAULT_STATE);
       let result = base;
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -2686,10 +3036,13 @@
             stats: { ...DEFAULT_STATE.stats, ...(p.stats || {}) },
             history: { ...DEFAULT_STATE.history, ...(p.history || {}) },
             equipped: mergedEq,
-            parentClips: { ...DEFAULT_STATE.parentClips, ...(p.parentClips || {}) }
+            parentClips: { ...DEFAULT_STATE.parentClips, ...(p.parentClips || {}) },
+            wrongNotes: Array.isArray(p.wrongNotes) ? p.wrongNotes : [],
+            dailyLog: (p.dailyLog && typeof p.dailyLog === 'object') ? p.dailyLog : {}
           };
         }
       } catch (e) {}
+      ensureProfilesInitialized(result);
       // Always restore any saved TTS API keys from dedicated tiny vault (survives quota errors & updates!)
       const localVault = readTtsVaultLocal();
       if (localVault) mergeTtsVaultInto(result, localVault);
@@ -2697,11 +3050,15 @@
     }
 
     let state = loadState();
+    applyThemeMode();
+
     function saveState(opts = {}) {
       const fromRemote = !!(opts && opts.fromRemote);
       if (!fromRemote) {
         state.updatedAt = Math.max(Date.now(), (state.updatedAt || 0) + 1);
       }
+      trimDailyLog();
+      syncLiveIntoActiveProfile(!fromRemote);
       // 1. Always persist tiny dedicated TTS API Key Vault independently FIRST!
       saveTtsVault();
       // 2. Persist full state with automatic QuotaExceededError fallback (strips clips already stored in IndexedDB)
@@ -2729,6 +3086,7 @@
       const sndEl = document.getElementById('btnSoundToggle');
       if (gemEl) gemEl.textContent = state.gems;
       if (sndEl) sndEl.textContent = state.soundOn ? '🔊' : '🔇';
+      updateTopProfileChip();
       if (!fromRemote && typeof FamilySync !== 'undefined' && FamilySync.schedulePush) {
         FamilySync.schedulePush(!!(opts && opts.immediateSync));
       }
@@ -2778,6 +3136,350 @@
     function getAllHistory(section) {
       if (section === 'random') return getAggregatedRandomHistory(false);
       return state.history[section] || [];
+    }
+
+    /* =====================================================================
+       1-B. MULTI-PROFILE UI, WRONG-NOTE ENGINE (2-HIT GRADUATE), & DAILY GOAL
+       ===================================================================== */
+    function switchProfile(profileId, close = true) {
+      if (!state || !Array.isArray(state.profiles)) return;
+      const target = state.profiles.find(p => p.id === profileId);
+      if (!target) return;
+      stopAllSpeech();
+      syncLiveIntoActiveProfile(true);
+      state.activeProfileId = target.id;
+      applyProfileDataToLive(state, target.data);
+      applyThemeMode();
+      activeGame = null;
+      currentTab = 'map';
+      if (close) closeModal();
+      saveState({ immediateSync: true });
+      SFX.sparkle();
+      render({ resetScroll: true });
+    }
+
+    function openProfilePickerModal(isLaunch = false) {
+      SFX.pop();
+      syncLiveIntoActiveProfile(false);
+      const curId = getActiveProfileId();
+      const cardsHTML = state.profiles.map(p => {
+        const solved = Number((p.data && p.data.totalSolved) || 0);
+        const wnCount = Array.isArray(p.data && p.data.wrongNotes) ? p.data.wrongNotes.length : 0;
+        const avgAge = Math.round(getAvgLearningAge(p.data).avg);
+        const canDel = state.profiles.length > 1 && p.id !== curId;
+        return `
+          <div class="profile-card-item ${p.id === curId ? 'active' : ''}" id="profCard-${p.id}" onclick="switchProfile('${p.id}')">
+            <div style="font-size:32px; line-height:1.1;">${p.avatar || '💖'}</div>
+            <div style="font-size:14.5px; font-weight:900; color:var(--berry-text);">${String(p.name || '친구').replace(/</g,'&lt;')}</div>
+            <div style="font-size:11px; font-weight:800; color:var(--berry-soft);">평균 ${avgAge}세 · ${solved}문제</div>
+            <div style="font-size:10.5px; font-weight:900; color:${wnCount > 0 ? '#c2185b' : '#138a66'};">${wnCount > 0 ? `📕 오답 ${wnCount}개` : '✨ 오답 0'}</div>
+            ${canDel && !isLaunch ? `<button type="button" class="back-btn" style="height:24px; padding:0 7px; font-size:10.5px; margin-top:2px; color:#c2185b;" onclick="event.stopPropagation(); deleteProfileById('${p.id}');">삭제</button>` : ''}
+          </div>`;
+      }).join('');
+      showModal(`
+        <div class="modal-card">
+          <div style="font-size:19px; font-weight:900; color:var(--pink-600); margin-bottom:4px;">${isLaunch ? '👋 오늘은 누가 공부할까요?' : '👨‍👩‍👧‍👦 아이 프로필 전환'}</div>
+          <p style="font-size:12.5px; font-weight:800; color:var(--berry-soft); margin:0 0 8px;">이름·나이·오답노트·하트·도감이 프로필별로 완전히 따로 저장돼요!</p>
+          <div class="profile-card-grid">${cardsHTML}</div>
+          <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="jelly-btn jelly-mint" id="btnOpenAddProfile" style="flex:1; min-height:44px; font-size:14px;" onclick="openCreateProfileModal()">➕ 새 프로필 추가</button>
+            <button class="jelly-btn jelly-white" style="min-height:44px; font-size:13.5px; padding:0 12px;" onclick="openRenameProfileModal()">✏️ 이름 바꾸기</button>
+          </div>
+          <button class="back-btn" style="width:100%;" onclick="closeModal()">닫기</button>
+        </div>
+      `);
+    }
+
+    let _newProfileAvatar = '🚀';
+    function openCreateProfileModal() {
+      SFX.pop();
+      _newProfileAvatar = PROFILE_AVATARS[(state.profiles.length) % PROFILE_AVATARS.length];
+      showModal(`
+        <div class="modal-card">
+          <div style="font-size:18.5px; font-weight:900; color:var(--pink-600); margin-bottom:8px;">➕ 새 아이 프로필 만들기</div>
+          <input type="text" id="newProfileNameInput" class="p-input" maxlength="10" placeholder="예: 둘째, 민지, 지훈" style="margin-bottom:10px; text-align:center; font-size:15px; font-weight:900;" />
+          <div style="font-size:12px; font-weight:900; color:var(--berry-soft); margin-bottom:4px;">아이콘 고르기</div>
+          <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:5px; margin-bottom:10px;" id="newProfileAvatarGrid">
+            ${PROFILE_AVATARS.map(av => `<button type="button" class="cat-pill ${av === _newProfileAvatar ? 'active' : ''}" style="font-size:20px; padding:6px 0;" onclick="_newProfileAvatar='${av}'; document.querySelectorAll('#newProfileAvatarGrid button').forEach(b=>b.classList.remove('active')); this.classList.add('active');">${av}</button>`).join('')}
+          </div>
+          <div style="font-size:12px; font-weight:900; color:var(--berry-soft); margin-bottom:4px;">시작 나이 단계</div>
+          <select id="newProfileAgeSelect" class="p-input" style="margin-bottom:12px; font-weight:900;">
+            ${AGES.map(a => `<option value="${a}" ${a === 8 ? 'selected' : ''}>${formatAgeLabel(a)}</option>`).join('')}
+          </select>
+          <div style="display:flex; gap:8px;">
+            <button class="back-btn" style="flex:1;" onclick="openProfilePickerModal()">취소</button>
+            <button class="jelly-btn jelly-pink" id="btnConfirmCreateProfile" style="flex:2; min-height:46px;" onclick="createNewProfile()">✨ 만들기</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function createNewProfile() {
+      const inp = document.getElementById('newProfileNameInput');
+      const ageSel = document.getElementById('newProfileAgeSelect');
+      const name = String((inp && inp.value) || '').trim().slice(0, 10) || `친구 ${state.profiles.length + 1}`;
+      const baseAge = Number((ageSel && ageSel.value) || 8);
+      if (state.profiles.length >= 6) {
+        alert('프로필은 최대 6개까지 만들 수 있어요.');
+        return;
+      }
+      syncLiveIntoActiveProfile(true);
+      const id = 'p_' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 900 + 100);
+      const newProf = {
+        id,
+        name,
+        avatar: _newProfileAvatar || '⭐',
+        updatedAt: Date.now(),
+        data: createBlankProfileData(baseAge)
+      };
+      state.profiles.push(newProf);
+      switchProfile(id, true);
+    }
+
+    function openRenameProfileModal() {
+      const cur = getActiveProfile();
+      showModal(`
+        <div class="modal-card">
+          <div style="font-size:18px; font-weight:900; color:var(--pink-600); margin-bottom:8px;">✏️ 프로필 이름 바꾸기</div>
+          <input type="text" id="renameProfileInput" class="p-input" maxlength="10" value="${String(cur.name || '').replace(/"/g, '&quot;')}" style="margin-bottom:12px; text-align:center; font-size:15px; font-weight:900;" />
+          <div style="display:flex; gap:8px;">
+            <button class="back-btn" style="flex:1;" onclick="openProfilePickerModal()">취소</button>
+            <button class="jelly-btn jelly-pink" style="flex:2; min-height:44px;" onclick="confirmRenameProfile()">저장</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmRenameProfile() {
+      const inp = document.getElementById('renameProfileInput');
+      const newName = String((inp && inp.value) || '').trim().slice(0, 10);
+      if (!newName) return;
+      const cur = state.profiles.find(p => p.id === state.activeProfileId);
+      if (cur) { cur.name = newName; cur.updatedAt = Date.now(); }
+      saveState({ immediateSync: true });
+      openProfilePickerModal();
+    }
+
+    function deleteProfileById(id) {
+      if (state.profiles.length <= 1 || id === state.activeProfileId) return;
+      const target = state.profiles.find(p => p.id === id);
+      if (!target) return;
+      if (!confirm(`"${target.name}" 프로필과 학습 기록을 삭제할까요?`)) return;
+      state.profiles = state.profiles.filter(p => p.id !== id);
+      saveState({ immediateSync: true });
+      openProfilePickerModal();
+    }
+
+    // --- Wrong Notes Engine (오답 자동 저장 → 2번 맞히면 졸업!) ---
+    function getWrongNotesCount(section = null) {
+      const list = Array.isArray(state && state.wrongNotes) ? state.wrongNotes : [];
+      if (!section) return list.length;
+      return list.filter(item => item.section === section).length;
+    }
+
+    function recordWrongNote(section, q) {
+      if (!q || !q.prompt || !q.answer) return;
+      if (!Array.isArray(state.wrongNotes)) state.wrongNotes = [];
+      const wKey = q.key || `${section}:${String(q.prompt).slice(0, 28)}:${q.answer}`;
+      const today = getLocalDateKey(0);
+      const existing = state.wrongNotes.find(x => x.key === wKey);
+      const payload = {
+        key: wKey,
+        age: q.age || state.sectionAges[section] || 6,
+        prompt: q.prompt,
+        speakText: q.speakText || q.prompt,
+        visual: q.visual,
+        choices: q.choices,
+        answer: q.answer,
+        choiceClass: q.choiceClass || '',
+        praise: q.praise || '',
+        explain: q.explain || '',
+        subjectTag: q.subjectTag || RANDOM_SUBJECT_BADGE[section] || ''
+      };
+      if (existing) {
+        existing.wrongCount = Number(existing.wrongCount || 1) + 1;
+        existing.rightStreak = 0; // Reset graduation streak when missed again!
+        existing.lastWrongDate = today;
+        existing.payload = payload;
+      } else {
+        state.wrongNotes.unshift({
+          key: wKey,
+          section,
+          age: payload.age,
+          payload,
+          wrongCount: 1,
+          rightStreak: 0,
+          lastWrongDate: today
+        });
+        if (state.wrongNotes.length > 100) state.wrongNotes.pop();
+      }
+    }
+
+    function recordWrongNoteSuccess(wKey) {
+      if (!Array.isArray(state.wrongNotes) || !wKey) return { graduated: false, rightStreak: 0 };
+      const idx = state.wrongNotes.findIndex(x => x.key === wKey);
+      if (idx < 0) return { graduated: false, rightStreak: 0 };
+      const item = state.wrongNotes[idx];
+      item.rightStreak = Number(item.rightStreak || 0) + 1;
+      if (item.rightStreak >= 2) {
+        state.wrongNotes.splice(idx, 1);
+        return { graduated: true, rightStreak: 2 };
+      }
+      return { graduated: false, rightStreak: item.rightStreak };
+    }
+
+    function openWrongNoteHub() {
+      SFX.pop();
+      const list = Array.isArray(state.wrongNotes) ? state.wrongNotes : [];
+      const secCounts = {};
+      list.forEach(item => { secCounts[item.section] = (secCounts[item.section] || 0) + 1; });
+      const secBtns = Object.keys(secCounts).map(sec => `
+        <button class="jelly-btn jelly-white" style="width:100%; justify-content:space-between; padding:8px 14px; font-size:14px; min-height:44px;" onclick="closeModal(); startWrongNoteQuiz('${sec}');">
+          <span>${SECTION_META[sec] ? SECTION_META[sec].icon : '📘'} ${CLEAN_ISLAND_TITLES[sec] || sec}</span>
+          <span style="color:#c2185b; font-weight:900;">${secCounts[sec]}문제 →</span>
+        </button>
+      `).join('');
+
+      showModal(`
+        <div class="modal-card">
+          <div style="font-size:19px; font-weight:900; color:#c2185b; margin-bottom:4px;">📕 오답노트 (2회 정답 졸업)</div>
+          <p style="font-size:13px; font-weight:800; color:var(--berry-soft); margin:0 0 12px;">
+            틀렸던 문제가 자동으로 모여요! <b>2번 연속 맞히면</b> 오답노트에서 졸업해요 ✨
+          </p>
+          ${list.length === 0
+            ? `<div style="padding:20px 12px; background:#e8fcf4; border:2px solid #8ce6c4; border-radius:16px; font-size:14.5px; font-weight:900; color:#0e7a56; margin-bottom:12px;">🎉 현재 밀린 오답이 없어요!<br/>완벽해요!</div>`
+            : `
+              <button class="jelly-btn jelly-pink" id="btnStartAllWrongNotes" style="width:100%; min-height:50px; font-size:15.5px; margin-bottom:10px;" onclick="closeModal(); startWrongNoteQuiz('all');">
+                🔥 전체 오답 ${list.length}문제 집중 복습!
+              </button>
+              <div style="display:flex; flex-direction:column; gap:7px; max-height:38vh; overflow-y:auto; margin-bottom:12px;">
+                ${secBtns}
+              </div>
+            `}
+          <button class="back-btn" style="width:100%;" onclick="closeModal()">닫기</button>
+        </div>
+      `);
+    }
+
+    function startWrongNoteQuiz(sectionFilter = 'all') {
+      const list = (Array.isArray(state.wrongNotes) ? state.wrongNotes : [])
+        .filter(x => sectionFilter === 'all' || x.section === sectionFilter);
+      if (!list.length) { openWrongNoteHub(); return; }
+      const pool = list.map(x => ({
+        key: x.key,
+        date: x.lastWrongDate || getLocalDateKey(0),
+        age: x.age || 6,
+        section: x.section,
+        wrongCount: x.wrongCount || 1,
+        rightStreak: x.rightStreak || 0,
+        payload: x.payload
+      }));
+      startEndlessSection(sectionFilter === 'all' ? 'random' : sectionFilter, true, pool, { isWrongNote: true });
+    }
+
+    // --- Rich Post-Answer Solution Explanation Generator (shown ONLY after correct answer!) ---
+    function buildSolutionExplanation(q) {
+      if (q && q.explain) return q.explain;
+      const p = String((q && q.prompt) || '').replace(/<[^>]+>/g, '').trim();
+      const a = String((q && q.answer) || '').trim();
+      const vText = (q && q.visual && q.visual.html)
+        ? String(q.visual.html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+        : '';
+
+      if (/삼각비|sin|cos|tan/i.test(p + vText)) {
+        return `특수각(30°·45°·60°)의 삼각비 값을 대입해 정리하면 정답은 "${a}"입니다.`;
+      }
+      if (/피타고라스/.test(p)) {
+        return `직각삼각형에서는 a² + b² = c²(빗변 제곱)이 성립해요. 계산하면 "${a}"입니다.`;
+      }
+      if (/이차방정식/.test(p)) {
+        return `주어진 이차식을 (x - r₁)(x - r₂) = 0 꼴로 인수분해해 해를 구하면 더 큰 근은 "${a}"입니다.`;
+      }
+      if (/꼭짓점/.test(p)) {
+        return `y = a(x - p)² + q 꼴의 이차함수 꼭짓점 좌표는 (p, q)이므로 "${a}"입니다.`;
+      }
+      if (/일차방정식/.test(p)) {
+        return `x항은 좌변으로, 상수항은 우변으로 이항하여 양변을 x의 계수로 나누면 x = "${a}"입니다.`;
+      }
+      if (/연립방정식/.test(p)) {
+        return `두 식을 더하거나 빼는 가감법으로 한 문자를 소거하면 정답은 "${a}"입니다.`;
+      }
+      if (/기울기/.test(p)) {
+        return `기울기 = (y값의 증가량) ÷ (x값의 증가량) 공식에 대입하면 "${a}"입니다.`;
+      }
+      if (/소인수분해/.test(p)) {
+        return `소수(2, 3, 5, 7…)로만 계속 나누어 거듭제곱으로 표현하면 "${a}"입니다.`;
+      }
+      if (/최대공약수|최소공배수/.test(p)) {
+        return `두 수의 공통 소인수를 이용해 구하면 정답은 "${a}"입니다.`;
+      }
+      if (/백분율|할인/.test(p)) {
+        return `할인된 가격 = 정가 × (1 - 할인율/100)으로 계산하면 "${a}"입니다.`;
+      }
+      if (/비례식/.test(p)) {
+        return `비례식은 외항의 곱과 내항의 곱이 같아요. 계산하면 "${a}"입니다.`;
+      }
+      if (/음운|비음화|유음화|구개음화|축약/.test(p)) {
+        return `앞뒤 자음·모음의 조음 위치와 방법이 닮아가며 발음이 바뀌는 현상으로, 정답은 "${a}"입니다.`;
+      }
+      if (/사자성어/.test(p)) {
+        return `문맥의 뜻에 딱 맞는 한자성어는 "${a}"입니다.`;
+      }
+      if (/불규칙 동사/.test(p)) {
+        return `영어 불규칙 동사의 3단 변화를 외워두면 좋아요. 여기서 답은 "${a}"입니다.`;
+      }
+      if (/거속시|시속|속력|유속/.test(p)) {
+        return `거리 = 속력 × 시간, 시간 = 거리 ÷ 속력, 속력 = 거리 ÷ 시간 공식을 이용하면 "${a}"입니다.`;
+      }
+      if (/옴의 법칙/.test(p)) {
+        return `전압(V) = 전류(I) × 저항(R) 공식으로 계산하면 "${a}"입니다.`;
+      }
+      if (/위치에너지|운동에너지/.test(p)) {
+        return `Ep = 10mh, Ek = ½mv² 공식을 적용하면 "${a}"입니다.`;
+      }
+      if (/시침|분침/.test(p)) {
+        return `시침은 1시간에 30°·1분에 0.5°, 분침은 1분에 6° 움직여요. |30×시 - 5.5×분|으로 구하면 "${a}"입니다.`;
+      }
+      if (q && q.praise) {
+        const cleaned = String(q.praise)
+          .replace(/^(정답이야!|정답!|맞았어!|딩동댕!|우와!|대단해!|천재야!|최고야!|잘했어!|완벽해!|정확해!|짝짝짝!|멋져!|와아!)\s*/g, '')
+          .replace(/,\s*[^,]+$/g, '')
+          .trim();
+        if (cleaned.length >= 6) return cleaned;
+      }
+      return `이 문제의 핵심 정답은 "${a}"입니다.`;
+    }
+
+    function checkDailyGoalReward() {
+      const today = getTodayLog();
+      const goal = getDailyGoal();
+      if (!today.goalClaimed && today.solved >= goal) {
+        today.goalClaimed = true;
+        state.gems += 10;
+        saveState();
+        const streak = getStudyStreak();
+        setTimeout(() => {
+          SFX.fanfare();
+          launchConfetti(28);
+          showModal(`
+            <div class="modal-card">
+              <div style="font-size:44px; margin-bottom:4px;">🏆</div>
+              <div style="font-size:20px; font-weight:900; color:var(--pink-600); margin-bottom:4px;">오늘 목표 ${goal}문제 달성!</div>
+              <p style="font-size:14px; font-weight:800; color:var(--berry-text); margin:0 0 12px; line-height:1.5;">
+                오늘도 정말 열심히 했어요! 👏<br/>
+                보너스 하트 <b style="color:var(--pink-500);">+10 💖</b> · 연속 출석 <b>${streak}일째</b>!<br/>
+                <span style="color:#138a66;">👀 잠시 먼 곳을 보며 눈을 쉬어 줄까요?</span>
+              </p>
+              <div style="display:flex; gap:8px;">
+                <button class="jelly-btn jelly-mint" style="flex:1; min-height:48px; font-size:14.5px;" onclick="closeModal(); goTab('map');">👀 눈 쉬고 홈으로</button>
+                <button class="jelly-btn jelly-pink" style="flex:1; min-height:48px; font-size:14.5px;" onclick="closeModal(); quizAdvanceNext();">✨ 조금 더 풀기</button>
+              </div>
+            </div>
+          `);
+        }, 120);
+        return true;
+      }
+      return false;
     }
 
     let currentTab = 'map';
@@ -3899,6 +4601,8 @@
 
     async function speak(text, kind = 'normal') {
       if (!state.soundOn || !text) return;
+      // In Study Mode (10~16세), skip automatic question TTS — user taps 🔊 manually!
+      if (kind === 'auto' && typeof isStudyModeActive === 'function' && isStudyModeActive()) return;
       // Unlock AudioContext synchronously during user gesture!
       getAudioCtx();
       stopAllSpeech();
@@ -7143,9 +7847,18 @@
         }, 250);
       }
 
-      function ensureBucket(bk) {
-        if (!buckets[bk]) { buckets[bk] = []; bucketSets[bk] = new Set(); }
-        return buckets[bk];
+      function scopeBucket(bk) {
+        try {
+          const pid = typeof getActiveProfileId === 'function' ? getActiveProfileId() : 'p_default';
+          return (!pid || pid === 'p_default') ? bk : `${pid}::${bk}`;
+        } catch (e) {
+          return bk;
+        }
+      }
+
+      function ensureBucket(sbk) {
+        if (!buckets[sbk]) { buckets[sbk] = []; bucketSets[sbk] = new Set(); }
+        return buckets[sbk];
       }
 
       function fingerprint(q) {
@@ -7161,22 +7874,28 @@
         return `${p}|${a}|${v}`;
       }
 
-      function hasKey(bk, key) {
+      function _hasKey(sbk, key) {
         if (!key) return false;
-        const set = bucketSets[bk];
+        const set = bucketSets[sbk];
         return !!(set && set.has(key));
       }
 
+      function hasKey(bk, key) {
+        return _hasKey(scopeBucket(bk), key);
+      }
+
       function isDuplicate(bk, key, fp) {
-        if (key && lastByBucket[bk] === key) return true;
-        if (key && hasKey(bk, key)) return true;
-        if (fp && sessionFpSet.has(`${bk}::${fp}`)) return true;
+        const sbk = scopeBucket(bk);
+        if (key && lastByBucket[sbk] === key) return true;
+        if (key && _hasKey(sbk, key)) return true;
+        if (fp && sessionFpSet.has(`${sbk}::${fp}`)) return true;
         return false;
       }
 
       function record(bk, key, fp) {
-        const arr = ensureBucket(bk);
-        const set = bucketSets[bk];
+        const sbk = scopeBucket(bk);
+        const arr = ensureBucket(sbk);
+        const set = bucketSets[sbk];
         if (key) {
           if (!set.has(key)) {
             arr.push(key);
@@ -7189,10 +7908,10 @@
             const old = arr.shift();
             set.delete(old);
           }
-          lastByBucket[bk] = key;
+          lastByBucket[sbk] = key;
         }
         if (fp) {
-          const sfp = `${bk}::${fp}`;
+          const sfp = `${sbk}::${fp}`;
           if (!sessionFpSet.has(sfp)) {
             sessionFps.push(sfp);
             sessionFpSet.add(sfp);
@@ -7205,31 +7924,33 @@
       }
 
       function rotateBucket(bk) {
-        const arr = ensureBucket(bk);
+        const sbk = scopeBucket(bk);
+        const arr = ensureBucket(sbk);
         // Unlock only the oldest ~20% (at least 1, at most 3) so recently asked items stay strictly locked out!
         const unlockCount = Math.min(3, Math.max(1, Math.floor(arr.length * 0.2)));
         const kept = arr.length > 1 ? arr.slice(unlockCount) : [];
-        buckets[bk] = kept;
-        bucketSets[bk] = new Set(kept);
+        buckets[sbk] = kept;
+        bucketSets[sbk] = new Set(kept);
         for (const sfp of [...sessionFpSet]) {
-          if (sfp.startsWith(`${bk}::`)) sessionFpSet.delete(sfp);
+          if (sfp.startsWith(`${sbk}::`)) sessionFpSet.delete(sfp);
         }
         scheduleSave();
       }
 
       function pickFresh(bk, list, keyFn) {
         if (!Array.isArray(list) || !list.length) return null;
+        const sbk = scopeBucket(bk);
         const fresh = list.filter(item => {
           const k = keyFn(item);
-          return !hasKey(bk, k) && lastByBucket[bk] !== k;
+          return !_hasKey(sbk, k) && lastByBucket[sbk] !== k;
         });
         if (fresh.length) return pickOne(fresh);
         // Pool exhausted: pick from the oldest-seen items (maximum gap since last seen)!
-        const arr = ensureBucket(bk);
+        const arr = ensureBucket(sbk);
         const posMap = new Map();
         arr.forEach((k, idx) => posMap.set(k, idx));
         const ranked = list
-          .filter(item => keyFn(item) !== lastByBucket[bk])
+          .filter(item => keyFn(item) !== lastByBucket[sbk])
           .map(item => ({ item, pos: posMap.has(keyFn(item)) ? posMap.get(keyFn(item)) : -1 }))
           .sort((a, b) => a.pos - b.pos);
         if (!ranked.length) return pickOne(list);
@@ -7239,11 +7960,12 @@
 
       function pickFreshTrace(list, keyFn) {
         if (!Array.isArray(list) || !list.length) return null;
+        const pid = typeof getActiveProfileId === 'function' ? getActiveProfileId() : 'p_default';
         const lockLen = Math.min(Math.max(1, list.length - 1), 12);
         const locked = new Set(recentTrace.slice(-lockLen));
-        const fresh = list.filter(it => !locked.has(keyFn(it)));
+        const fresh = list.filter(it => !locked.has(`${pid}:${keyFn(it)}`));
         const picked = pickOne(fresh.length ? fresh : list);
-        const k = keyFn(picked);
+        const k = `${pid}:${keyFn(picked)}`;
         recentTrace.push(k);
         if (recentTrace.length > 40) recentTrace.shift();
         return picked;
@@ -10947,6 +11669,7 @@
     function setSectionAge(sec, age) {
       SFX.pop();
       state.sectionAges[sec] = age;
+      applyThemeMode();
       saveState();
       if (currentTab === 'game' && activeGame && activeGame.kind === sec) {
         activeGame.age = age;
@@ -10955,7 +11678,7 @@
           activeGame.locked = false;
           activeGame.mood = 'happy';
           render();
-          speak(`${age}세 단계로 바꿨어요! ${activeGame.question.speakText}`);
+          speak(`${age}세 단계로 바꿨어요! ${activeGame.question.speakText}`, 'auto');
           return;
         }
         if (activeGame.mode === 'trace') {
@@ -10963,7 +11686,7 @@
           activeGame.strokeCount = 0;
           render();
           const langLbl = activeGame.traceLang === 'en' ? '영어 따라쓰기' : '한글 따라쓰기';
-          speak(`${age}세 ${langLbl}! ${activeGame.item.speak || activeGame.item.label} 써보자!`);
+          speak(`${age}세 ${langLbl}! ${activeGame.item.speak || activeGame.item.label} 써보자!`, 'auto');
           return;
         }
         if (activeGame.mode === 'memory') {
@@ -11573,8 +12296,30 @@
           </div>
         </div>` : '';
 
+      const todayLog = getTodayLog();
+      const dGoal = getDailyGoal();
+      const dSolved = Number(todayLog.solved || 0);
+      const dPct = Math.min(100, Math.round((dSolved / Math.max(1, dGoal)) * 100));
+      const streak = getStudyStreak();
+      const wnCnt = getWrongNotesCount();
+      const dailyStripHTML = `
+        <section class="daily-streak-strip" id="dailyStreakStrip" aria-label="오늘의 학습 목표">
+          <div class="ds-left">
+            <div class="ds-title-row">
+              <span>🎯 오늘 ${dSolved}/${dGoal}문제</span>
+              ${streak > 0 ? `<span class="ds-badge streak">🔥 ${streak}일 연속</span>` : `<span class="ds-badge">✨ 출석 시작!</span>`}
+            </div>
+            <div class="ds-track"><div class="ds-fill" style="width:${Math.max(dSolved > 0 ? 8 : 0, dPct)}%;"></div></div>
+          </div>
+          <div class="ds-actions">
+            <button type="button" class="ds-action-btn wrong-btn ${wnCnt > 0 ? 'has-items' : ''}" id="btnOpenWrongNotes" onclick="openWrongNoteHub()">📕 오답 ${wnCnt}</button>
+            <button type="button" class="ds-action-btn mode-btn" id="btnToggleThemeMode" onclick="toggleThemeMode()">${getThemeModeLabel()}</button>
+          </div>
+        </section>`;
+
       view.innerHTML = `
         ${installBannerHTML}
+        ${dailyStripHTML}
         <section class="hero-kingdom ${bgCls}">
           <div class="kingdom-level-bar" id="kingdomLevelBar">
             <span class="lv-badge">👑 Lv.${prog.level} · ${prog.rankTitle}</span>
@@ -11725,6 +12470,7 @@
         age,
         title: SECTION_META[kind].title,
         isReview,
+        isWrongNote: !!opts.isWrongNote,
         reviewPool: isReview ? [...reviewPool] : [],
         reviewQueue: isReview ? shuffle([...reviewPool]) : [],
         question: null,
@@ -11739,7 +12485,7 @@
       currentTab = 'game';
       document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
       render();
-      speak(g.question.speakText);
+      speak(g.question.speakText, 'auto');
     }
 
     function renderGameView(view) {
@@ -11874,6 +12620,31 @@
       closeModal();
       const g = activeGame;
       if (!g || g.mode !== 'quiz') return;
+      if (typeof checkDailyGoalReward === 'function' && checkDailyGoalReward()) {
+        return;
+      }
+      if (g.isWrongNote) {
+        const rem = (g.reviewPool || []).filter(item =>
+          (state.wrongNotes || []).some(w => w.key === item.key)
+        );
+        g.reviewPool = rem;
+        g.reviewQueue = (g.reviewQueue || []).filter(item =>
+          (state.wrongNotes || []).some(w => w.key === item.key)
+        );
+        if (!rem.length) {
+          SFX.fanfare();
+          launchConfetti(28);
+          showModal(`
+            <div class="modal-card">
+              <div style="font-size:44px;">🎓</div>
+              <div style="font-size:20px; font-weight:900; color:#0e7a56; margin:6px 0;">오답노트 모두 졸업!</div>
+              <p style="font-size:14px; font-weight:800; color:var(--berry-text); margin:0 0 14px;">틀렸던 문제를 모두 2번씩 맞혀서 완벽하게 정복했어요!</p>
+              <button class="jelly-btn jelly-mint" style="width:100%; min-height:48px;" onclick="closeModal(); goTab('map');">🏠 홈으로 돌아가기</button>
+            </div>
+          `);
+          return;
+        }
+      }
       if (g.cycleCount >= getUnlockGoalCount()) {
         triggerFiveStreakBonus();
         return;
@@ -11883,7 +12654,7 @@
       g.mood = 'happy';
       g.feedback = null;
       render();
-      speak(g.question.speakText);
+      speak(g.question.speakText, 'auto');
     }
 
     function quizRetryCurrent() {
@@ -11899,30 +12670,45 @@
       });
     }
 
-    function openQuizFeedbackModal(isCorrect, q, selected) {
+    function openQuizFeedbackModal(isCorrect, q, selected, wnResult = null) {
       const g = activeGame;
       const p = getActivePartner();
+      const study = isStudyModeActive();
       if (isCorrect) {
         const goal = getUnlockGoalCount();
         const isBonusReady = g.cycleCount >= goal;
         const progressMini = renderCycleProgressHTML(g.cycleCount, goal, true);
+        const explainText = buildSolutionExplanation(q);
+        const wnBadgeHTML = (g && g.isWrongNote && wnResult)
+          ? (wnResult.graduated
+              ? `<div style="margin:6px 0 2px; display:inline-block; background:#e8fcf4; border:1.5px solid #3cd49b; color:#0b734f; font-size:12px; font-weight:900; padding:3px 10px; border-radius:999px;">🎓 오답노트 졸업 완료! (2/2회)</div>`
+              : `<div style="margin:6px 0 2px; display:inline-block; background:#fff4d1; border:1.5px solid #ffc94d; color:#8f5600; font-size:12px; font-weight:900; padding:3px 10px; border-radius:999px;">📘 오답 ${wnResult.rightStreak}/2회 성공! 1번 더 맞히면 졸업</div>`)
+          : '';
+        const praiseText = study
+          ? `정확합니다! 정답은 "${q.answer}"입니다.`
+          : q.praise;
         showModal(`
           <div class="modal-card quiz-fb-card is-correct" id="quizFeedbackModal">
             <div class="quiz-fb-stamp correct">⭕ 정답입니다!</div>
-            <div style="width:116px; height:116px; margin:2px auto;">${renderTeenieSVG(p.id, 'excited', 'bounce')}</div>
+            ${study ? '' : `<div style="width:104px; height:104px; margin:2px auto;">${renderTeenieSVG(p.id, 'excited', 'bounce')}</div>`}
             <div class="quiz-fb-box">
               <div style="font-size:12.5px; font-weight:900; color:#128c61; margin-bottom:4px;">✨ 완벽하게 맞췄어요!</div>
-              <div style="font-size:26px; font-weight:900; color:#0b734f; margin-bottom:6px; word-break:keep-all;">${q.answer}</div>
-              <p style="font-size:15px; font-weight:800; color:var(--berry-text); margin:0 0 10px; line-height:1.45;">${q.praise}</p>
-              <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; align-items:center;">
-                <span style="background:#ffe4f2; color:#d92374; font-size:13.5px; font-weight:900; padding:4px 12px; border-radius:999px;">💖 하트 +2</span>
-                <span style="background:#fff3c4; color:#9c6200; font-size:13.5px; font-weight:900; padding:4px 12px; border-radius:999px;">⭐ ${g.sessionSolved}문제 성공</span>
+              <div style="font-size:25px; font-weight:900; color:#0b734f; margin-bottom:6px; word-break:keep-all;">${q.answer}</div>
+              <p style="font-size:14px; font-weight:800; color:var(--berry-text); margin:0 0 8px; line-height:1.45;">${praiseText}</p>
+              ${wnBadgeHTML}
+              <div class="explain-card" id="quizExplainCard">
+                <div class="exp-title">💡 풀이 해설</div>
+                <div>${explainText}</div>
+              </div>
+              <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; align-items:center; margin-top:6px;">
+                <span style="background:#ffe4f2; color:#d92374; font-size:13px; font-weight:900; padding:3px 11px; border-radius:999px;">💖 하트 +2</span>
+                <span style="background:#fff3c4; color:#9c6200; font-size:13px; font-weight:900; padding:3px 11px; border-radius:999px;">⭐ ${g.sessionSolved}문제 성공</span>
               </div>
               <div style="margin-top:8px;">${progressMini}</div>
             </div>
             <div style="display:flex; gap:8px;">
-              <button class="jelly-btn jelly-white" style="min-width:56px; min-height:54px; padding:0 14px; font-size:19px;" onclick="speak(activeGame.question.praise, 'praise')" aria-label="칭찬 다시 듣기">🔊</button>
-              <button class="jelly-btn ${isBonusReady ? 'jelly-gold' : 'jelly-pink'}" id="btnQuizNext" style="flex:1; min-height:54px; font-size:17.5px; white-space:nowrap;" onclick="quizAdvanceNext()">
+              <button class="jelly-btn jelly-white" style="min-width:56px; min-height:52px; padding:0 14px; font-size:19px;" onclick="speak(activeGame.question.praise, 'praise')" aria-label="칭찬 다시 듣기">🔊</button>
+              <button class="jelly-btn ${isBonusReady ? 'jelly-gold' : 'jelly-pink'}" id="btnQuizNext" style="flex:1; min-height:52px; font-size:17px; white-space:nowrap;" onclick="quizAdvanceNext()">
                 ${isBonusReady ? `🎁 ${goal}문제 보너스 받기!` : '다음 문제 ➡️'}
               </button>
             </div>
@@ -11933,14 +12719,14 @@
         showModal(`
           <div class="modal-card quiz-fb-card is-wrong" id="quizFeedbackModal">
             <div class="quiz-fb-stamp wrong">❌ 아쉬워요! 다시 도전!</div>
-            <div style="width:106px; height:106px; margin:2px auto;">${renderTeenieSVG(p.id, 'thinking')}</div>
+            ${study ? '' : `<div style="width:96px; height:96px; margin:2px auto;">${renderTeenieSVG(p.id, 'thinking')}</div>`}
             <div class="quiz-fb-box">
               <div class="quiz-fb-chip picked" style="margin-bottom:10px;">
                 <span style="font-size:11.5px; font-weight:900; color:#b82548;">내가 고른 답 (아니었어요)</span>
                 <span style="font-size:21px; font-weight:900; color:#d9305c; text-decoration:line-through; word-break:keep-all;">${selected}</span>
               </div>
               <div class="quiz-fb-explain">
-                <div style="font-size:12.5px; color:#a65e00; margin-bottom:4px;">💡 맞출 때까지 한 번 더 생각해 볼까?</div>
+                <div style="font-size:12.5px; color:#a65e00; margin-bottom:4px;">💡 맞출 때까지 한 번 더 생각해 볼까? (오답노트 자동 저장됨)</div>
                 <div style="font-size:13.5px; color:var(--berry-soft); margin-bottom:4px;">문제: ${cleanPrompt}</div>
                 <div style="font-size:13px; color:#c2185b;">👉 다른 카드를 골라 정답을 찾아봐요!</div>
               </div>
@@ -11960,45 +12746,51 @@
       const q = g.question;
       if (!state.stats[g.kind]) state.stats[g.kind] = { right: 0, total: 0 };
       state.stats[g.kind].total += 1;
+      const todayLog = getTodayLog();
 
       if (selected === q.answer) {
         g.locked = true;
         g.sessionSolved += 1;
         g.cycleCount += 1;
         state.totalSolved += 1;
+        todayLog.solved = Number(todayLog.solved || 0) + 1;
         state.gems += 2;
         state.stats[g.kind].right += 1;
         g.mood = 'excited';
         btnEl.classList.add('correct');
         SFX.correct();
-        launchConfetti(20);
+        launchConfetti(isStudyModeActive() ? 10 : 20);
 
-        // Save to persistent history for tomorrow's "어제까지 복습하기"!
-        if (!g.isReview) {
+        let wnResult = null;
+        if (g.isWrongNote) {
+          wnResult = recordWrongNoteSuccess(q.key);
+        } else if (!g.isReview) {
           recordHistory(g.kind, {
             key: q.key || `${g.kind}:${q.prompt}:${q.answer}`,
             age: q.age || g.age,
             payload: {
               key: q.key, age: q.age || g.age, prompt: q.prompt, speakText: q.speakText,
               visual: q.visual, choices: q.choices, answer: q.answer, choiceClass: q.choiceClass || '', praise: q.praise,
-              subjectTag: q.subjectTag || ''
+              explain: q.explain || '', subjectTag: q.subjectTag || ''
             }
           });
         }
 
         const fb = document.getElementById('feedbackBar');
-        if (fb) { fb.className = 'feedback-bar good'; fb.textContent = '⭕ 정답입니다! ' + q.praise + ' (+2 💖)'; }
+        if (fb) { fb.className = 'feedback-bar good'; fb.textContent = '⭕ 정답입니다! (+2 💖)'; }
         saveState();
-        speak(q.praise, 'praise');
-        openQuizFeedbackModal(true, q, selected);
+        speak(q.praise, isStudyModeActive() ? 'auto' : 'praise');
+        openQuizFeedbackModal(true, q, selected, wnResult);
       } else {
         g.locked = true;
+        todayLog.wrong = Number(todayLog.wrong || 0) + 1;
+        recordWrongNote(g.kind === 'random' && q.randomSource ? q.randomSource : g.kind, q);
         SFX.oops();
         btnEl.classList.add('wrong');
         g.mood = 'thinking';
         const fb = document.getElementById('feedbackBar');
-        if (fb) { fb.className = 'feedback-bar try'; fb.textContent = `❌ "${selected}"은(는) 아니에요! 다른 카드를 골라 맞출 때까지 도전해 봐요! 💪`; }
-        speak(`아쉬워요! ${selected}은 아니에요. 문제를 다시 보고 맞출 때까지 도전해 봐요!`);
+        if (fb) { fb.className = 'feedback-bar try'; fb.textContent = `❌ "${selected}"은(는) 아니에요! 맞출 때까지 도전해 봐요! (오답노트 저장됨)`; }
+        speak(`아쉬워요! ${selected}은 아니에요. 문제를 다시 보고 맞출 때까지 도전해 봐요!`, 'auto');
         saveState();
         openQuizFeedbackModal(false, q, selected);
       }
@@ -12065,7 +12857,7 @@
       g.mood = 'happy';
       g.feedback = null;
       render();
-      if (!opts.skipSpeak && g.question && g.question.speakText) speak(g.question.speakText);
+      if (!opts.skipSpeak && g.question && g.question.speakText) speak(g.question.speakText, 'auto');
     }
 
     /* =====================================================================
@@ -13575,11 +14367,11 @@
           <div style="display:flex; align-items:center; justify-content:space-between; gap:5px; margin-bottom:7px;">
             <div style="font-size:12px; font-weight:900; color:var(--berry-text); min-width:78px; white-space:nowrap;">${d.label}</div>
             <div style="display:flex; align-items:center; gap:4px; flex:1; min-width:0; justify-content:flex-end;">
-              <button type="button" class="cat-pill" style="padding:5px 8px; font-size:12px; flex-shrink:0;${prevA ? '' : ' opacity:0.4;'}" ${prevA ? `onclick="state.sectionAges['${d.k}']=${prevA}; saveState(); SFX.pop(); openParentDashboard(); render();"` : 'disabled'}>−</button>
-              <select class="p-input" id="parentAge-${d.k}" style="flex:1; min-width:0; max-width:170px; padding:6px 4px 6px 8px; font-size:12px; font-weight:900;" onchange="state.sectionAges['${d.k}']=Number(this.value); saveState(); SFX.pop(); openParentDashboard(); render();">
+              <button type="button" class="cat-pill" style="padding:5px 8px; font-size:12px; flex-shrink:0;${prevA ? '' : ' opacity:0.4;'}" ${prevA ? `onclick="state.sectionAges['${d.k}']=${prevA}; applyThemeMode(); saveState(); SFX.pop(); openParentDashboard(); render();"` : 'disabled'}>−</button>
+              <select class="p-input" id="parentAge-${d.k}" style="flex:1; min-width:0; max-width:170px; padding:6px 4px 6px 8px; font-size:12px; font-weight:900;" onchange="state.sectionAges['${d.k}']=Number(this.value); applyThemeMode(); saveState(); SFX.pop(); openParentDashboard(); render();">
                 ${AGES.map(a => `<option value="${a}" ${cur === a ? 'selected' : ''}>${formatAgeLabel(a)}</option>`).join('')}
               </select>
-              <button type="button" class="cat-pill" style="padding:5px 8px; font-size:12px; flex-shrink:0;${nextA ? '' : ' opacity:0.4;'}" ${nextA ? `onclick="state.sectionAges['${d.k}']=${nextA}; saveState(); SFX.pop(); openParentDashboard(); render();"` : 'disabled'}>+</button>
+              <button type="button" class="cat-pill" style="padding:5px 8px; font-size:12px; flex-shrink:0;${nextA ? '' : ' opacity:0.4;'}" ${nextA ? `onclick="state.sectionAges['${d.k}']=${nextA}; applyThemeMode(); saveState(); SFX.pop(); openParentDashboard(); render();"` : 'disabled'}>+</button>
             </div>
           </div>`;
       }).join('');
@@ -13615,14 +14407,24 @@
         { id: 'ko-KR-Chirp3-HD-Aoede', label: 'Aoede (밝고 다정)' },
         { id: 'ko-KR-Chirp3-HD-Kore', label: 'Kore (또렷·차분)' },
         { id: 'ko-KR-Chirp3-HD-Zephyr', label: 'Zephyr (경쾌함)' },
+        { id: 'ko-KR-Chirp3-HD-Achernar', label: 'Achernar (부드러운 여)' },
+        { id: 'ko-KR-Chirp3-HD-Autonoe', label: 'Autonoe (발랄한 여)' },
+        { id: 'ko-KR-Chirp3-HD-Callirrhoe', label: 'Callirrhoe (따뜻한 여)' },
+        { id: 'ko-KR-Chirp3-HD-Despina', label: 'Despina (차분한 여)' },
+        { id: 'ko-KR-Chirp3-HD-Achird', label: 'Achird (친근한 남)' },
+        { id: 'ko-KR-Chirp3-HD-Charon', label: 'Charon (안정적인 남)' },
         { id: 'ko-KR-Neural2-A', label: 'Neural2 A (월100만자)' },
         { id: 'ko-KR-Wavenet-A', label: 'WaveNet A (월400만자)' }
       ];
       const AZURE_VOICES = [
-        { id: 'ko-KR-SunHiNeural', label: '선희 (밝음·추천)' },
+        { id: 'ko-KR-SunHi:DragonHDLatestNeural', label: '선희 HD (최신 자연스러움·추천)' },
+        { id: 'ko-KR-Hyunsu:DragonHDLatestNeural', label: '현수 HD (남성 최신)' },
+        { id: 'ko-KR-HyunsuMultilingualNeural', label: '현수 (남성 다국어)' },
+        { id: 'ko-KR-SunHiNeural', label: '선희 (밝음·기본)' },
         { id: 'ko-KR-SeoHyeonNeural', label: '서현 (상냥함)' },
         { id: 'ko-KR-JiMinNeural', label: '지민 (귀여움)' },
-        { id: 'ko-KR-YuJinNeural', label: '유진 (부드러움)' }
+        { id: 'ko-KR-YuJinNeural', label: '유진 (부드러움)' },
+        { id: 'ko-KR-InJoonNeural', label: '인준 (친근한 남)' }
       ];
       const AZURE_REGIONS = [
         { id: 'koreacentral', label: '한국중부 (koreacentral)' },
@@ -13711,10 +14513,61 @@
       const syncBadge = FamilySync.getBadgeInfo();
       const syncCodePlain = FamilySync.isCodePlain();
 
+      const activeProf = getActiveProfile();
+      const todayLog = getTodayLog();
+      const dailyGoalVal = getDailyGoal();
+      const streakDays = getStudyStreak();
+      const weekStats = getRecentWeekStats();
+      const wrongCnt = getWrongNotesCount();
+      const curTheme = state.themeMode || 'auto';
+      const DAILY_GOAL_PRESETS = [10, 15, 20, 30, 40];
+
       const innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
             <h3 style="margin:0; font-size:19px; font-weight:900;">👩‍👧 엄마·아빠 학습 관리실</h3>
             <button class="back-btn" style="height:36px; padding:0 12px; font-size:13px;" onclick="closeModal()">닫기 ✕</button>
+          </div>
+
+          <div class="p-box" style="background:#f5f8ff; border-color:#c9d8ff;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <div style="font-size:14.5px; font-weight:900; color:#2b4182;">🎯 오늘 목표 · 출석 · 프로필 (${escAttr(activeProf.avatar)} ${escAttr(activeProf.name)})</div>
+              <span style="font-size:11.5px; font-weight:900; padding:3px 9px; border-radius:999px; background:#fff; border:1.5px solid #ffd29d; color:#a34b00;">🔥 ${streakDays}일 연속</span>
+            </div>
+
+            <div style="font-size:12px; font-weight:900; color:#3d4f82; margin-bottom:5px;">
+              오늘 학습량: <b style="color:#d63f80;">${todayLog.solved}</b> / ${dailyGoalVal}문제 (오답 ${todayLog.wrong || 0}회)
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:9px;">
+              ${DAILY_GOAL_PRESETS.map(n => `
+                <button type="button" class="cat-pill ${dailyGoalVal === n ? 'active' : ''}" style="padding:5px 10px; font-size:11.5px;" onclick="state.dailyGoal=${n}; saveState(); SFX.pop(); openParentDashboard(); render();">${n}문제</button>
+              `).join('')}
+            </div>
+
+            <div class="week-dots-row" style="margin-bottom:9px;">
+              ${weekStats.map(w => `
+                <div class="week-dot-cell ${w.done ? 'done' : ''} ${w.isToday ? 'today' : ''}">
+                  <div>${w.label}</div>
+                  <div style="font-size:12.5px; margin-top:1px;">${w.done ? '⭐' : '·'}</div>
+                  <div style="font-size:9.5px; opacity:0.85;">${w.solved > 0 ? w.solved : w.dayNum + '일'}</div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px;">
+              <button type="button" class="cat-pill ${curTheme === 'auto' ? 'active' : ''}" style="flex:1; min-width:80px; padding:6px 8px; font-size:11.5px;" onclick="state.themeMode='auto'; applyThemeMode(); saveState(); SFX.pop(); openParentDashboard(); render();">🔄 자동(${isStudyModeActive() ? '스터디' : '핑크'})</button>
+              <button type="button" class="cat-pill ${curTheme === 'pink' ? 'active' : ''}" style="flex:1; min-width:80px; padding:6px 8px; font-size:11.5px;" onclick="state.themeMode='pink'; applyThemeMode(); saveState(); SFX.pop(); openParentDashboard(); render();">🌸 핑크동화</button>
+              <button type="button" class="cat-pill ${curTheme === 'study' ? 'active' : ''}" style="flex:1; min-width:80px; padding:6px 8px; font-size:11.5px; white-space:nowrap;" onclick="state.themeMode='study'; applyThemeMode(); saveState(); SFX.pop(); openParentDashboard(); render();">📘 스터디</button>
+            </div>
+
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="back-btn" style="flex:1; min-width:130px; height:34px; font-size:11.5px; justify-content:center;" onclick="closeModal(); openProfilePickerModal(false);">👥 프로필 관리 (${(state.profiles || []).length}명)</button>
+              <button type="button" class="back-btn" style="flex:1; min-width:130px; height:34px; font-size:11.5px; justify-content:center;" onclick="closeModal(); openWrongNoteHub();">📕 오답노트 (${wrongCnt}개)</button>
+            </div>
+
+            <label style="display:flex; align-items:center; gap:7px; margin-top:8px; font-size:12px; font-weight:800; color:#334878; cursor:pointer;">
+              <input type="checkbox" ${state.askProfileOnLaunch ? 'checked' : ''} onchange="state.askProfileOnLaunch=this.checked; saveState(); SFX.pop();" style="width:16px; height:16px; accent-color:#4f46e5;" />
+              앱 켤 때 프로필 선택 화면 띄우기 (2명 이상일 때)
+            </label>
           </div>
 
           <div class="p-box" style="background:#fff4fa; border-color:#ffd1e8;">
@@ -13962,16 +14815,21 @@
 
     function setAllSectionAges(age) {
       SECTIONS.forEach(s => { state.sectionAges[s] = age; });
+      applyThemeMode();
       saveState(); SFX.sparkle(); openParentDashboard(); render();
     }
     function setVoiceProvider(prov) { state.voiceProvider = prov; saveState(); SFX.pop(); openParentDashboard(); }
     function setSpeechRate(rate) { state.speechRate = rate; saveState(); SFX.pop(); openParentDashboard(); }
     function giftBonusGems() { state.gems += 50; saveState(); render(); SFX.fanfare(); openParentDashboard(); }
     function resetAllProgress() {
-      // Preserve parent's TTS API keys & voice settings even if resetting child's study progress!
-      const preservedTts = extractTtsVault(state);
+      // Preserve parent's TTS API keys, voice settings & sibling profiles!
       const nowTs = Date.now();
-      state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...preservedTts, resetAt: nowTs, updatedAt: nowTs };
+      const blank = createBlankProfileData();
+      applyProfileDataToLive(state, blank);
+      syncLiveIntoActiveProfile(true);
+      state.resetAt = nowTs;
+      state.updatedAt = nowTs;
+      applyThemeMode();
       saveClipToDB('praise', ''); saveClipToDB('cheer', '');
       QuestionDeduper.resetAll();
       saveState({ immediateSync: true }); closeModal(); goTab('map');
@@ -14270,7 +15128,7 @@
     /* =====================================================================
        12. PWA APP INSTALL & ZERO-REINSTALL OTA AUTO-UPDATE ENGINE
        ===================================================================== */
-    const APP_VERSION = '4.13.0';
+    const APP_VERSION = '4.14.0';
     let deferredInstallPrompt = null;
     let installBannerDismissed = false;
     let pwaStatusText = '';
@@ -14682,45 +15540,139 @@
         return out;
       }
 
-      function extractSyncPayload(st) {
-        const eq = st.equipped || DEFAULT_STATE.equipped;
-        const cleanEq = {
-          hat: eq.hat || 'hat_ribbon',
-          dress: eq.dress || 'dress_none',
-          wing: eq.wing || 'wing_none',
-          face: eq.face || 'face_none',
-          wand: eq.wand || 'wand_heart',
-          aura: getEquippedList(eq, 'aura'),
-          pet: getEquippedList(eq, 'pet'),
-          bg: eq.bg || 'bg_pinkcloud'
+      function sanitizeEquipped(eq) {
+        const src = eq || DEFAULT_STATE.equipped;
+        return {
+          hat: src.hat || 'hat_ribbon',
+          dress: src.dress || 'dress_none',
+          wing: src.wing || 'wing_none',
+          face: src.face || 'face_none',
+          wand: src.wand || 'wand_heart',
+          aura: getEquippedList(src, 'aura'),
+          pet: getEquippedList(src, 'pet'),
+          bg: src.bg || 'bg_pinkcloud'
         };
+      }
+
+      function sanitizeDailyLog(rawLog) {
+        const out = {};
+        if (!rawLog || typeof rawLog !== 'object') return out;
+        const keys = Object.keys(rawLog).sort().slice(-90);
+        keys.forEach(k => {
+          const e = rawLog[k];
+          if (!e || typeof e !== 'object') return;
+          out[k] = {
+            solved: Number(e.solved || 0),
+            wrong: Number(e.wrong || 0),
+            goalClaimed: !!e.goalClaimed
+          };
+        });
+        return out;
+      }
+
+      function sanitizeWrongNotes(rawNotes) {
+        if (!Array.isArray(rawNotes)) return [];
+        const out = [];
+        const seen = new Set();
+        for (let i = 0; i < rawNotes.length; i++) {
+          const n = rawNotes[i];
+          if (!n || typeof n !== 'object' || !n.key) continue;
+          const k = String(n.key);
+          if (seen.has(k)) continue;
+          seen.add(k);
+          out.push(deepCloneObj(n));
+        }
+        return out.slice(-120);
+      }
+
+      function extractProfileData(src) {
+        const s0 = src || {};
         const stars = {};
         const stats = {};
         const sectionAges = {};
         SYNC_SECTIONS.forEach(sec => {
-          stars[sec] = Number((st.stars && st.stars[sec]) || 0);
-          const s = (st.stats && st.stats[sec]) || {};
+          stars[sec] = Number((s0.stars && s0.stars[sec]) || 0);
+          const s = (s0.stats && s0.stats[sec]) || {};
           stats[sec] = { right: Number(s.right || 0), total: Number(s.total || 0) };
-          sectionAges[sec] = Number((st.sectionAges && st.sectionAges[sec]) || 6);
+          sectionAges[sec] = Number((s0.sectionAges && s0.sectionAges[sec]) || 6);
         });
-        const rawGoal = parseInt(st && st.unlockGoalCount, 10);
+        const rawGoal = parseInt(s0.unlockGoalCount, 10);
         const safeGoal = Number.isFinite(rawGoal) && rawGoal >= 1 && rawGoal <= 100 ? rawGoal : 5;
+        const rawDaily = parseInt(s0.dailyGoal, 10);
+        const safeDaily = Number.isFinite(rawDaily) && rawDaily >= 5 && rawDaily <= 100 ? rawDaily : 15;
+        const tm = s0.themeMode === 'study' || s0.themeMode === 'pink' ? s0.themeMode : 'auto';
         return {
-          schema: 1,
-          updatedAt: Number(st.updatedAt || 0),
-          resetAt: Number(st.resetAt || 0),
-          updatedBy: deviceId,
-          gems: Number(st.gems || 0),
-          totalSolved: Number(st.totalSolved || 0),
+          gems: Number(s0.gems || 0),
+          totalSolved: Number(s0.totalSolved || 0),
           unlockGoalCount: safeGoal,
-          activePartner: st.activePartner || 'hatchuping',
-          unlockedTeeniepings: Array.from(new Set(['hatchuping', ...(Array.isArray(st.unlockedTeeniepings) ? st.unlockedTeeniepings : [])])),
-          ownedItems: Array.from(new Set([...DEFAULT_STATE.ownedItems, ...(Array.isArray(st.ownedItems) ? st.ownedItems : [])])),
-          equipped: cleanEq,
+          activePartner: s0.activePartner || 'hatchuping',
+          unlockedTeeniepings: Array.from(new Set(['hatchuping', ...(Array.isArray(s0.unlockedTeeniepings) ? s0.unlockedTeeniepings : [])])),
+          ownedItems: Array.from(new Set([...DEFAULT_STATE.ownedItems, ...(Array.isArray(s0.ownedItems) ? s0.ownedItems : [])])),
+          equipped: sanitizeEquipped(s0.equipped),
           sectionAges,
           stars,
           stats,
-          history: capHistory(st.history)
+          history: capHistory(s0.history),
+          wrongNotes: sanitizeWrongNotes(s0.wrongNotes),
+          dailyGoal: safeDaily,
+          dailyLog: sanitizeDailyLog(s0.dailyLog),
+          themeMode: tm
+        };
+      }
+
+      function extractSyncPayload(st) {
+        const s = st || {};
+        const activeId = s.activeProfileId || 'p_default';
+        const rawProfiles = Array.isArray(s.profiles) && s.profiles.length ? s.profiles : null;
+        let profiles;
+        if (rawProfiles) {
+          profiles = rawProfiles.slice(0, 6).map((p, idx) => {
+            const pid = String((p && p.id) || (idx === 0 ? 'p_default' : `p_${idx}`));
+            const pDataSource = pid === activeId && s.stars ? s : ((p && p.data) || p || {});
+            return {
+              id: pid,
+              name: String((p && p.name) || (idx === 0 ? '첫째' : `아이${idx + 1}`)).slice(0, 12),
+              avatar: String((p && p.avatar) || '🧚‍♀️'),
+              updatedAt: Number((p && p.updatedAt) || (pid === activeId ? s.updatedAt : 0) || 0),
+              data: extractProfileData(pDataSource)
+            };
+          });
+        } else {
+          // Legacy single-profile state -> wrap into p_default
+          profiles = [{
+            id: 'p_default',
+            name: '첫째',
+            avatar: '🧚‍♀️',
+            updatedAt: Number(s.updatedAt || 0),
+            data: extractProfileData(s)
+          }];
+        }
+        const activeEntry = profiles.find(p => p.id === activeId) || profiles[0];
+        const mirror = activeEntry.data;
+        return {
+          schema: 2,
+          updatedAt: Number(s.updatedAt || 0),
+          resetAt: Number(s.resetAt || 0),
+          updatedBy: deviceId,
+          activeProfileId: activeEntry.id,
+          askProfileOnLaunch: !!s.askProfileOnLaunch,
+          profiles,
+          // Legacy top-level mirrors of active profile
+          gems: mirror.gems,
+          totalSolved: mirror.totalSolved,
+          unlockGoalCount: mirror.unlockGoalCount,
+          activePartner: mirror.activePartner,
+          unlockedTeeniepings: mirror.unlockedTeeniepings,
+          ownedItems: mirror.ownedItems,
+          equipped: mirror.equipped,
+          sectionAges: mirror.sectionAges,
+          stars: mirror.stars,
+          stats: mirror.stats,
+          history: mirror.history,
+          wrongNotes: mirror.wrongNotes,
+          dailyGoal: mirror.dailyGoal,
+          dailyLog: mirror.dailyLog,
+          themeMode: mirror.themeMode
         };
       }
 
@@ -14745,6 +15697,94 @@
         return out.slice(-40);
       }
 
+      function mergeWrongNotesArrays(a, b) {
+        const map = new Map();
+        const combined = [...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])];
+        for (let i = 0; i < combined.length; i++) {
+          const n = combined[i];
+          if (!n || typeof n !== 'object' || !n.key) continue;
+          const k = String(n.key);
+          const prev = map.get(k);
+          if (!prev) {
+            map.set(k, deepCloneObj(n));
+          } else {
+            const pTs = Number(prev.lastTriedAt || prev.wrongAt || 0);
+            const nTs = Number(n.lastTriedAt || n.wrongAt || 0);
+            const newer = nTs >= pTs ? n : prev;
+            const merged = deepCloneObj(newer);
+            merged.wrongCount = Math.max(Number(prev.wrongCount || 0), Number(n.wrongCount || 0));
+            if (nTs === pTs) merged.rightStreak = Math.max(Number(prev.rightStreak || 0), Number(n.rightStreak || 0));
+            map.set(k, merged);
+          }
+        }
+        return Array.from(map.values()).slice(-120);
+      }
+
+      function mergeDailyLogs(a, b) {
+        const out = {};
+        const keys = Array.from(new Set([...Object.keys(a || {}), ...Object.keys(b || {})])).sort().slice(-90);
+        keys.forEach(k => {
+          const la = (a && a[k]) || {};
+          const rb = (b && b[k]) || {};
+          out[k] = {
+            solved: Math.max(Number(la.solved || 0), Number(rb.solved || 0)),
+            wrong: Math.max(Number(la.wrong || 0), Number(rb.wrong || 0)),
+            goalClaimed: !!(la.goalClaimed || rb.goalClaimed)
+          };
+        });
+        return out;
+      }
+
+      function mergeProfileEntry(locP, remP) {
+        const lUpd = Number((locP && locP.updatedAt) || 0);
+        const rUpd = Number((remP && remP.updatedAt) || 0);
+        const remoteIsNewer = rUpd > lUpd;
+        const winP = remoteIsNewer ? remP : locP;
+        const lD = locP.data;
+        const rD = remP.data;
+        const wD = winP.data;
+
+        const stars = {};
+        const stats = {};
+        const history = {};
+        const sectionAges = {};
+        SYNC_SECTIONS.forEach(sec => {
+          stars[sec] = Math.max(lD.stars[sec] || 0, rD.stars[sec] || 0);
+          stats[sec] = {
+            right: Math.max((lD.stats[sec] && lD.stats[sec].right) || 0, (rD.stats[sec] && rD.stats[sec].right) || 0),
+            total: Math.max((lD.stats[sec] && lD.stats[sec].total) || 0, (rD.stats[sec] && rD.stats[sec].total) || 0)
+          };
+          history[sec] = mergeHistoryArrays(lD.history[sec], rD.history[sec]);
+          sectionAges[sec] = remoteIsNewer ? (rD.sectionAges[sec] || lD.sectionAges[sec] || 6) : (lD.sectionAges[sec] || rD.sectionAges[sec] || 6);
+        });
+        const mergedUnlocked = Array.from(new Set(['hatchuping', ...lD.unlockedTeeniepings, ...rD.unlockedTeeniepings]));
+        const mergedOwned = Array.from(new Set([...DEFAULT_STATE.ownedItems, ...lD.ownedItems, ...rD.ownedItems]));
+        const gemsVal = rUpd === lUpd ? Math.max(lD.gems, rD.gems) : wD.gems;
+        return {
+          id: locP.id,
+          name: winP.name || locP.name || '아이',
+          avatar: winP.avatar || locP.avatar || '🧚‍♀️',
+          updatedAt: Math.max(lUpd, rUpd),
+          data: {
+            gems: gemsVal,
+            totalSolved: Math.max(lD.totalSolved || 0, rD.totalSolved || 0),
+            unlockGoalCount: wD.unlockGoalCount || 5,
+            activePartner: mergedUnlocked.includes(wD.activePartner) ? wD.activePartner : 'hatchuping',
+            unlockedTeeniepings: mergedUnlocked,
+            ownedItems: mergedOwned,
+            equipped: wD.equipped,
+            sectionAges,
+            stars,
+            stats,
+            history,
+            wrongNotes: mergeWrongNotesArrays(lD.wrongNotes, rD.wrongNotes),
+            dailyGoal: wD.dailyGoal || 15,
+            dailyLog: mergeDailyLogs(lD.dailyLog, rD.dailyLog),
+            themeMode: wD.themeMode || 'auto'
+          }
+        };
+      }
+
       function mergeSyncStates(localSt, remoteRaw) {
         const loc = extractSyncPayload(localSt);
         if (!remoteRaw || typeof remoteRaw !== 'object') {
@@ -14764,39 +15804,44 @@
           merged = { ...loc, updatedBy: deviceId };
         } else {
           const remoteIsNewer = remUpd > locUpd;
-          const stars = {};
-          const stats = {};
-          const history = {};
-          const sectionAges = {};
-          SYNC_SECTIONS.forEach(sec => {
-            stars[sec] = Math.max(loc.stars[sec] || 0, rem.stars[sec] || 0);
-            stats[sec] = {
-              right: Math.max((loc.stats[sec] && loc.stats[sec].right) || 0, (rem.stats[sec] && rem.stats[sec].right) || 0),
-              total: Math.max((loc.stats[sec] && loc.stats[sec].total) || 0, (rem.stats[sec] && rem.stats[sec].total) || 0)
-            };
-            history[sec] = mergeHistoryArrays(loc.history[sec], rem.history[sec]);
-            sectionAges[sec] = remoteIsNewer ? (rem.sectionAges[sec] || loc.sectionAges[sec] || 6) : (loc.sectionAges[sec] || rem.sectionAges[sec] || 6);
+          const pMap = new Map();
+          loc.profiles.forEach(p => pMap.set(p.id, p));
+          rem.profiles.forEach(rp => {
+            if (pMap.has(rp.id)) {
+              pMap.set(rp.id, mergeProfileEntry(pMap.get(rp.id), rp));
+            } else {
+              pMap.set(rp.id, rp);
+            }
           });
-          const mergedUnlocked = Array.from(new Set(['hatchuping', ...loc.unlockedTeeniepings, ...rem.unlockedTeeniepings]));
-          const mergedOwned = Array.from(new Set([...DEFAULT_STATE.ownedItems, ...loc.ownedItems, ...rem.ownedItems]));
-          const winner = remoteIsNewer ? rem : loc;
-          const gemsVal = remUpd === locUpd ? Math.max(loc.gems, rem.gems) : winner.gems;
+          const mergedProfiles = Array.from(pMap.values()).slice(0, 6);
+          const pickActiveId = mergedProfiles.some(p => p.id === loc.activeProfileId)
+            ? loc.activeProfileId
+            : (mergedProfiles.some(p => p.id === rem.activeProfileId) ? rem.activeProfileId : mergedProfiles[0].id);
+          const activeEntry = mergedProfiles.find(p => p.id === pickActiveId) || mergedProfiles[0];
+          const m = activeEntry.data;
           merged = {
-            schema: 1,
+            schema: 2,
             updatedAt: Math.max(locUpd, remUpd),
             resetAt: Math.max(locReset, remReset),
             updatedBy: deviceId,
-            gems: gemsVal,
-            totalSolved: Math.max(loc.totalSolved || 0, rem.totalSolved || 0),
-            unlockGoalCount: winner.unlockGoalCount || 5,
-            activePartner: mergedUnlocked.includes(winner.activePartner) ? winner.activePartner : 'hatchuping',
-            unlockedTeeniepings: mergedUnlocked,
-            ownedItems: mergedOwned,
-            equipped: winner.equipped,
-            sectionAges,
-            stars,
-            stats,
-            history
+            activeProfileId: activeEntry.id,
+            askProfileOnLaunch: remoteIsNewer ? !!rem.askProfileOnLaunch : !!loc.askProfileOnLaunch,
+            profiles: mergedProfiles,
+            gems: m.gems,
+            totalSolved: m.totalSolved,
+            unlockGoalCount: m.unlockGoalCount,
+            activePartner: m.activePartner,
+            unlockedTeeniepings: m.unlockedTeeniepings,
+            ownedItems: m.ownedItems,
+            equipped: m.equipped,
+            sectionAges: m.sectionAges,
+            stars: m.stars,
+            stats: m.stats,
+            history: m.history,
+            wrongNotes: m.wrongNotes,
+            dailyGoal: m.dailyGoal,
+            dailyLog: m.dailyLog,
+            themeMode: m.themeMode
           };
         }
 
@@ -14806,20 +15851,23 @@
       }
 
       function applyMergedToState(merged) {
-        state.gems = merged.gems;
-        state.totalSolved = merged.totalSolved;
-        state.unlockGoalCount = merged.unlockGoalCount;
-        state.activePartner = merged.activePartner;
-        state.unlockedTeeniepings = merged.unlockedTeeniepings;
-        state.ownedItems = merged.ownedItems;
-        state.equipped = merged.equipped;
-        state.sectionAges = merged.sectionAges;
-        state.stars = merged.stars;
-        state.stats = merged.stats;
-        state.history = merged.history;
+        state.profiles = Array.isArray(merged.profiles) && merged.profiles.length
+          ? deepCloneObj(merged.profiles)
+          : state.profiles;
+        state.askProfileOnLaunch = !!merged.askProfileOnLaunch;
+        const targetId = state.profiles.some(p => p.id === state.activeProfileId)
+          ? state.activeProfileId
+          : (merged.activeProfileId || state.profiles[0].id);
+        state.activeProfileId = targetId;
+        const activeEntry = state.profiles.find(p => p.id === targetId) || state.profiles[0];
+        if (activeEntry && activeEntry.data) {
+          applyProfileDataToLive(state, activeEntry.data);
+        }
         state.updatedAt = merged.updatedAt;
         state.resetAt = merged.resetAt;
         saveState({ fromRemote: true });
+        applyThemeMode();
+        updateTopProfileChip();
         softRefreshUI();
       }
 
@@ -15271,7 +16319,15 @@
     FamilySync.init();
     initBackButtonGuard();
     initServiceWorkerAndUpdates();
+    updateTopProfileChip();
+    applyThemeMode();
     render();
+    if (state.askProfileOnLaunch && Array.isArray(state.profiles) && state.profiles.length > 1) {
+      setTimeout(() => {
+        const mr = document.getElementById('modalRoot');
+        if (mr && mr.classList.contains('hidden')) openProfilePickerModal(true);
+      }, 180);
+    }
   </script>
 </body>
 </html>
